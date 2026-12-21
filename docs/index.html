@@ -1,0 +1,848 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Home Teachers Hub</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+
+        body { background: #eef7f4; color: #0b2e27; }
+
+        .topbar { background: linear-gradient(90deg, #052f29, #0f5f52); }
+
+        .topbar .navbar-brand, .topbar .nav-link { color: #e6f5f1; font-weight: 600; }
+
+        .topbar .nav-link:hover { color: #fff; }
+
+        .hero { background: linear-gradient(160deg, #063b33, #0f6b5a); color: #fff; border-radius: 16px; padding: 64px 24px; }
+
+        .btn-hth { background: #1a8a74; color: #fff; border: 0; }
+
+        .btn-hth:hover { background: #15705f; color: #fff; }
+
+        .card-hth { border: 0; border-radius: 14px; box-shadow: 0 6px 20px rgba(7, 59, 51, .08); }
+
+    </style>
+
+</head>
+
+<body><div style="background:#052f29;color:#cfe9e3;text-align:center;padding:6px 10px;font-size:13px">Static demo of HomeTeacherHub. Forms and sign-in are not connected to a server.</div>
+
+<nav class="navbar navbar-expand topbar py-3">
+
+    <div class="container">
+
+        <a class="navbar-brand" href="../">Home Teachers Hub</a>
+
+        <div class="navbar-nav me-auto">
+
+            <a class="nav-link" href="teachers">Find Teachers</a>
+
+            <a class="nav-link" href="tutor-register">Tutor Section</a>
+
+        </div>
+
+        <div class="navbar-nav align-items-center">
+
+                            <a class="nav-link" href="login"><i class="bi bi-box-arrow-in-right me-1"></i>Sign In</a>
+
+                <a class="btn btn-light btn-sm" href="tutor-register">Sign Up</a>
+
+                    </div>
+
+    </div>
+
+</nav>
+
+<main class="container py-4">
+
+        <style>
+
+    .lp-kicker { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: #1a8a74; font-weight: 700; }
+
+    .lp-title { font-weight: 700; color: #0b2e27; }
+
+    .lp-title span { color: #1a8a74; }
+
+    .lp-section { padding: 56px 0; }
+
+    .lp-stat { background: rgba(255,255,255,.08); border-radius: 14px; padding: 20px; color: #fff; }
+
+    .lp-stat i { font-size: 2rem; color: #7be0c4; }
+
+    .lp-stat h3 { color: #fff; margin: 6px 0 0; }
+
+    .subject-tile { background: #fff; border-radius: 12px; padding: 18px 8px; text-align: center; box-shadow: 0 4px 14px rgba(7,59,51,.06); height: 100%; color: #0b2e27; text-decoration: none; display: block; }
+
+    .subject-tile:hover { color: #1a8a74; }
+
+    .subject-tile i { font-size: 1.6rem; color: #1a8a74; display: block; margin-bottom: 6px; }
+
+    .lp-feature i { font-size: 1.6rem; color: #1a8a74; }
+
+    .city-banner { height: 110px; border-radius: 12px 12px 0 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 2.2rem; }
+
+    .lp-footer { background: #052f29; color: #cfe9e3; border-radius: 16px; padding: 48px 32px; }
+
+    .lp-footer a { color: #cfe9e3; text-decoration: none; display: block; margin-bottom: 6px; }
+
+    .lp-footer a:hover { color: #fff; }
+
+</style>
+
+
+
+
+
+<section class="hero text-center">
+
+    <h1 class="display-5 fw-bold">Learn <span style="color:#7be0c4">And Grow</span><br>Inspire and Teach</h1>
+
+    <p class="lead mx-auto" style="max-width:680px">Take an online course to improve your skills in a different way. Set your own study time according to your learning speed.</p>
+
+    <div class="d-flex gap-2 justify-content-center flex-wrap mt-4">
+
+        <a href="teachers" class="btn btn-light"><i class="bi bi-search me-1"></i>Find Teachers</a>
+
+        <a href="forms" class="btn btn-outline-light"><i class="bi bi-people me-1"></i>Find Students</a>
+
+        <a href="teachers" class="btn btn-outline-light"><i class="bi bi-journal-text me-1"></i>Classes</a>
+
+        <a href="tutor-register" class="btn btn-outline-light"><i class="bi bi-easel me-1"></i>Tutor</a>
+
+    </div>
+
+    <div class="row g-3 mt-4 justify-content-center">
+
+        <div class="col-md-4"><div class="lp-stat"><i class="bi bi-people"></i><h3>40K+</h3>Students</div></div>
+
+        <div class="col-md-4"><div class="lp-stat"><i class="bi bi-bookmark-check"></i><h3>35K+</h3>Enquiries Saved</div></div>
+
+        <div class="col-md-4"><div class="lp-stat"><i class="bi bi-mortarboard"></i><h3>57K+</h3>Experienced Teachers</div></div>
+
+    </div>
+
+</section>
+
+
+
+
+
+<section class="lp-section text-center">
+
+    <h2 class="lp-title mb-4">Tutors According to <span>your needs</span></h2>
+
+    <div class="btn-group mb-4">
+
+        <a href="forms" class="btn btn-hth">Subjects</a>
+
+        <a href="forms" class="btn btn-outline-secondary">Classes</a>
+
+    </div>
+
+        <div class="row row-cols-2 row-cols-md-4 row-cols-lg-8 g-3 mb-4">
+
+                    <div class="col"><a href="teachers?subject=Mathematics" class="subject-tile"><i class="bi bi-calculator"></i><small>Mathematics</small></a></div>
+
+                    <div class="col"><a href="teachers?subject=Biology" class="subject-tile"><i class="bi bi-flower1"></i><small>Biology</small></a></div>
+
+                    <div class="col"><a href="teachers?subject=Physics" class="subject-tile"><i class="bi bi-lightning"></i><small>Physics</small></a></div>
+
+                    <div class="col"><a href="teachers?subject=Chemistry" class="subject-tile"><i class="bi bi-droplet-half"></i><small>Chemistry</small></a></div>
+
+                    <div class="col"><a href="teachers?subject=English" class="subject-tile"><i class="bi bi-translate"></i><small>English</small></a></div>
+
+                    <div class="col"><a href="teachers?subject=Hindi" class="subject-tile"><i class="bi bi-book"></i><small>Hindi</small></a></div>
+
+                    <div class="col"><a href="teachers?subject=Accounts" class="subject-tile"><i class="bi bi-journal-check"></i><small>Accounts</small></a></div>
+
+                    <div class="col"><a href="teachers?subject=Economics" class="subject-tile"><i class="bi bi-graph-up"></i><small>Economics</small></a></div>
+
+                    <div class="col"><a href="teachers?subject=Geography" class="subject-tile"><i class="bi bi-globe"></i><small>Geography</small></a></div>
+
+                    <div class="col"><a href="teachers?subject=History" class="subject-tile"><i class="bi bi-clock-history"></i><small>History</small></a></div>
+
+                    <div class="col"><a href="teachers?subject=Computer%20Science" class="subject-tile"><i class="bi bi-pc-display"></i><small>Computer Science</small></a></div>
+
+                    <div class="col"><a href="teachers?subject=Music" class="subject-tile"><i class="bi bi-music-note-beamed"></i><small>Music</small></a></div>
+
+                    <div class="col"><a href="teachers?subject=Art%20%26%20Drawing" class="subject-tile"><i class="bi bi-brush"></i><small>Art &amp; Drawing</small></a></div>
+
+                    <div class="col"><a href="teachers?subject=Statistics" class="subject-tile"><i class="bi bi-bar-chart"></i><small>Statistics</small></a></div>
+
+                    <div class="col"><a href="teachers?subject=Commerce" class="subject-tile"><i class="bi bi-cash-coin"></i><small>Commerce</small></a></div>
+
+                    <div class="col"><a href="teachers?subject=Social%20Studies" class="subject-tile"><i class="bi bi-bank"></i><small>Social Studies</small></a></div>
+
+            </div>
+
+    <div class="d-flex gap-2 justify-content-center flex-wrap">
+
+        <a href="teachers?class=Nursery" class="btn btn-hth btn-sm">Nursery and Pre-School</a>
+
+        <a href="forms" class="btn btn-outline-secondary btn-sm">Home Tuition</a>
+
+        <a href="forms" class="btn btn-outline-secondary btn-sm">Online Tuition</a>
+
+        <a href="tutor-register" class="btn btn-outline-secondary btn-sm">Become a Tutor</a>
+
+    </div>
+
+</section>
+
+
+
+
+
+<section class="lp-section">
+
+    <div class="text-center mb-5">
+
+        <h2 class="lp-title">Why Choose <span>HomeTeacherHub?</span></h2>
+
+        <p class="text-muted mx-auto" style="max-width:640px">Trusted by thousands of families across India to find the right home tutor, quickly and safely.</p>
+
+    </div>
+
+    <div class="row g-4">
+
+                    <div class="col-md-6">
+
+                <div class="d-flex gap-3 lp-feature">
+
+                    <i class="bi bi-person-lines-fill"></i>
+
+                    <div><h6 class="fw-bold mb-1">Personalized Learning</h6><p class="text-muted small mb-0">Lessons are tailored to each student’s pace, level and goals, so every child gets the attention they need.</p></div>
+
+                </div>
+
+            </div>
+
+                    <div class="col-md-6">
+
+                <div class="d-flex gap-3 lp-feature">
+
+                    <i class="bi bi-award"></i>
+
+                    <div><h6 class="fw-bold mb-1">Expert Tutors</h6><p class="text-muted small mb-0">Every teacher is reviewed for qualifications and experience before they can take on students.</p></div>
+
+                </div>
+
+            </div>
+
+                    <div class="col-md-6">
+
+                <div class="d-flex gap-3 lp-feature">
+
+                    <i class="bi bi-calendar-week"></i>
+
+                    <div><h6 class="fw-bold mb-1">Flexible Scheduling</h6><p class="text-muted small mb-0">Choose the days and times that suit your family, from weekday evenings to weekend classes.</p></div>
+
+                </div>
+
+            </div>
+
+                    <div class="col-md-6">
+
+                <div class="d-flex gap-3 lp-feature">
+
+                    <i class="bi bi-collection"></i>
+
+                    <div><h6 class="fw-bold mb-1">Comprehensive Subjects</h6><p class="text-muted small mb-0">From nursery to competitive exams, find tutors for school subjects, languages and skills.</p></div>
+
+                </div>
+
+            </div>
+
+                    <div class="col-md-6">
+
+                <div class="d-flex gap-3 lp-feature">
+
+                    <i class="bi bi-trophy"></i>
+
+                    <div><h6 class="fw-bold mb-1">Proven Results</h6><p class="text-muted small mb-0">Students improve their marks and confidence with consistent, structured home tuition.</p></div>
+
+                </div>
+
+            </div>
+
+                    <div class="col-md-6">
+
+                <div class="d-flex gap-3 lp-feature">
+
+                    <i class="bi bi-lightbulb"></i>
+
+                    <div><h6 class="fw-bold mb-1">Smart Learning</h6><p class="text-muted small mb-0">Track progress with regular feedback between parents, students and tutors.</p></div>
+
+                </div>
+
+            </div>
+
+            </div>
+
+    <div class="text-center mt-5"><a href="forms" class="btn btn-hth">Start Learning Now</a></div>
+
+</section>
+
+
+
+
+
+<section class="lp-section">
+
+    <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-4">
+
+        <div>
+
+            <div class="lp-kicker">Latest Enquiries</div>
+
+            <h2 class="lp-title mb-0">Recent Enquiries</h2>
+
+        </div>
+
+        <a href="login" class="btn btn-hth btn-sm">View All Enquiries</a>
+
+    </div>
+
+    <div class="row g-4">
+
+                    <div class="col-md-6 col-lg-4">
+
+                <div class="card card-hth h-100 p-3">
+
+                    <div class="d-flex justify-content-between mb-2">
+
+                        <span class="badge bg-success">Open</span>
+
+                        <small class="text-muted">#1</small>
+
+                    </div>
+
+                    <h6 class="fw-bold">Tutor needed: All Subjects</h6>
+
+                    <ul class="list-unstyled small mb-3">
+
+                        <li><i class="bi bi-mortarboard me-2 text-success"></i>Class VII</li>
+
+                        <li><i class="bi bi-geo-alt me-2 text-success"></i>Delhi NCR</li>
+
+                        <li><i class="bi bi-cash me-2 text-success"></i>Fees: 4500-5000</li>
+
+                        <li><i class="bi bi-laptop me-2 text-success"></i>Online</li>
+
+                    </ul>
+
+                    <a href="login" class="btn btn-hth btn-sm mt-auto">View Contact</a>
+
+                </div>
+
+            </div>
+
+                    <div class="col-md-6 col-lg-4">
+
+                <div class="card card-hth h-100 p-3">
+
+                    <div class="d-flex justify-content-between mb-2">
+
+                        <span class="badge bg-success">Open</span>
+
+                        <small class="text-muted">#2</small>
+
+                    </div>
+
+                    <h6 class="fw-bold">Tutor needed: All Subjects</h6>
+
+                    <ul class="list-unstyled small mb-3">
+
+                        <li><i class="bi bi-mortarboard me-2 text-success"></i>Class X</li>
+
+                        <li><i class="bi bi-geo-alt me-2 text-success"></i>Delhi NCR</li>
+
+                        <li><i class="bi bi-cash me-2 text-success"></i>Fees: 5000-7000</li>
+
+                        <li><i class="bi bi-laptop me-2 text-success"></i>Online</li>
+
+                    </ul>
+
+                    <a href="login" class="btn btn-hth btn-sm mt-auto">View Contact</a>
+
+                </div>
+
+            </div>
+
+                    <div class="col-md-6 col-lg-4">
+
+                <div class="card card-hth h-100 p-3">
+
+                    <div class="d-flex justify-content-between mb-2">
+
+                        <span class="badge bg-success">Open</span>
+
+                        <small class="text-muted">#3</small>
+
+                    </div>
+
+                    <h6 class="fw-bold">Tutor needed: All Subjects</h6>
+
+                    <ul class="list-unstyled small mb-3">
+
+                        <li><i class="bi bi-mortarboard me-2 text-success"></i>Class III</li>
+
+                        <li><i class="bi bi-geo-alt me-2 text-success"></i>Delhi NCR</li>
+
+                        <li><i class="bi bi-cash me-2 text-success"></i>Fees: 3000-4000</li>
+
+                        <li><i class="bi bi-laptop me-2 text-success"></i>Offline</li>
+
+                    </ul>
+
+                    <a href="login" class="btn btn-hth btn-sm mt-auto">View Contact</a>
+
+                </div>
+
+            </div>
+
+            </div>
+
+</section>
+
+
+
+
+
+<section class="lp-section">
+
+    <div class="card card-hth p-4 p-lg-5">
+
+        <div class="row align-items-center g-4">
+
+            <div class="col-lg-5">
+
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" class="img-fluid mt-4" style="max-height:260px" role="img" aria-label="Teacher and student illustration">
+
+  <rect width="480" height="320" rx="24" fill="#0f6b5a"/>
+
+  <circle cx="380" cy="70" r="46" fill="#1a8a74"/>
+
+  <rect x="70" y="200" width="340" height="18" rx="6" fill="#e6f5f1"/>
+
+  <rect x="90" y="218" width="14" height="60" fill="#e6f5f1"/>
+
+  <rect x="376" y="218" width="14" height="60" fill="#e6f5f1"/>
+
+  <rect x="150" y="150" width="80" height="50" rx="6" fill="#ffffff"/>
+
+  <rect x="150" y="150" width="80" height="50" rx="6" fill="none" stroke="#0b2e27" stroke-width="3"/>
+
+  <line x1="190" y1="150" x2="190" y2="200" stroke="#0b2e27" stroke-width="3"/>
+
+  <circle cx="290" cy="112" r="24" fill="#fbd38d"/>
+
+  <path d="M262 150 Q290 124 318 150 L318 200 L262 200 Z" fill="#fde68a"/>
+
+  <path d="M262 112 Q290 74 318 112 L318 104 Q290 86 262 104 Z" fill="#7c2d12"/>
+
+  <circle cx="200" cy="108" r="20" fill="#fbd38d"/>
+
+  <path d="M176 146 Q200 124 224 146 L224 200 L176 200 Z" fill="#a7f3d0"/>
+
+  <path d="M178 104 Q200 78 222 104 L222 98 Q200 84 178 98 Z" fill="#451a03"/>
+
+  <rect x="250" y="56" width="90" height="0" fill="none"/>
+
+  <path d="M120 60 L176 40 L232 60 L176 80 Z" fill="#fff" opacity=".95"/>
+
+  <path d="M154 70 L154 88 Q176 98 198 88 L198 70 L176 80 Z" fill="#e6f5f1"/>
+
+  <line x1="232" y1="60" x2="232" y2="84" stroke="#fff" stroke-width="3"/>
+
+</svg>
+
+            </div>
+
+            <div class="col-lg-7">
+
+                <div class="lp-kicker">Achievements</div>
+
+                <h2 class="lp-title">Our Best Achievements</h2>
+
+                <p class="text-muted">Our progress shows how HomeTeacherHub helps students build strong learning habits, improve their marks, and grow in confidence.</p>
+
+                                    <div class="d-flex gap-3 mb-3">
+
+                        <i class="bi bi-speedometer fs-4 text-success"></i>
+
+                        <div><strong>Learning at Your Own Pace</strong><div class="small text-muted">Lessons adapt to each student, so progress is steady and stress-free.</div></div>
+
+                    </div>
+
+                                    <div class="d-flex gap-3 mb-3">
+
+                        <i class="bi bi-check2-circle fs-4 text-success"></i>
+
+                        <div><strong>Successful Exam Results</strong><div class="small text-muted">Regular home tuition has helped students move up a grade in school tests.</div></div>
+
+                    </div>
+
+                                    <div class="d-flex gap-3 mb-3">
+
+                        <i class="bi bi-chat-square-heart fs-4 text-success"></i>
+
+                        <div><strong>Positive Feedback</strong><div class="small text-muted">Parents and teachers share feedback every month to keep learning on track.</div></div>
+
+                    </div>
+
+                                    <div class="d-flex gap-3 mb-3">
+
+                        <i class="bi bi-graph-up-arrow fs-4 text-success"></i>
+
+                        <div><strong>Improved Academic Performance</strong><div class="small text-muted">Clear goals and regular practice build lasting academic skills.</div></div>
+
+                    </div>
+
+                            </div>
+
+        </div>
+
+        <div class="row g-3 text-center mt-3">
+
+            <div class="col-md-4"><div class="card p-3 border-0 bg-light"><i class="bi bi-people text-success fs-2"></i><h3 class="text-success mb-0">40,000+</h3><small class="text-muted">Students</small></div></div>
+
+            <div class="col-md-4"><div class="card p-3 border-0 bg-light"><i class="bi bi-bookmark-check text-success fs-2"></i><h3 class="text-success mb-0">35,000+</h3><small class="text-muted">Enquiries Saved</small></div></div>
+
+            <div class="col-md-4"><div class="card p-3 border-0 bg-light"><i class="bi bi-mortarboard text-success fs-2"></i><h3 class="text-success mb-0">57,000+</h3><small class="text-muted">Experienced Teachers</small></div></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+<section class="lp-section">
+
+    <h3 class="lp-title">Private Tutoring Services in Delhi</h3>
+
+    <p class="text-muted">Find private tutors in Delhi for school subjects, competitive exams and languages. Our verified teachers come to your home or teach online, with flexible timings and clear monthly fees.</p>
+
+    <h3 class="lp-title mt-4">One-on-One Learning Support in Mumbai</h3>
+
+    <p class="text-muted">Mumbai families can book one-on-one home tuition for every class level. Tutors focus on the student’s weak areas and share progress reports with parents.</p>
+
+    <h3 class="lp-title mt-4">Top-Rated Home Tutoring Network</h3>
+
+    <p class="text-muted">HomeTeacherHub connects students with experienced tutors across major cities, so you can compare profiles, qualifications and rates before you choose.</p>
+
+    <h3 class="lp-title mt-4">Advantages of Hiring a Private Tutor</h3>
+
+    <ul class="text-muted">
+
+        <li>Lessons are designed around your child’s needs.</li>
+
+        <li>Learning happens in a comfortable, familiar environment.</li>
+
+        <li>Flexible timings fit school and extra-curricular activities.</li>
+
+    </ul>
+
+    <h3 class="lp-title mt-4">Home Tutoring vs Coaching Centres</h3>
+
+    <ul class="text-muted">
+
+        <li><strong>Personalized attention:</strong> one teacher focuses only on your child.</li>
+
+        <li><strong>Comfort:</strong> no travel time and a calm place to study.</li>
+
+        <li><strong>Flexibility:</strong> reschedule lessons around family plans.</li>
+
+    </ul>
+
+    <div class="text-center mt-4"><a href="forms" class="btn btn-hth">Find Tutors Near Me</a></div>
+
+</section>
+
+
+
+
+
+<section class="lp-section">
+
+    <div class="text-center mb-4">
+
+        <h2 class="lp-title">Testimonial: What our <span>Teachers Say</span></h2>
+
+    </div>
+
+    <div class="row g-4 align-items-center">
+
+        <div class="col-lg-6">
+
+            <div class="card card-hth p-4">
+
+                <i class="bi bi-quote fs-1 text-success"></i>
+
+                <p class="text-muted">Joining HomeTeacherHub gave me steady students and a clear monthly income. The platform handles enquiries, so I can focus on teaching.</p>
+
+                <small class="text-muted"><em>Sample testimonial. Replace with real teacher feedback before launch.</em></small>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-6">
+
+            <h4 class="lp-title">Why tutors choose HomeTeacherHub</h4>
+
+            <ul class="list-unstyled">
+
+                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Verified enquiries from families near you</li>
+
+                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Flexible plans with credits you control</li>
+
+                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Simple profile and invoice tracking</li>
+
+            </ul>
+
+            <a href="tutor-register" class="btn btn-hth">Become a Tutor</a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+<section class="lp-section">
+
+    <div class="text-center mb-4">
+
+        <h2 class="lp-title">Find Tutors in Your <span>City</span></h2>
+
+    </div>
+
+    <div class="row g-4">
+
+                    <div class="col-sm-6 col-lg-3">
+
+                <div class="card card-hth h-100">
+
+                    <div class="city-banner" style="background: linear-gradient(135deg,#0f6b5a,#1a8a74)"><i class="bi bi-geo-alt-fill"></i></div>
+
+                    <div class="card-body">
+
+                        <h6 class="fw-bold">Delhi</h6>
+
+                        <p class="small text-muted">Home tutors for school, college and exam preparation.</p>
+
+                        <a href="forms" class="btn btn-hth btn-sm w-100">Find Tutors in Delhi</a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+                    <div class="col-sm-6 col-lg-3">
+
+                <div class="card card-hth h-100">
+
+                    <div class="city-banner" style="background: linear-gradient(135deg,#1e3a8a,#3b82f6)"><i class="bi bi-geo-alt-fill"></i></div>
+
+                    <div class="card-body">
+
+                        <h6 class="fw-bold">Mumbai</h6>
+
+                        <p class="small text-muted">Home tutors for school, college and exam preparation.</p>
+
+                        <a href="forms" class="btn btn-hth btn-sm w-100">Find Tutors in Mumbai</a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+                    <div class="col-sm-6 col-lg-3">
+
+                <div class="card card-hth h-100">
+
+                    <div class="city-banner" style="background: linear-gradient(135deg,#7c2d12,#ea580c)"><i class="bi bi-geo-alt-fill"></i></div>
+
+                    <div class="card-body">
+
+                        <h6 class="fw-bold">Bangalore</h6>
+
+                        <p class="small text-muted">Home tutors for school, college and exam preparation.</p>
+
+                        <a href="forms" class="btn btn-hth btn-sm w-100">Find Tutors in Bangalore</a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+                    <div class="col-sm-6 col-lg-3">
+
+                <div class="card card-hth h-100">
+
+                    <div class="city-banner" style="background: linear-gradient(135deg,#4c1d95,#8b5cf6)"><i class="bi bi-geo-alt-fill"></i></div>
+
+                    <div class="card-body">
+
+                        <h6 class="fw-bold">Chennai</h6>
+
+                        <p class="small text-muted">Home tutors for school, college and exam preparation.</p>
+
+                        <a href="forms" class="btn btn-hth btn-sm w-100">Find Tutors in Chennai</a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+                    <div class="col-sm-6 col-lg-3">
+
+                <div class="card card-hth h-100">
+
+                    <div class="city-banner" style="background: linear-gradient(135deg,#831843,#db2777)"><i class="bi bi-geo-alt-fill"></i></div>
+
+                    <div class="card-body">
+
+                        <h6 class="fw-bold">Kolkata</h6>
+
+                        <p class="small text-muted">Home tutors for school, college and exam preparation.</p>
+
+                        <a href="forms" class="btn btn-hth btn-sm w-100">Find Tutors in Kolkata</a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+                    <div class="col-sm-6 col-lg-3">
+
+                <div class="card card-hth h-100">
+
+                    <div class="city-banner" style="background: linear-gradient(135deg,#134e4a,#14b8a6)"><i class="bi bi-geo-alt-fill"></i></div>
+
+                    <div class="card-body">
+
+                        <h6 class="fw-bold">Hyderabad</h6>
+
+                        <p class="small text-muted">Home tutors for school, college and exam preparation.</p>
+
+                        <a href="forms" class="btn btn-hth btn-sm w-100">Find Tutors in Hyderabad</a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+                    <div class="col-sm-6 col-lg-3">
+
+                <div class="card card-hth h-100">
+
+                    <div class="city-banner" style="background: linear-gradient(135deg,#713f12,#ca8a04)"><i class="bi bi-geo-alt-fill"></i></div>
+
+                    <div class="card-body">
+
+                        <h6 class="fw-bold">Pune</h6>
+
+                        <p class="small text-muted">Home tutors for school, college and exam preparation.</p>
+
+                        <a href="forms" class="btn btn-hth btn-sm w-100">Find Tutors in Pune</a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+                    <div class="col-sm-6 col-lg-3">
+
+                <div class="card card-hth h-100">
+
+                    <div class="city-banner" style="background: linear-gradient(135deg,#1f2937,#4b5563)"><i class="bi bi-geo-alt-fill"></i></div>
+
+                    <div class="card-body">
+
+                        <h6 class="fw-bold">Ahmedabad</h6>
+
+                        <p class="small text-muted">Home tutors for school, college and exam preparation.</p>
+
+                        <a href="forms" class="btn btn-hth btn-sm w-100">Find Tutors in Ahmedabad</a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            </div>
+
+</section>
+
+
+
+<footer class="lp-footer mb-4">
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <h5 class="text-white">HomeTeacherHub Online Learning Platform</h5>
+            <p class="small">Connecting students with trusted home tutors and online teachers across India. Find the right teacher for every subject and class.</p>
+            <div class="d-flex gap-3 fs-5">
+                <i class="bi bi-facebook"></i><i class="bi bi-instagram"></i><i class="bi bi-twitter-x"></i><i class="bi bi-linkedin"></i>
+            </div>
+        </div>
+        <div class="col-6 col-lg-2">
+            <strong class="text-white">Quick Links</strong>
+            <a href="forms">Find Teachers</a>
+            <a href="tutor-register">Tutor Section</a>
+            <a href="login">Sign In</a>
+        </div>
+        <div class="col-6 col-lg-2">
+            <strong class="text-white">Support</strong>
+            <a href="#">FAQ</a>
+            <a href="#">Contact Us</a>
+            <a href="#">Privacy Policy</a>
+        </div>
+        <div class="col-6 col-lg-2">
+            <strong class="text-white">Cities</strong>
+            <a href="forms">Delhi</a>
+            <a href="forms">Mumbai</a>
+            <a href="forms">Bangalore</a>
+        </div>
+        <div class="col-6 col-lg-2">
+            <strong class="text-white">For Tutors</strong>
+            <a href="tutor-register">Register</a>
+            <a href="login">Dashboard</a>
+        </div>
+    </div>
+    <hr class="border-secondary my-4">
+    <small>© 2026 HomeTeacherHub. All rights reserved.</small>
+</footer>
+</main>
+
+<script>document.querySelectorAll("form").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault();alert("Demo only: this form is not connected to a server.");});});</script></body>
+
+</html>
+

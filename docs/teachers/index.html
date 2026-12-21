@@ -1,0 +1,384 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Search Teachers</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+
+        body { background: #eef7f4; color: #0b2e27; }
+
+        .topbar { background: linear-gradient(90deg, #052f29, #0f5f52); }
+
+        .topbar .navbar-brand, .topbar .nav-link { color: #e6f5f1; font-weight: 600; }
+
+        .topbar .nav-link:hover { color: #fff; }
+
+        .hero { background: linear-gradient(160deg, #063b33, #0f6b5a); color: #fff; border-radius: 16px; padding: 64px 24px; }
+
+        .btn-hth { background: #1a8a74; color: #fff; border: 0; }
+
+        .btn-hth:hover { background: #15705f; color: #fff; }
+
+        .card-hth { border: 0; border-radius: 14px; box-shadow: 0 6px 20px rgba(7, 59, 51, .08); }
+
+    </style>
+
+</head>
+
+<body><div style="background:#052f29;color:#cfe9e3;text-align:center;padding:6px 10px;font-size:13px">Static demo of HomeTeacherHub. Forms and sign-in are not connected to a server.</div>
+
+<nav class="navbar navbar-expand topbar py-3">
+
+    <div class="container">
+
+        <a class="navbar-brand" href="../">Home Teachers Hub</a>
+
+        <div class="navbar-nav me-auto">
+
+            <a class="nav-link" href="../teachers">Find Teachers</a>
+
+            <a class="nav-link" href="../tutor-register">Tutor Section</a>
+
+        </div>
+
+        <div class="navbar-nav align-items-center">
+
+                            <a class="nav-link" href="../login"><i class="bi bi-box-arrow-in-right me-1"></i>Sign In</a>
+
+                <a class="btn btn-light btn-sm" href="../tutor-register">Sign Up</a>
+
+                    </div>
+
+    </div>
+
+</nav>
+
+<main class="container py-4">
+
+        <style>
+    .lp-kicker { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: #1a8a74; font-weight: 700; }
+    .filter-card { background: #fff; border-radius: 14px; box-shadow: 0 6px 20px rgba(7,59,51,.08); padding: 16px; margin-bottom: 14px; }
+    .filter-card h6 { font-weight: 700; margin-bottom: 10px; }
+    .filter-list { max-height: 220px; overflow-y: auto; font-size: .9rem; }
+    .teacher-card { border: 0; border-radius: 14px; box-shadow: 0 6px 20px rgba(7,59,51,.08); height: 100%; }
+    .fee-box { background: #eef7f4; border-radius: 10px; padding: 8px 12px; text-align: center; min-width: 96px; }
+    .fee-box small { color: #1a8a74; font-weight: 700; letter-spacing: .06em; }
+    .info-row { background: #f5faf8; border-radius: 10px; padding: 8px 12px; font-size: .9rem; }
+    .tag { display: inline-block; border: 1px solid #b8dcd2; color: #0f5f52; border-radius: 999px; padding: 2px 10px; font-size: .78rem; margin: 2px; }
+</style>
+
+<form method="get" action="../teachers" id="teacher-search">
+    <div class="card card-hth p-4 mb-4">
+        <div class="lp-kicker">Tutor marketplace</div>
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+            <div>
+                <h2 class="fw-bold mb-1" style="color:#0b2e27">Search Teachers</h2>
+                <p class="text-muted mb-2">Find qualified tutors in your area. Filter by location, class and subject.</p>
+                <span class="badge bg-success-subtle text-success border border-success-subtle"><i class="bi bi-award me-1"></i>Showing 8 tutors</span>
+            </div>
+            <div class="d-flex gap-2 flex-wrap">
+                <div class="input-group" style="width:280px">
+                    <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                    <input name="q" value="" class="form-control" placeholder="Search by name, subject or location">
+                </div>
+                <select name="sort" class="form-select" style="width:190px" onchange="this.form.submit()">
+                    <option value="">Name (A–Z)</option>
+                    <option value="experience" >Most experienced</option>
+                    <option value="fees_low" >Fees: low to high</option>
+                    <option value="fees_high" >Fees: high to low</option>
+                </select>
+                <button class="btn btn-hth">Search</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <aside class="col-lg-3">
+            <div class="filter-card">
+                <h6><i class="bi bi-funnel me-1 text-success"></i>Refine tutor search</h6>
+                <a href="../teachers" class="small text-muted">Clear all filters</a>
+            </div>
+
+            <div class="filter-card">
+                <h6><i class="bi bi-geo-alt me-1 text-success"></i>Location</h6>
+                <div class="filter-list">
+                    <div class="form-check"><input class="form-check-input" type="radio" name="location" value="" id="loc-any" checked onchange="this.form.submit()"><label class="form-check-label" for="loc-any">Any</label></div>
+                                            <div class="form-check"><input class="form-check-input" type="radio" name="location" value="Delhi" id="loc-0"  onchange="this.form.submit()"><label class="form-check-label" for="loc-0">Delhi</label></div>
+                                            <div class="form-check"><input class="form-check-input" type="radio" name="location" value="Dwarka" id="loc-1"  onchange="this.form.submit()"><label class="form-check-label" for="loc-1">Dwarka</label></div>
+                                            <div class="form-check"><input class="form-check-input" type="radio" name="location" value="Faridabad" id="loc-2"  onchange="this.form.submit()"><label class="form-check-label" for="loc-2">Faridabad</label></div>
+                                            <div class="form-check"><input class="form-check-input" type="radio" name="location" value="Ghaziabad" id="loc-3"  onchange="this.form.submit()"><label class="form-check-label" for="loc-3">Ghaziabad</label></div>
+                                            <div class="form-check"><input class="form-check-input" type="radio" name="location" value="Gurugram" id="loc-4"  onchange="this.form.submit()"><label class="form-check-label" for="loc-4">Gurugram</label></div>
+                                            <div class="form-check"><input class="form-check-input" type="radio" name="location" value="Noida" id="loc-5"  onchange="this.form.submit()"><label class="form-check-label" for="loc-5">Noida</label></div>
+                                            <div class="form-check"><input class="form-check-input" type="radio" name="location" value="Saket" id="loc-6"  onchange="this.form.submit()"><label class="form-check-label" for="loc-6">Saket</label></div>
+                                    </div>
+            </div>
+
+            <div class="filter-card">
+                <h6><i class="bi bi-mortarboard me-1 text-success"></i>Class</h6>
+                <div class="filter-list">
+                    <div class="form-check"><input class="form-check-input" type="radio" name="class" value="" id="cls-any" checked onchange="this.form.submit()"><label class="form-check-label" for="cls-any">Any</label></div>
+                                            <div class="form-check"><input class="form-check-input" type="radio" name="class" value="Nursery" id="cls-0"  onchange="this.form.submit()"><label class="form-check-label" for="cls-0">Nursery</label></div>
+                                            <div class="form-check"><input class="form-check-input" type="radio" name="class" value="Class I–V" id="cls-1"  onchange="this.form.submit()"><label class="form-check-label" for="cls-1">Class I–V</label></div>
+                                            <div class="form-check"><input class="form-check-input" type="radio" name="class" value="Class VI–VIII" id="cls-2"  onchange="this.form.submit()"><label class="form-check-label" for="cls-2">Class VI–VIII</label></div>
+                                            <div class="form-check"><input class="form-check-input" type="radio" name="class" value="Class IX–X" id="cls-3"  onchange="this.form.submit()"><label class="form-check-label" for="cls-3">Class IX–X</label></div>
+                                            <div class="form-check"><input class="form-check-input" type="radio" name="class" value="Class XI–XII" id="cls-4"  onchange="this.form.submit()"><label class="form-check-label" for="cls-4">Class XI–XII</label></div>
+                                            <div class="form-check"><input class="form-check-input" type="radio" name="class" value="Undergraduate" id="cls-5"  onchange="this.form.submit()"><label class="form-check-label" for="cls-5">Undergraduate</label></div>
+                                    </div>
+            </div>
+
+            <div class="filter-card">
+                <h6><i class="bi bi-book me-1 text-success"></i>Subject</h6>
+                <div class="filter-list">
+                    <div class="form-check"><input class="form-check-input" type="radio" name="subject" value="" id="sub-any" checked onchange="this.form.submit()"><label class="form-check-label" for="sub-any">Any</label></div>
+                                            <div class="form-check"><input class="form-check-input" type="radio" name="subject" value="Mathematics" id="sub-0"  onchange="this.form.submit()"><label class="form-check-label" for="sub-0">Mathematics</label></div>
+                                            <div class="form-check"><input class="form-check-input" type="radio" name="subject" value="Science" id="sub-1"  onchange="this.form.submit()"><label class="form-check-label" for="sub-1">Science</label></div>
+                                            <div class="form-check"><input class="form-check-input" type="radio" name="subject" value="Biology" id="sub-2"  onchange="this.form.submit()"><label class="form-check-label" for="sub-2">Biology</label></div>
+                                            <div class="form-check"><input class="form-check-input" type="radio" name="subject" value="Physics" id="sub-3"  onchange="this.form.submit()"><label class="form-check-label" for="sub-3">Physics</label></div>
+                                            <div class="form-check"><input class="form-check-input" type="radio" name="subject" value="Chemistry" id="sub-4"  onchange="this.form.submit()"><label class="form-check-label" for="sub-4">Chemistry</label></div>
+                                            <div class="form-check"><input class="form-check-input" type="radio" name="subject" value="English" id="sub-5"  onchange="this.form.submit()"><label class="form-check-label" for="sub-5">English</label></div>
+                                            <div class="form-check"><input class="form-check-input" type="radio" name="subject" value="Hindi" id="sub-6"  onchange="this.form.submit()"><label class="form-check-label" for="sub-6">Hindi</label></div>
+                                            <div class="form-check"><input class="form-check-input" type="radio" name="subject" value="Accounts" id="sub-7"  onchange="this.form.submit()"><label class="form-check-label" for="sub-7">Accounts</label></div>
+                                            <div class="form-check"><input class="form-check-input" type="radio" name="subject" value="Economics" id="sub-8"  onchange="this.form.submit()"><label class="form-check-label" for="sub-8">Economics</label></div>
+                                            <div class="form-check"><input class="form-check-input" type="radio" name="subject" value="Commerce" id="sub-9"  onchange="this.form.submit()"><label class="form-check-label" for="sub-9">Commerce</label></div>
+                                            <div class="form-check"><input class="form-check-input" type="radio" name="subject" value="History" id="sub-10"  onchange="this.form.submit()"><label class="form-check-label" for="sub-10">History</label></div>
+                                            <div class="form-check"><input class="form-check-input" type="radio" name="subject" value="Geography" id="sub-11"  onchange="this.form.submit()"><label class="form-check-label" for="sub-11">Geography</label></div>
+                                            <div class="form-check"><input class="form-check-input" type="radio" name="subject" value="Social Studies" id="sub-12"  onchange="this.form.submit()"><label class="form-check-label" for="sub-12">Social Studies</label></div>
+                                            <div class="form-check"><input class="form-check-input" type="radio" name="subject" value="Computer Science" id="sub-13"  onchange="this.form.submit()"><label class="form-check-label" for="sub-13">Computer Science</label></div>
+                                            <div class="form-check"><input class="form-check-input" type="radio" name="subject" value="Music" id="sub-14"  onchange="this.form.submit()"><label class="form-check-label" for="sub-14">Music</label></div>
+                                    </div>
+            </div>
+        </aside>
+
+        <div class="col-lg-9">
+            <div class="row g-4">
+                                    <div class="col-md-6">
+                        <div class="card teacher-card p-4">
+                            <div class="d-flex justify-content-between align-items-start gap-2">
+                                <div>
+                                    <h5 class="fw-bold mb-0">Asha Verma</h5>
+                                    <small class="text-success">B.Ed</small>
+                                </div>
+                                <div class="fee-box">
+                                    <small>FEES</small>
+                                    <div class="fw-bold">₹500</div>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-2 flex-wrap my-3">
+                                <span class="badge bg-warning-subtle text-dark border"><i class="bi bi-briefcase me-1"></i>3 years experience</span>
+                                <span class="badge bg-light text-dark border"><i class="bi bi-laptop me-1"></i>Online</span>
+                            </div>
+                            <div class="info-row mb-2"><i class="bi bi-geo-alt text-success me-2"></i>Delhi</div>
+                            <div class="info-row mb-3"><i class="bi bi-mortarboard text-success me-2"></i>Class I–V, Class VI–VIII</div>
+                            <div class="small fw-bold text-uppercase text-muted mb-1">Subjects</div>
+                            <div class="mb-3">
+                                                                    <span class="tag">English</span>
+                                                                    <span class="tag">Hindi</span>
+                                                            </div>
+                            <a href="../login" class="btn btn-hth w-100 mt-auto">Sign in to contact <i class="bi bi-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                                    <div class="col-md-6">
+                        <div class="card teacher-card p-4">
+                            <div class="d-flex justify-content-between align-items-start gap-2">
+                                <div>
+                                    <h5 class="fw-bold mb-0">Dinesh Rana</h5>
+                                    <small class="text-success">Qualification not listed</small>
+                                </div>
+                                <div class="fee-box">
+                                    <small>FEES</small>
+                                    <div class="fw-bold">₹0</div>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-2 flex-wrap my-3">
+                                <span class="badge bg-warning-subtle text-dark border"><i class="bi bi-briefcase me-1"></i>0 years experience</span>
+                                <span class="badge bg-light text-dark border"><i class="bi bi-laptop me-1"></i>Online</span>
+                            </div>
+                            <div class="info-row mb-2"><i class="bi bi-geo-alt text-success me-2"></i>Location not listed</div>
+                            <div class="info-row mb-3"><i class="bi bi-mortarboard text-success me-2"></i>Classes not listed</div>
+                            <div class="small fw-bold text-uppercase text-muted mb-1">Subjects</div>
+                            <div class="mb-3">
+                                                            </div>
+                            <a href="../login" class="btn btn-hth w-100 mt-auto">Sign in to contact <i class="bi bi-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                                    <div class="col-md-6">
+                        <div class="card teacher-card p-4">
+                            <div class="d-flex justify-content-between align-items-start gap-2">
+                                <div>
+                                    <h5 class="fw-bold mb-0">Imran Ahmed</h5>
+                                    <small class="text-success">M.Com, CA Inter</small>
+                                </div>
+                                <div class="fee-box">
+                                    <small>FEES</small>
+                                    <div class="fw-bold">₹500</div>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-2 flex-wrap my-3">
+                                <span class="badge bg-warning-subtle text-dark border"><i class="bi bi-briefcase me-1"></i>5 years experience</span>
+                                <span class="badge bg-light text-dark border"><i class="bi bi-laptop me-1"></i>Online</span>
+                            </div>
+                            <div class="info-row mb-2"><i class="bi bi-geo-alt text-success me-2"></i>Dwarka</div>
+                            <div class="info-row mb-3"><i class="bi bi-mortarboard text-success me-2"></i>Class XI–XII, Undergraduate</div>
+                            <div class="small fw-bold text-uppercase text-muted mb-1">Subjects</div>
+                            <div class="mb-3">
+                                                                    <span class="tag">Accounts</span>
+                                                                    <span class="tag">Economics</span>
+                                                                    <span class="tag">Commerce</span>
+                                                            </div>
+                            <a href="../login" class="btn btn-hth w-100 mt-auto">Sign in to contact <i class="bi bi-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                                    <div class="col-md-6">
+                        <div class="card teacher-card p-4">
+                            <div class="d-flex justify-content-between align-items-start gap-2">
+                                <div>
+                                    <h5 class="fw-bold mb-0">Meera Kapoor</h5>
+                                    <small class="text-success">M.Sc Mathematics</small>
+                                </div>
+                                <div class="fee-box">
+                                    <small>FEES</small>
+                                    <div class="fw-bold">₹700</div>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-2 flex-wrap my-3">
+                                <span class="badge bg-warning-subtle text-dark border"><i class="bi bi-briefcase me-1"></i>6 years experience</span>
+                                <span class="badge bg-light text-dark border"><i class="bi bi-laptop me-1"></i>Online</span>
+                            </div>
+                            <div class="info-row mb-2"><i class="bi bi-geo-alt text-success me-2"></i>Saket</div>
+                            <div class="info-row mb-3"><i class="bi bi-mortarboard text-success me-2"></i>Class VI–VIII, Class IX–X</div>
+                            <div class="small fw-bold text-uppercase text-muted mb-1">Subjects</div>
+                            <div class="mb-3">
+                                                                    <span class="tag">Mathematics</span>
+                                                                    <span class="tag">Science</span>
+                                                            </div>
+                            <a href="../login" class="btn btn-hth w-100 mt-auto">Sign in to contact <i class="bi bi-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                                    <div class="col-md-6">
+                        <div class="card teacher-card p-4">
+                            <div class="d-flex justify-content-between align-items-start gap-2">
+                                <div>
+                                    <h5 class="fw-bold mb-0">Pooja Nair</h5>
+                                    <small class="text-success">M.Sc Biology</small>
+                                </div>
+                                <div class="fee-box">
+                                    <small>FEES</small>
+                                    <div class="fw-bold">₹550</div>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-2 flex-wrap my-3">
+                                <span class="badge bg-warning-subtle text-dark border"><i class="bi bi-briefcase me-1"></i>4 years experience</span>
+                                <span class="badge bg-light text-dark border"><i class="bi bi-laptop me-1"></i>Online</span>
+                            </div>
+                            <div class="info-row mb-2"><i class="bi bi-geo-alt text-success me-2"></i>Ghaziabad</div>
+                            <div class="info-row mb-3"><i class="bi bi-mortarboard text-success me-2"></i>Class IX–X, Class XI–XII</div>
+                            <div class="small fw-bold text-uppercase text-muted mb-1">Subjects</div>
+                            <div class="mb-3">
+                                                                    <span class="tag">Biology</span>
+                                                                    <span class="tag">Chemistry</span>
+                                                            </div>
+                            <a href="../login" class="btn btn-hth w-100 mt-auto">Sign in to contact <i class="bi bi-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                                    <div class="col-md-6">
+                        <div class="card teacher-card p-4">
+                            <div class="d-flex justify-content-between align-items-start gap-2">
+                                <div>
+                                    <h5 class="fw-bold mb-0">Rohit Gupta</h5>
+                                    <small class="text-success">B.Tech, M.Tech</small>
+                                </div>
+                                <div class="fee-box">
+                                    <small>FEES</small>
+                                    <div class="fw-bold">₹600</div>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-2 flex-wrap my-3">
+                                <span class="badge bg-warning-subtle text-dark border"><i class="bi bi-briefcase me-1"></i>8 years experience</span>
+                                <span class="badge bg-light text-dark border"><i class="bi bi-laptop me-1"></i>Online</span>
+                            </div>
+                            <div class="info-row mb-2"><i class="bi bi-geo-alt text-success me-2"></i>Noida</div>
+                            <div class="info-row mb-3"><i class="bi bi-mortarboard text-success me-2"></i>Class IX–X, Class XI–XII</div>
+                            <div class="small fw-bold text-uppercase text-muted mb-1">Subjects</div>
+                            <div class="mb-3">
+                                                                    <span class="tag">Physics</span>
+                                                                    <span class="tag">Chemistry</span>
+                                                                    <span class="tag">Mathematics</span>
+                                                            </div>
+                            <a href="../login" class="btn btn-hth w-100 mt-auto">Sign in to contact <i class="bi bi-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                                    <div class="col-md-6">
+                        <div class="card teacher-card p-4">
+                            <div class="d-flex justify-content-between align-items-start gap-2">
+                                <div>
+                                    <h5 class="fw-bold mb-0">Sunita Rao</h5>
+                                    <small class="text-success">M.A English</small>
+                                </div>
+                                <div class="fee-box">
+                                    <small>FEES</small>
+                                    <div class="fw-bold">₹800</div>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-2 flex-wrap my-3">
+                                <span class="badge bg-warning-subtle text-dark border"><i class="bi bi-briefcase me-1"></i>12 years experience</span>
+                                <span class="badge bg-light text-dark border"><i class="bi bi-laptop me-1"></i>Online</span>
+                            </div>
+                            <div class="info-row mb-2"><i class="bi bi-geo-alt text-success me-2"></i>Gurugram</div>
+                            <div class="info-row mb-3"><i class="bi bi-mortarboard text-success me-2"></i>Class I–V, Class VI–VIII</div>
+                            <div class="small fw-bold text-uppercase text-muted mb-1">Subjects</div>
+                            <div class="mb-3">
+                                                                    <span class="tag">English</span>
+                                                                    <span class="tag">Hindi</span>
+                                                            </div>
+                            <a href="../login" class="btn btn-hth w-100 mt-auto">Sign in to contact <i class="bi bi-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                                    <div class="col-md-6">
+                        <div class="card teacher-card p-4">
+                            <div class="d-flex justify-content-between align-items-start gap-2">
+                                <div>
+                                    <h5 class="fw-bold mb-0">Vikram Joshi</h5>
+                                    <small class="text-success">B.A History, B.Ed</small>
+                                </div>
+                                <div class="fee-box">
+                                    <small>FEES</small>
+                                    <div class="fw-bold">₹450</div>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-2 flex-wrap my-3">
+                                <span class="badge bg-warning-subtle text-dark border"><i class="bi bi-briefcase me-1"></i>9 years experience</span>
+                                <span class="badge bg-light text-dark border"><i class="bi bi-laptop me-1"></i>Online</span>
+                            </div>
+                            <div class="info-row mb-2"><i class="bi bi-geo-alt text-success me-2"></i>Faridabad</div>
+                            <div class="info-row mb-3"><i class="bi bi-mortarboard text-success me-2"></i>Nursery, Class I–V</div>
+                            <div class="small fw-bold text-uppercase text-muted mb-1">Subjects</div>
+                            <div class="mb-3">
+                                                                    <span class="tag">History</span>
+                                                                    <span class="tag">Geography</span>
+                                                                    <span class="tag">Social Studies</span>
+                                                            </div>
+                            <a href="../login" class="btn btn-hth w-100 mt-auto">Sign in to contact <i class="bi bi-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                            </div>
+            <div class="mt-4 d-flex justify-content-center"></div>
+        </div>
+    </div>
+</form>
+</main>
+
+<script>document.querySelectorAll("form").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault();alert("Demo only: this form is not connected to a server.");});});</script></body>
+
+</html>
+
