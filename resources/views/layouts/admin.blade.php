@@ -16,6 +16,16 @@
         .page-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 16px; }
         .panel { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 24px; }
         table td, table th { vertical-align: middle; }
+        .panel { overflow-x: auto; }
+        @media (max-width: 991.98px) {
+            .sidebar { position: static; width: auto; border-right: 0; border-bottom: 1px solid #e5e7eb; padding: 10px 0; }
+            .sidebar .brand { padding: 0 16px 6px; }
+            .sidebar nav.nav { flex-direction: row !important; overflow-x: auto; white-space: nowrap; padding: 0 8px; }
+            .sidebar .nav-link { padding: 8px 12px; }
+            .sidebar form { margin-top: 0 !important; padding: 0 16px !important; }
+            .content { margin-left: 0; padding: 16px; }
+            .page-title { font-size: 1.25rem; }
+        }
     </style>
 </head>
 <body>
