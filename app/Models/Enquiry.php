@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Notifications\NewEnquiry;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\DB;
@@ -13,12 +14,36 @@ class Enquiry extends Model
     protected $fillable = [
         'student_name', 'phone', 'gender_required', 'location', 'teaching_mode', 'grade',
         'subjects', 'sessions_per_month', 'budget', 'start_date', 'requirements',
-        'views_count', 'status', 'close_reason',
+        'views_count', 'status', 'close_reason', 'email',
     ];
 
     protected $casts = ['start_date' => 'date'];
 
     public function views(): HasMany { return $this->hasMany(EnquiryView::class); }
+
+    /** "Class VII", but "Nursery" and "B.Tech" stay as they are. */
+    public function classLabel(): string
+    {
+        return preg_match('/^[IVX]+$/', $this->grade) ? "Class {$this->grade}" : $this->grade;
+    }
+
+    /** Emails tutors who have credits and teach this. Plans with advance alerts hear 15 minutes before the rest. */
+    public function alertTeachers(): void
+    {
+        if ($this->status !== 'Open') {
+            return;
+        }
+
+        Teacher::whereHas('subscriptions', fn ($q) => $q->active()->whereColumn('leads_used', '<', 'leads_total'))
+            ->with(['subscriptions' => fn ($q) => $q->active()->with('plan')])
+            ->each(function (Teacher $t) {
+                if (! $t->suits($this)) {
+                    return;
+                }
+                $early = $t->subscriptions->contains(fn ($s) => in_array(Plan::ADVANCE_ALERTS, $s->plan?->features ?? [], true));
+                $t->notify((new NewEnquiry($this))->delay($early ? null : now()->addMinutes(15)));
+            });
+    }
 
     /**
      * Teacher spends one lead credit to unlock this enquiry's contact.

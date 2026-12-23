@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Search Students · Home Teachers Hub</title>
+    <meta name="description" content="Find home tutors and online teachers by subject, class and area, or register as a tutor.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        html { scroll-padding-top: 84px; }
+        body { background: linear-gradient(135deg, #e4f3ef, #f8fcfb 60%, #dff1ec) fixed; color: #0b2e27; font-family: "Times New Roman", Times, serif; }
+        .topbar { background: linear-gradient(180deg, #06302a, #0c5a4d); z-index: 1030; }
+        .topbar .navbar-brand, .topbar .nav-link { color: #e6f5f1; font-weight: 600; }
+        .topbar .nav-link:hover, .topbar .nav-link.show { color: #fff; }
+        .topbar .dropdown-menu { background: #0a4a3f; border: 0; border-radius: 12px; margin-top: 0; }
+        .topbar .dropdown-item { color: #e6f5f1; padding: 8px 18px; }
+        .topbar .dropdown-item:hover, .topbar .dropdown-item:focus { background: #0f6b5a; color: #fff; }
+        @media (min-width: 992px) { .topbar .dropdown:hover .dropdown-menu { display: block; } }
+        .btn-hth { background: #0f7a67; color: #fff; border: 0; }
+        .btn-hth:hover, .btn-hth:focus-visible { background: #0b5f50; color: #fff; }
+        .card-hth { border: 0; border-radius: 16px; box-shadow: 0 6px 20px rgba(7, 59, 51, .08); }
+        .lp-kicker { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: #12705f; font-weight: 700; }
+        .lp-title { font-weight: 700; color: #0b2e27; }
+        .lp-title span { color: #12705f; }
+        .lp-section { padding: 48px 0; }
+        .icon-disc { width: 44px; height: 44px; border-radius: 50%; background: #c9e8df; color: #0f6b5a; display: inline-flex; align-items: center; justify-content: center; font-size: 1.2rem; flex: none; }
+        .tag { display: inline-block; border: 1px solid #b8dcd2; background: #e3f4ef; color: #0b5346; border-radius: 999px; padding: 2px 12px; font-size: .82rem; margin: 2px; }
+        .info-row { background: #f0f8f5; border-radius: 10px; padding: 8px 12px; font-size: .92rem; }
+        .page-hero { background: linear-gradient(rgba(5, 47, 41, .88), rgba(11, 83, 70, .88)), repeating-linear-gradient(45deg, #0f6b5a 0 14px, #1a8a74 14px 28px); color: #fff; padding: 84px 16px; text-align: center; }
+        .site-footer { background: #052f29; color: #cfe9e3; padding: 48px 0 24px; }
+        .site-footer a { color: #cfe9e3; text-decoration: none; }
+        .site-footer a:hover { color: #fff; text-decoration: underline; }
+        .site-footer .col a { display: block; margin-top: 8px; }
+    </style>
+</head>
+<body><div style="background:#052f29;color:#cfe9e3;text-align:center;padding:6px 10px;font-size:13px">Static demo of HomeTeacherHub with sample data. Forms and sign-in are not connected to a server.</div>
+<nav class="navbar navbar-expand-lg navbar-dark topbar py-3 sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="../"><i class="bi bi-journal-bookmark-fill me-2"></i>Home Teachers Hub</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <div class="navbar-nav me-auto">
+                <div class="nav-item dropdown">
+                    <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">One-to-One Class</button>
+                    <div class="dropdown-menu"><a class="dropdown-item" href="../teachers">Search Teachers</a><a class="dropdown-item" href="../students">Search Students</a><a class="dropdown-item" href="../forms">Post Requirement</a><a class="dropdown-item" href="../tutor-register">Hire As Tutor</a><a class="dropdown-item" href="../tutor-register">Apply as Tutor</a></div>
+                </div>
+                <a class="nav-link" href="../tutor-register">Tutor Section</a>
+                <a class="nav-link" href="../testimonials">Testimonials</a>
+                <a class="nav-link" href="../payonline">Pay Online</a>
+                <div class="nav-item dropdown">
+                    <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">More</button>
+                    <div class="dropdown-menu"><a class="dropdown-item" href="../about">About</a><a class="dropdown-item" href="../privacy">Privacy Policy</a><a class="dropdown-item" href="../refund">Refund And Cancellation</a><a class="dropdown-item" href="../terms">Terms And Conditions</a><a class="dropdown-item" href="../contact">Contact Us</a></div>
+                </div>
+            </div>
+            <div class="d-flex gap-2 align-items-center mt-2 mt-lg-0">
+                                    <a class="btn btn-outline-light btn-sm rounded-pill px-3" href="../login">Sign In</a>
+                    <a class="btn btn-light btn-sm rounded-pill px-3" href="../tutor-register">Sign Up</a>
+                            </div>
+        </div>
+    </div>
+</nav>
+<main class="container py-4">
+        <form method="get" action="../students">
+    <div class="card card-hth p-4 mb-4">
+        <div class="lp-kicker">Marketplace</div>
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+            <div>
+                <h1 class="lp-title h2 mb-1">Search Students</h1>
+                <p class="text-muted mb-2">Find open tuition enquiries by location, class, subject and budget.</p>
+                <span class="tag"><i class="bi bi-people me-1"></i>Showing 4 leads</span>
+            </div>
+            <div class="d-flex gap-2 flex-wrap">
+                <input type="search" name="q" value="" class="form-control" style="width:270px" placeholder="Search by subject, class or location" aria-label="Search students">
+                <select name="sort" class="form-select" style="width:170px" aria-label="Sort by" onchange="this.form.submit()">
+                    <option value="" selected>Newest Leads</option><option value="budget" >Highest Budget</option><option value="applied" >Most Applied</option>                </select>
+                <button class="btn btn-hth">Search</button>
+            </div>
+        </div>
+    </div>
+    <div class="row g-4">
+        <aside class="col-lg-3">
+            <button type="button" class="btn btn-outline-success w-100 d-lg-none mb-2" data-bs-toggle="collapse" data-bs-target="#filters" aria-controls="filters" aria-expanded="false"><i class="bi bi-funnel me-1"></i>Filters</button>
+            <div class="collapse d-lg-block" id="filters">
+                <div class="card card-hth p-3 mb-3"><div class="lp-kicker">Filters</div><strong>Refine student search</strong><a href="../students" class="small text-success">Clear all filters</a></div>
+                <details class="card card-hth p-3 mb-3" open>
+    <summary class="fw-bold"><i class="bi bi-geo-alt me-2 text-success"></i>Location</summary>
+    <div class="mt-2" style="max-height: 200px; overflow-y: auto">
+                    <div class="form-check ms-1">
+                <input class="form-check-input" type="radio" name="location" value="" id="location-0" checked onchange="this.form.submit()">
+                <label class="form-check-label" for="location-0">Any</label>
+            </div>
+                    <div class="form-check ms-1">
+                <input class="form-check-input" type="radio" name="location" value="Delhi NCR" id="location-1"  onchange="this.form.submit()">
+                <label class="form-check-label" for="location-1">Delhi NCR</label>
+            </div>
+            </div>
+</details>
+                <details class="card card-hth p-3 mb-3" open>
+    <summary class="fw-bold"><i class="bi bi-mortarboard me-2 text-success"></i>Class</summary>
+    <div class="mt-2" style="max-height: 200px; overflow-y: auto">
+                    <div class="form-check ms-1">
+                <input class="form-check-input" type="radio" name="class" value="" id="class-0" checked onchange="this.form.submit()">
+                <label class="form-check-label" for="class-0">Any</label>
+            </div>
+                    <div class="form-check ms-1">
+                <input class="form-check-input" type="radio" name="class" value="Nursery" id="class-1"  onchange="this.form.submit()">
+                <label class="form-check-label" for="class-1">Nursery</label>
+            </div>
+                    <div class="form-check ms-1">
+                <input class="form-check-input" type="radio" name="class" value="Class I–V" id="class-2"  onchange="this.form.submit()">
+                <label class="form-check-label" for="class-2">Class I–V</label>
+            </div>
+                    <div class="form-check ms-1">
+                <input class="form-check-input" type="radio" name="class" value="Class VI–VIII" id="class-3"  onchange="this.form.submit()">
+                <label class="form-check-label" for="class-3">Class VI–VIII</label>
+            </div>
+                    <div class="form-check ms-1">
+                <input class="form-check-input" type="radio" name="class" value="Class IX–X" id="class-4"  onchange="this.form.submit()">
+                <label class="form-check-label" for="class-4">Class IX–X</label>
+            </div>
+                    <div class="form-check ms-1">
+                <input class="form-check-input" type="radio" name="class" value="Class XI–XII" id="class-5"  onchange="this.form.submit()">
+                <label class="form-check-label" for="class-5">Class XI–XII</label>
+            </div>
+                    <div class="form-check ms-1">
+                <input class="form-check-input" type="radio" name="class" value="Undergraduate" id="class-6"  onchange="this.form.submit()">
+                <label class="form-check-label" for="class-6">Undergraduate</label>
+            </div>
+            </div>
+</details>
+                <details class="card card-hth p-3 mb-3" open>
+    <summary class="fw-bold"><i class="bi bi-book me-2 text-success"></i>Subject</summary>
+    <div class="mt-2" style="max-height: 200px; overflow-y: auto">
+                    <div class="form-check ms-1">
+                <input class="form-check-input" type="radio" name="subject" value="" id="subject-0" checked onchange="this.form.submit()">
+                <label class="form-check-label" for="subject-0">Any</label>
+            </div>
+                    <div class="form-check ms-1">
+                <input class="form-check-input" type="radio" name="subject" value="Mathematics" id="subject-1"  onchange="this.form.submit()">
+                <label class="form-check-label" for="subject-1">Mathematics</label>
+            </div>
+                    <div class="form-check ms-1">
+                <input class="form-check-input" type="radio" name="subject" value="Science" id="subject-2"  onchange="this.form.submit()">
+                <label class="form-check-label" for="subject-2">Science</label>
+            </div>
+                    <div class="form-check ms-1">
+                <input class="form-check-input" type="radio" name="subject" value="Biology" id="subject-3"  onchange="this.form.submit()">
+                <label class="form-check-label" for="subject-3">Biology</label>
+            </div>
+                    <div class="form-check ms-1">
+                <input class="form-check-input" type="radio" name="subject" value="Physics" id="subject-4"  onchange="this.form.submit()">
+                <label class="form-check-label" for="subject-4">Physics</label>
+            </div>
+                    <div class="form-check ms-1">
+                <input class="form-check-input" type="radio" name="subject" value="Chemistry" id="subject-5"  onchange="this.form.submit()">
+                <label class="form-check-label" for="subject-5">Chemistry</label>
+            </div>
+                    <div class="form-check ms-1">
+                <input class="form-check-input" type="radio" name="subject" value="English" id="subject-6"  onchange="this.form.submit()">
+                <label class="form-check-label" for="subject-6">English</label>
+            </div>
+                    <div class="form-check ms-1">
+                <input class="form-check-input" type="radio" name="subject" value="Hindi" id="subject-7"  onchange="this.form.submit()">
+                <label class="form-check-label" for="subject-7">Hindi</label>
+            </div>
+                    <div class="form-check ms-1">
+                <input class="form-check-input" type="radio" name="subject" value="Accounts" id="subject-8"  onchange="this.form.submit()">
+                <label class="form-check-label" for="subject-8">Accounts</label>
+            </div>
+                    <div class="form-check ms-1">
+                <input class="form-check-input" type="radio" name="subject" value="Economics" id="subject-9"  onchange="this.form.submit()">
+                <label class="form-check-label" for="subject-9">Economics</label>
+            </div>
+                    <div class="form-check ms-1">
+                <input class="form-check-input" type="radio" name="subject" value="Commerce" id="subject-10"  onchange="this.form.submit()">
+                <label class="form-check-label" for="subject-10">Commerce</label>
+            </div>
+                    <div class="form-check ms-1">
+                <input class="form-check-input" type="radio" name="subject" value="History" id="subject-11"  onchange="this.form.submit()">
+                <label class="form-check-label" for="subject-11">History</label>
+            </div>
+                    <div class="form-check ms-1">
+                <input class="form-check-input" type="radio" name="subject" value="Geography" id="subject-12"  onchange="this.form.submit()">
+                <label class="form-check-label" for="subject-12">Geography</label>
+            </div>
+                    <div class="form-check ms-1">
+                <input class="form-check-input" type="radio" name="subject" value="Social Studies" id="subject-13"  onchange="this.form.submit()">
+                <label class="form-check-label" for="subject-13">Social Studies</label>
+            </div>
+                    <div class="form-check ms-1">
+                <input class="form-check-input" type="radio" name="subject" value="Computer Science" id="subject-14"  onchange="this.form.submit()">
+                <label class="form-check-label" for="subject-14">Computer Science</label>
+            </div>
+                    <div class="form-check ms-1">
+                <input class="form-check-input" type="radio" name="subject" value="Music" id="subject-15"  onchange="this.form.submit()">
+                <label class="form-check-label" for="subject-15">Music</label>
+            </div>
+            </div>
+</details>
+                <details class="card card-hth p-3 mb-3" open>
+    <summary class="fw-bold"><i class="bi bi-cash me-2 text-success"></i>Budget Range</summary>
+    <div class="mt-2" style="max-height: 200px; overflow-y: auto">
+                    <div class="form-check ms-1">
+                <input class="form-check-input" type="radio" name="budget" value="" id="budget-0" checked onchange="this.form.submit()">
+                <label class="form-check-label" for="budget-0">Any</label>
+            </div>
+                    <div class="form-check ms-1">
+                <input class="form-check-input" type="radio" name="budget" value="0-3000" id="budget-1"  onchange="this.form.submit()">
+                <label class="form-check-label" for="budget-1">₹0–3000/month</label>
+            </div>
+                    <div class="form-check ms-1">
+                <input class="form-check-input" type="radio" name="budget" value="3000-5000" id="budget-2"  onchange="this.form.submit()">
+                <label class="form-check-label" for="budget-2">₹3000–5000/month</label>
+            </div>
+                    <div class="form-check ms-1">
+                <input class="form-check-input" type="radio" name="budget" value="5000-8000" id="budget-3"  onchange="this.form.submit()">
+                <label class="form-check-label" for="budget-3">₹5000–8000/month</label>
+            </div>
+                    <div class="form-check ms-1">
+                <input class="form-check-input" type="radio" name="budget" value="8000+" id="budget-4"  onchange="this.form.submit()">
+                <label class="form-check-label" for="budget-4">₹8000+/month</label>
+            </div>
+            </div>
+</details>
+                <details class="card card-hth p-3 mb-3" open>
+    <summary class="fw-bold"><i class="bi bi-laptop me-2 text-success"></i>Mode</summary>
+    <div class="mt-2" style="max-height: 200px; overflow-y: auto">
+                    <div class="form-check ms-1">
+                <input class="form-check-input" type="radio" name="mode" value="" id="mode-0" checked onchange="this.form.submit()">
+                <label class="form-check-label" for="mode-0">Any</label>
+            </div>
+                    <div class="form-check ms-1">
+                <input class="form-check-input" type="radio" name="mode" value="Online" id="mode-1"  onchange="this.form.submit()">
+                <label class="form-check-label" for="mode-1">Online</label>
+            </div>
+                    <div class="form-check ms-1">
+                <input class="form-check-input" type="radio" name="mode" value="Offline" id="mode-2"  onchange="this.form.submit()">
+                <label class="form-check-label" for="mode-2">Offline</label>
+            </div>
+                    <div class="form-check ms-1">
+                <input class="form-check-input" type="radio" name="mode" value="Teacher Place" id="mode-3"  onchange="this.form.submit()">
+                <label class="form-check-label" for="mode-3">Teacher Place</label>
+            </div>
+                    <div class="form-check ms-1">
+                <input class="form-check-input" type="radio" name="mode" value="Institute" id="mode-4"  onchange="this.form.submit()">
+                <label class="form-check-label" for="mode-4">Institute</label>
+            </div>
+            </div>
+</details>
+                <details class="card card-hth p-3 mb-3" open>
+    <summary class="fw-bold"><i class="bi bi-person me-2 text-success"></i>Preferred Tutor</summary>
+    <div class="mt-2" style="max-height: 200px; overflow-y: auto">
+                    <div class="form-check ms-1">
+                <input class="form-check-input" type="radio" name="gender" value="" id="gender-0" checked onchange="this.form.submit()">
+                <label class="form-check-label" for="gender-0">Any</label>
+            </div>
+                    <div class="form-check ms-1">
+                <input class="form-check-input" type="radio" name="gender" value="Male" id="gender-1"  onchange="this.form.submit()">
+                <label class="form-check-label" for="gender-1">Male</label>
+            </div>
+                    <div class="form-check ms-1">
+                <input class="form-check-input" type="radio" name="gender" value="Female" id="gender-2"  onchange="this.form.submit()">
+                <label class="form-check-label" for="gender-2">Female</label>
+            </div>
+            </div>
+</details>
+            </div>
+        </aside>
+        <div class="col-lg-9">
+            <div class="row g-4">
+                                    <div class="col-md-6"><div class="card card-hth h-100 p-4">
+    <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+        <span class="badge rounded-pill text-white" style="background:#0f6b5a">Class VII</span>
+        <span class="badge rounded-pill bg-success-subtle text-success border">New Enquiry</span>        <small class="text-muted ms-auto">1 second ago</small>
+    </div>
+    <dl class="row small mb-3">
+                    <dt class="col-5 fw-normal text-muted mb-1"><i class="bi bi-geo-alt me-2 text-success"></i>Location</dt><dd class="col-7 fw-bold mb-1 text-break">Delhi NCR</dd>
+                    <dt class="col-5 fw-normal text-muted mb-1"><i class="bi bi-book me-2 text-success"></i>Subject</dt><dd class="col-7 fw-bold mb-1 text-break">All Subjects</dd>
+                    <dt class="col-5 fw-normal text-muted mb-1"><i class="bi bi-cash me-2 text-success"></i>Budget</dt><dd class="col-7 fw-bold mb-1 text-break">4500-5000</dd>
+                    <dt class="col-5 fw-normal text-muted mb-1"><i class="bi bi-laptop me-2 text-success"></i>Mode</dt><dd class="col-7 fw-bold mb-1 text-break">Online</dd>
+                    <dt class="col-5 fw-normal text-muted mb-1"><i class="bi bi-person me-2 text-success"></i>Preferred tutor</dt><dd class="col-7 fw-bold mb-1 text-break">Any</dd>
+            </dl>
+    <div class="info-row d-flex justify-content-between small mt-auto mb-3"><span>Lead #1</span><span>Interested: 0 tutors</span></div>
+    <a href="../" class="btn btn-hth w-100">View Contact <i class="bi bi-arrow-right ms-1"></i></a>
+</div>
+</div>
+                                    <div class="col-md-6"><div class="card card-hth h-100 p-4">
+    <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+        <span class="badge rounded-pill text-white" style="background:#0f6b5a">Class X</span>
+        <span class="badge rounded-pill bg-success-subtle text-success border">New Enquiry</span>        <small class="text-muted ms-auto">1 second ago</small>
+    </div>
+    <dl class="row small mb-3">
+                    <dt class="col-5 fw-normal text-muted mb-1"><i class="bi bi-geo-alt me-2 text-success"></i>Location</dt><dd class="col-7 fw-bold mb-1 text-break">Delhi NCR</dd>
+                    <dt class="col-5 fw-normal text-muted mb-1"><i class="bi bi-book me-2 text-success"></i>Subject</dt><dd class="col-7 fw-bold mb-1 text-break">All Subjects</dd>
+                    <dt class="col-5 fw-normal text-muted mb-1"><i class="bi bi-cash me-2 text-success"></i>Budget</dt><dd class="col-7 fw-bold mb-1 text-break">5000-7000</dd>
+                    <dt class="col-5 fw-normal text-muted mb-1"><i class="bi bi-laptop me-2 text-success"></i>Mode</dt><dd class="col-7 fw-bold mb-1 text-break">Online</dd>
+                    <dt class="col-5 fw-normal text-muted mb-1"><i class="bi bi-person me-2 text-success"></i>Preferred tutor</dt><dd class="col-7 fw-bold mb-1 text-break">Any</dd>
+            </dl>
+    <div class="info-row d-flex justify-content-between small mt-auto mb-3"><span>Lead #2</span><span>Interested: 0 tutors</span></div>
+    <a href="../" class="btn btn-hth w-100">View Contact <i class="bi bi-arrow-right ms-1"></i></a>
+</div>
+</div>
+                                    <div class="col-md-6"><div class="card card-hth h-100 p-4">
+    <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+        <span class="badge rounded-pill text-white" style="background:#0f6b5a">Class III</span>
+        <span class="badge rounded-pill bg-success-subtle text-success border">New Enquiry</span>        <small class="text-muted ms-auto">1 second ago</small>
+    </div>
+    <dl class="row small mb-3">
+                    <dt class="col-5 fw-normal text-muted mb-1"><i class="bi bi-geo-alt me-2 text-success"></i>Location</dt><dd class="col-7 fw-bold mb-1 text-break">Delhi NCR</dd>
+                    <dt class="col-5 fw-normal text-muted mb-1"><i class="bi bi-book me-2 text-success"></i>Subject</dt><dd class="col-7 fw-bold mb-1 text-break">All Subjects</dd>
+                    <dt class="col-5 fw-normal text-muted mb-1"><i class="bi bi-cash me-2 text-success"></i>Budget</dt><dd class="col-7 fw-bold mb-1 text-break">3000-4000</dd>
+                    <dt class="col-5 fw-normal text-muted mb-1"><i class="bi bi-laptop me-2 text-success"></i>Mode</dt><dd class="col-7 fw-bold mb-1 text-break">Offline</dd>
+                    <dt class="col-5 fw-normal text-muted mb-1"><i class="bi bi-person me-2 text-success"></i>Preferred tutor</dt><dd class="col-7 fw-bold mb-1 text-break">Any</dd>
+            </dl>
+    <div class="info-row d-flex justify-content-between small mt-auto mb-3"><span>Lead #3</span><span>Interested: 0 tutors</span></div>
+    <a href="../" class="btn btn-hth w-100">View Contact <i class="bi bi-arrow-right ms-1"></i></a>
+</div>
+</div>
+                                    <div class="col-md-6"><div class="card card-hth h-100 p-4">
+    <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+        <span class="badge rounded-pill text-white" style="background:#0f6b5a">Class XI</span>
+        <span class="badge rounded-pill bg-success-subtle text-success border">New Enquiry</span>        <small class="text-muted ms-auto">1 second ago</small>
+    </div>
+    <dl class="row small mb-3">
+                    <dt class="col-5 fw-normal text-muted mb-1"><i class="bi bi-geo-alt me-2 text-success"></i>Location</dt><dd class="col-7 fw-bold mb-1 text-break">Delhi NCR</dd>
+                    <dt class="col-5 fw-normal text-muted mb-1"><i class="bi bi-book me-2 text-success"></i>Subject</dt><dd class="col-7 fw-bold mb-1 text-break">Chemistry</dd>
+                    <dt class="col-5 fw-normal text-muted mb-1"><i class="bi bi-cash me-2 text-success"></i>Budget</dt><dd class="col-7 fw-bold mb-1 text-break">As per demo</dd>
+                    <dt class="col-5 fw-normal text-muted mb-1"><i class="bi bi-laptop me-2 text-success"></i>Mode</dt><dd class="col-7 fw-bold mb-1 text-break">Online</dd>
+                    <dt class="col-5 fw-normal text-muted mb-1"><i class="bi bi-person me-2 text-success"></i>Preferred tutor</dt><dd class="col-7 fw-bold mb-1 text-break">Any</dd>
+            </dl>
+    <div class="info-row d-flex justify-content-between small mt-auto mb-3"><span>Lead #4</span><span>Interested: 0 tutors</span></div>
+    <a href="../" class="btn btn-hth w-100">View Contact <i class="bi bi-arrow-right ms-1"></i></a>
+</div>
+</div>
+                            </div>
+            <div class="mt-4 d-flex justify-content-center"></div>
+        </div>
+    </div>
+</form>
+</main>
+<section class="bg-white py-5 mt-4">
+    <div class="container">
+        <div class="lp-kicker">Online classes and home tutoring</div>
+        <h2 class="lp-title h4">HomeTeacherHub Online Learning Platform</h2>
+        <p class="text-muted mb-3">We connect students and parents with home tutors and online teachers for school subjects, college courses and entrance exams. Search tutors yourself, or post your requirement and let suitable tutors contact you.</p>
+        <div class="d-flex flex-wrap gap-3 small">
+                            <a class="text-success" href="../privacy">Privacy Policy</a>
+                            <a class="text-success" href="../terms">Terms &amp; Condition</a>
+                            <a class="text-success" href="../policies/paid-subscriber">Paid Subscriber Policy</a>
+                            <a class="text-success" href="../policies/cookie">Cookie Policy</a>
+                            <a class="text-success" href="../policies/disclaimer">Disclaimer Policy</a>
+                            <a class="text-success" href="../policies/copyright">Copyright Policy</a>
+                            <a class="text-success" href="../sitemap">Sitemap</a>
+                    </div>
+    </div>
+</section>
+<footer class="site-footer">
+    <div class="container">
+        <div class="row row-cols-2 row-cols-lg-4 g-4">
+            <div class="col">
+                <strong class="text-white fs-5">HomeTeacherHub</strong>
+                <p class="small mt-2 mb-2">The right teacher for every subject and class.</p>
+                <div class="d-flex gap-3 fs-5">
+                                                                                                                                                                        </div>
+            </div>
+            <div class="col">
+                <strong class="text-white">Programs</strong>
+                <a href="../teachers">Search Teachers</a><a href="../students">Search Students</a><a href="../forms">Post Requirement</a><a href="../tutor-register">Hire As Tutor</a><a href="../tutor-register">Apply as Tutor</a>            </div>
+            <div class="col">
+                <strong class="text-white">Explore</strong>
+                <a href="../teachers">One-to-One Class</a>
+                <a href="../tutor-register">Tutor Section</a>
+                <a href="../testimonials">Testimonials</a>
+                <a href="../payonline">Pay Online</a>
+                <a href="../about">About</a>
+            </div>
+            <div class="col">
+                <strong class="text-white">Company</strong>
+                <a href="../contact">Contact Us</a>
+                <a href="../privacy">Privacy &amp; Policy</a>
+                <a href="../terms">Term &amp; Condition</a>
+                <a href="../testimonials#faq">FAQ</a>
+            </div>
+        </div>
+        <hr class="border-secondary my-4">
+        <small>© 2026 HomeTeacherHub. All rights reserved.</small>
+    </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>addEventListener("submit",function(e){e.preventDefault();e.stopImmediatePropagation();alert("Demo only: this form is not connected to a server.");},true);</script></body>
+</html>

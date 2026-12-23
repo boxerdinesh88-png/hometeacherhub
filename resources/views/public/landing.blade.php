@@ -1,68 +1,37 @@
 @extends('layouts.app')
-@section('title', 'Home Teachers Hub')
-@section('content')
+@section('title', 'Home Teachers Hub: Home Tutors and Online Teachers')
+@section('hero')
 <style>
-    .lp-kicker { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: #1a8a74; font-weight: 700; }
-    .lp-title { font-weight: 700; color: #0b2e27; }
-    .lp-title span { color: #1a8a74; }
-    .lp-section { padding: 56px 0; }
-    .lp-stat { background: rgba(255,255,255,.08); border-radius: 14px; padding: 20px; color: #fff; }
-    .lp-stat i { font-size: 2rem; color: #7be0c4; }
-    .lp-stat h3 { color: #fff; margin: 6px 0 0; }
-    .subject-tile { background: #fff; border-radius: 12px; padding: 18px 8px; text-align: center; box-shadow: 0 4px 14px rgba(7,59,51,.06); height: 100%; color: #0b2e27; text-decoration: none; display: block; }
-    .subject-tile:hover { color: #1a8a74; }
-    .subject-tile i { font-size: 1.6rem; color: #1a8a74; display: block; margin-bottom: 6px; }
-    .lp-feature i { font-size: 1.6rem; color: #1a8a74; }
-    .city-banner { height: 110px; border-radius: 12px 12px 0 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 2.2rem; }
-    .lp-footer { background: #052f29; color: #cfe9e3; border-radius: 16px; padding: 48px 32px; }
-    .lp-footer a { color: #cfe9e3; text-decoration: none; display: block; margin-bottom: 6px; }
-    .lp-footer a:hover { color: #fff; }
+    .lp-hero { position: relative; background: linear-gradient(160deg, #04352d, #0f6b5a); color: #fff; padding: 84px 16px; text-align: center; overflow: hidden; }
+    .lp-hero > .container { position: relative; }
+    .lp-learn { color: #7be0c4; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 11Q90 0 197 7' stroke='%23fcd34d' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") bottom/100% 14px no-repeat; padding-bottom: 12px; }
+    .slider { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px 4px 16px; }
+    .slider > * { flex: 0 0 min(340px, 88%); scroll-snap-align: start; }
+    @media (prefers-reduced-motion: no-preference) { .slider { scroll-behavior: smooth; } }
 </style>
-
-{{-- Hero --}}
-<section class="hero text-center">
-    <h1 class="display-5 fw-bold">Learn <span style="color:#7be0c4">And Grow</span><br>Inspire and Teach</h1>
-    <p class="lead mx-auto" style="max-width:680px">Take an online course to improve your skills in a different way. Set your own study time according to your learning speed.</p>
-    <div class="d-flex gap-2 justify-content-center flex-wrap mt-4">
-        <a href="{{ route('teachers.search') }}" class="btn btn-light"><i class="bi bi-search me-1"></i>Find Teachers</a>
-        <a href="{{ route('forms') }}" class="btn btn-outline-light"><i class="bi bi-people me-1"></i>Find Students</a>
-        <a href="{{ route('teachers.search') }}" class="btn btn-outline-light"><i class="bi bi-journal-text me-1"></i>Classes</a>
-        <a href="{{ route('tutor.register') }}" class="btn btn-outline-light"><i class="bi bi-easel me-1"></i>Tutor</a>
-    </div>
-    <div class="row g-3 mt-4 justify-content-center">
-        <div class="col-md-4"><div class="lp-stat"><i class="bi bi-people"></i><h3>40K+</h3>Students</div></div>
-        <div class="col-md-4"><div class="lp-stat"><i class="bi bi-bookmark-check"></i><h3>35K+</h3>Enquiries Saved</div></div>
-        <div class="col-md-4"><div class="lp-stat"><i class="bi bi-mortarboard"></i><h3>57K+</h3>Experienced Teachers</div></div>
+<section class="lp-hero">
+    @include('partials.hero-bg')
+    <div class="container">
+        <h1 class="display-3 fw-bold"><span class="lp-learn">Learn</span> And Grow<br>Inspire and Teach</h1>
+        <p class="lead mx-auto mt-4" style="max-width:640px">Find a home tutor or an online teacher who fits your subject, your pace and your timetable.</p>
+        <div class="d-flex gap-2 justify-content-center flex-wrap mt-4">
+            <a href="{{ route('teachers.search') }}" class="btn btn-light rounded-pill px-4"><i class="bi bi-search me-1"></i>Search Teachers</a>
+            <a href="{{ route('students') }}" class="btn btn-outline-light rounded-pill px-4"><i class="bi bi-people me-1"></i>Search Students</a>
+            <a href="{{ route('forms') }}" class="btn btn-outline-light rounded-pill px-4"><i class="bi bi-journal-text me-1"></i>Post Requirement</a>
+            <a href="{{ route('tutor.register') }}" class="btn btn-outline-light rounded-pill px-4"><i class="bi bi-easel me-1"></i>Register as Tutor</a>
+        </div>
     </div>
 </section>
-
-{{-- Subjects --}}
-<section class="lp-section text-center">
-    <h2 class="lp-title mb-4">Tutors According to <span>your needs</span></h2>
-    <div class="btn-group mb-4">
-        <a href="{{ route('forms') }}" class="btn btn-hth">Subjects</a>
-        <a href="{{ route('forms') }}" class="btn btn-outline-secondary">Classes</a>
-    </div>
-    @php
-        $subjects = [
-            ['Mathematics', 'bi-calculator'], ['Biology', 'bi-flower1'], ['Physics', 'bi-lightning'], ['Chemistry', 'bi-droplet-half'],
-            ['English', 'bi-translate'], ['Hindi', 'bi-book'], ['Accounts', 'bi-journal-check'], ['Economics', 'bi-graph-up'],
-            ['Geography', 'bi-globe'], ['History', 'bi-clock-history'], ['Computer Science', 'bi-pc-display'], ['Music', 'bi-music-note-beamed'],
-            ['Art & Drawing', 'bi-brush'], ['Statistics', 'bi-bar-chart'], ['Commerce', 'bi-cash-coin'], ['Social Studies', 'bi-bank'],
-        ];
-    @endphp
-    <div class="row row-cols-2 row-cols-md-4 row-cols-lg-8 g-3 mb-4">
-        @foreach($subjects as [$name, $icon])
-            <div class="col"><a href="{{ route('teachers.search', ['subject' => $name]) }}" class="subject-tile"><i class="bi {{ $icon }}"></i><small>{{ $name }}</small></a></div>
+<section style="background:#052f29" class="text-white py-4">
+    <div class="container"><div class="row g-3 text-center">
+        @foreach([['bi-people', '40K+', 'Students'], ['bi-bookmark-check', '35K+', 'Enquiries Saved'], ['bi-mortarboard', '57K+', 'Experienced Teachers']] as [$icon, $n, $label])
+            <div class="col-4"><i class="bi {{ $icon }} fs-2" style="color:#7be0c4"></i><div class="h3 mb-0">{{ $n }}</div><small>{{ $label }}</small></div>
         @endforeach
-    </div>
-    <div class="d-flex gap-2 justify-content-center flex-wrap">
-        <a href="{{ route('teachers.search', ['class' => 'Nursery']) }}" class="btn btn-hth btn-sm">Nursery and Pre-School</a>
-        <a href="{{ route('forms') }}" class="btn btn-outline-secondary btn-sm">Home Tuition</a>
-        <a href="{{ route('forms') }}" class="btn btn-outline-secondary btn-sm">Online Tuition</a>
-        <a href="{{ route('tutor.register') }}" class="btn btn-outline-secondary btn-sm">Become a Tutor</a>
-    </div>
+    </div></div>
 </section>
+@endsection
+@section('content')
+@include('partials.needs')
 
 {{-- Why choose --}}
 <section class="lp-section">
@@ -73,15 +42,15 @@
     <div class="row g-4">
         @foreach([
             ['bi-person-lines-fill', 'Personalized Learning', 'Lessons are tailored to each student’s pace, level and goals, so every child gets the attention they need.'],
-            ['bi-award', 'Expert Tutors', 'Every teacher is reviewed for qualifications and experience before they can take on students.'],
+            ['bi-award', 'Expert Tutors', 'Compare qualifications, experience and fees before you choose. Tutors upload identity and qualification documents when they register.'],
             ['bi-calendar-week', 'Flexible Scheduling', 'Choose the days and times that suit your family, from weekday evenings to weekend classes.'],
             ['bi-collection', 'Comprehensive Subjects', 'From nursery to competitive exams, find tutors for school subjects, languages and skills.'],
             ['bi-trophy', 'Proven Results', 'Students improve their marks and confidence with consistent, structured home tuition.'],
             ['bi-lightbulb', 'Smart Learning', 'Track progress with regular feedback between parents, students and tutors.'],
         ] as [$icon, $title, $text])
             <div class="col-md-6">
-                <div class="d-flex gap-3 lp-feature">
-                    <i class="bi {{ $icon }}"></i>
+                <div class="d-flex gap-3 card card-hth flex-row p-4 h-100">
+                    <span class="icon-disc"><i class="bi {{ $icon }}"></i></span>
                     <div><h6 class="fw-bold mb-1">{{ $title }}</h6><p class="text-muted small mb-0">{{ $text }}</p></div>
                 </div>
             </div>
@@ -93,34 +62,15 @@
 {{-- Recent enquiries --}}
 <section class="lp-section">
     <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-4">
-        <div>
-            <div class="lp-kicker">Latest Enquiries</div>
-            <h2 class="lp-title mb-0">Recent Enquiries</h2>
-        </div>
-        <a href="{{ route('login') }}" class="btn btn-hth btn-sm">View All Enquiries</a>
+        <div><div class="lp-kicker">Student Leads</div><h2 class="lp-title mb-0">Recent Enquiries</h2></div>
+        <a href="{{ route('students') }}" class="btn btn-hth btn-sm">View All Enquiries</a>
     </div>
-    <div class="row g-4">
-        @forelse($recent as $e)
-            <div class="col-md-6 col-lg-4">
-                <div class="card card-hth h-100 p-3">
-                    <div class="d-flex justify-content-between mb-2">
-                        <span class="badge bg-success">Open</span>
-                        <small class="text-muted">#{{ $e->id }}</small>
-                    </div>
-                    <h6 class="fw-bold">Tutor needed: {{ $e->subjects }}</h6>
-                    <ul class="list-unstyled small mb-3">
-                        <li><i class="bi bi-mortarboard me-2 text-success"></i>Class {{ $e->grade }}</li>
-                        <li><i class="bi bi-geo-alt me-2 text-success"></i>{{ $e->location ?: 'Location shared on request' }}</li>
-                        <li><i class="bi bi-cash me-2 text-success"></i>Fees: {{ $e->budget ?: 'Negotiable' }}</li>
-                        <li><i class="bi bi-laptop me-2 text-success"></i>{{ $e->teaching_mode }}</li>
-                    </ul>
-                    <a href="{{ route('login') }}" class="btn btn-hth btn-sm mt-auto">View Contact</a>
-                </div>
-            </div>
-        @empty
-            <div class="col-12 text-muted">No open enquiries right now. <a href="{{ route('forms') }}">Post your requirement</a>.</div>
-        @endforelse
-    </div>
+    @if($recent->isEmpty())
+        <p class="text-muted">No open enquiries right now. <a href="{{ route('forms') }}">Post your requirement</a>.</p>
+    @else
+        <div class="slider" id="enquiries" tabindex="0" aria-label="Recent enquiries">@foreach($recent as $e)<div>@include('partials.enquiry-card')</div>@endforeach</div>
+        @include('partials.slider-buttons', ['target' => 'enquiries', 'count' => $recent->count()])
+    @endif
 </section>
 
 {{-- Achievements --}}
@@ -158,7 +108,7 @@
 {{-- SEO content --}}
 <section class="lp-section">
     <h3 class="lp-title">Private Tutoring Services in Delhi</h3>
-    <p class="text-muted">Find private tutors in Delhi for school subjects, competitive exams and languages. Our verified teachers come to your home or teach online, with flexible timings and clear monthly fees.</p>
+    <p class="text-muted">Find private tutors in Delhi for school subjects, competitive exams and languages. Teachers come to your home or teach online, with flexible timings and clear monthly fees.</p>
     <h3 class="lp-title mt-4">One-on-One Learning Support in Mumbai</h3>
     <p class="text-muted">Mumbai families can book one-on-one home tuition for every class level. Tutors focus on the student’s weak areas and share progress reports with parents.</p>
     <h3 class="lp-title mt-4">Top-Rated Home Tutoring Network</h3>
@@ -185,16 +135,14 @@
     </div>
     <div class="row g-4 align-items-center">
         <div class="col-lg-6">
-            <div class="card card-hth p-4">
-                <i class="bi bi-quote fs-1 text-success"></i>
-                <p class="text-muted">Joining HomeTeacherHub gave me steady students and a clear monthly income. The platform handles enquiries, so I can focus on teaching.</p>
-                <small class="text-muted"><em>Sample testimonial. Replace with real teacher feedback before launch.</em></small>
-            </div>
+            <div class="slider" id="stories" tabindex="0" aria-label="Tutor testimonials">@foreach(config('testimonials') as $s)<div style="flex-basis:100%">@include('partials.testimonial')</div>@endforeach</div>
+            @include('partials.slider-buttons', ['target' => 'stories', 'count' => count(config('testimonials'))])
+            <small class="text-muted"><em>Sample entries. Replace with real teacher feedback before launch.</em></small>
         </div>
         <div class="col-lg-6">
             <h4 class="lp-title">Why tutors choose HomeTeacherHub</h4>
             <ul class="list-unstyled">
-                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Verified enquiries from families near you</li>
+                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Enquiries matched to your classes and subjects</li>
                 <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Flexible plans with credits you control</li>
                 <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Simple profile and invoice tracking</li>
             </ul>
@@ -209,29 +157,33 @@
         <h2 class="lp-title">Find Tutors in Your <span>City</span></h2>
     </div>
     <div class="row g-4">
-        @foreach([
-            ['Delhi', 'linear-gradient(135deg,#0f6b5a,#1a8a74)'],
-            ['Mumbai', 'linear-gradient(135deg,#1e3a8a,#3b82f6)'],
-            ['Bangalore', 'linear-gradient(135deg,#7c2d12,#ea580c)'],
-            ['Chennai', 'linear-gradient(135deg,#4c1d95,#8b5cf6)'],
-            ['Kolkata', 'linear-gradient(135deg,#831843,#db2777)'],
-            ['Hyderabad', 'linear-gradient(135deg,#134e4a,#14b8a6)'],
-            ['Pune', 'linear-gradient(135deg,#713f12,#ca8a04)'],
-            ['Ahmedabad', 'linear-gradient(135deg,#1f2937,#4b5563)'],
-        ] as [$city, $bg])
+        @foreach(config('cities') as $city => [$bg, $place, $photo])
             <div class="col-sm-6 col-lg-3">
                 <div class="card card-hth h-100">
-                    <div class="city-banner" style="background: {{ $bg }}"><i class="bi bi-geo-alt-fill"></i></div>
-                    <div class="card-body">
-                        <h6 class="fw-bold">{{ $city }}</h6>
+                    <div class="position-relative overflow-hidden" style="border-radius:16px 16px 0 0">
+                        {{-- The drawing stays behind the photo and shows if the photo cannot load. --}}
+                        @include('partials.city-svg')
+                        <img src="{{ $photo }}" alt="{{ $place }}, {{ $city }}" loading="lazy" onerror="this.remove()"
+                            class="position-absolute top-0 start-0 w-100 h-100" style="object-fit:cover;object-position:50% 8%">
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <h3 class="h6 fw-bold">{{ $city }}</h3>
                         <p class="small text-muted">Home tutors for school, college and exam preparation.</p>
-                        <a href="{{ route('forms') }}" class="btn btn-hth btn-sm w-100">Find Tutors in {{ $city }}</a>
+                        <a href="{{ route('teachers.search', ['q' => $city]) }}" class="btn btn-hth btn-sm mt-auto">Find Tutors in {{ $city }}</a>
                     </div>
                 </div>
             </div>
         @endforeach
     </div>
+    <details class="small text-muted mt-3">
+        <summary>Photo credits</summary>
+        <p class="mt-2 mb-0">Photos from Wikimedia Commons, cropped to fit.
+            @foreach(config('cities') as $city => [, $place, , $file, $by, [$licence, $licenceUrl]])
+                <a class="text-reset" href="https://commons.wikimedia.org/wiki/File:{{ $file }}" target="_blank" rel="noopener">{{ $place }}</a> by {{ $by }}
+                (@if($licenceUrl)<a class="text-reset" href="{{ $licenceUrl }}" target="_blank" rel="noopener">{{ $licence }}</a>@else{{ $licence }}@endif){{ $loop->last ? '.' : ',' }}
+            @endforeach
+        </p>
+    </details>
 </section>
 
-@include('partials.public-footer')
 @endsection

@@ -1,27 +1,21 @@
 @extends('layouts.admin')
 @section('title', 'Teachers Management')
 @section('content')
-<div class="panel">
-    <form class="d-flex gap-2 mb-3" method="get">
-        <input name="q" value="{{ request('q') }}" class="form-control form-control-sm" style="max-width:320px" placeholder="Search...">
-        <button class="btn btn-primary btn-sm">Search</button>
-        <a href="{{ route('admin.teachers') }}" class="btn btn-secondary btn-sm">Reset</a>
-    </form>
-    <table class="table table-sm align-middle mb-0">
-        <thead><tr><th>Actions</th><th>Id</th><th>First Name</th><th>Email</th><th>Phone Number</th><th>Address</th></tr></thead>
-        <tbody>
-        @foreach($teachers as $t)
-            <tr>
-                <td><a href="{{ route('admin.teachers.edit', $t) }}" class="text-primary">Edit</a></td>
-                <td>{{ $t->id }}</td>
-                <td>{{ $t->fullName() }}</td>
-                <td>{{ $t->email }}</td>
-                <td>{{ $t->phone }}</td>
-                <td>{{ $t->location ?: 'Not specified' }}</td>
-            </tr>
-        @endforeach
-        </tbody>
-    </table>
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2">
+    @include('admin.partials.search')
+    @can('teachers.create')<a href="{{ route('admin.teachers.create') }}" class="b sq dark">Create</a>@endcan
 </div>
-<div class="mt-3">{{ $teachers->links() }}</div>
+<div class="scroll-x mt-4"><table class="gt">
+    <thead><tr><th>Actions</th><th>Id</th><th>First Name</th><th>Email</th><th>Phone number</th><th>Address</th></tr></thead>
+    <tbody>
+    @forelse($teachers as $t)
+        <tr>
+            <td style="min-width:290px">@can('teachers.view')<a class="act" href="{{ route('admin.teachers.edit', $t) }}">View</a>@endcan @include('admin.partials.client-actions') @can('transactions.list')<a class="act k" href="{{ route('admin.teachers.transactions', $t) }}">Transaction</a>@endcan</td>
+            <td>{{ $t->id }}</td><td>{{ $t->fullName() }}</td><td>{{ $t->email }}</td><td>{{ $t->phone }}</td><td>{{ $t->permanent_address ?: $t->location ?: 'Not specified' }}</td>
+        </tr>
+    @empty<tr><td colspan="6" class="text-center">No teachers found.</td></tr>@endforelse
+    </tbody>
+</table></div>
+{{ $teachers->links('admin.partials.pagination') }}
+@include('admin.partials.client-modals')
 @endsection

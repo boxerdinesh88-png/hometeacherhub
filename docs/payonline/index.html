@@ -1,42 +1,68 @@
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Online Payment</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <style>
-        body { background: #eef7f4; color: #0b2e27; }
-        .topbar { background: linear-gradient(90deg, #052f29, #0f5f52); }
-        .topbar .navbar-brand, .topbar .nav-link { color: #e6f5f1; font-weight: 600; }
-        .topbar .nav-link:hover { color: #fff; }
-        .hero { background: linear-gradient(160deg, #063b33, #0f6b5a); color: #fff; border-radius: 16px; padding: 64px 24px; }
-        .btn-hth { background: #1a8a74; color: #fff; border: 0; }
-        .btn-hth:hover { background: #15705f; color: #fff; }
-        .card-hth { border: 0; border-radius: 14px; box-shadow: 0 6px 20px rgba(7, 59, 51, .08); }
-    </style>
-</head>
-<body><div style="background:#052f29;color:#cfe9e3;text-align:center;padding:6px 10px;font-size:13px">Static demo of HomeTeacherHub. Forms and sign-in are not connected to a server.</div>
-<nav class="navbar navbar-expand-lg navbar-dark topbar py-3">
-    <div class="container">
-        <a class="navbar-brand" href="../">Home Teachers Hub</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle menu">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="mainNav">
-        <div class="navbar-nav me-auto">
-            <a class="nav-link" href="../teachers">Find Teachers</a>
-            <a class="nav-link" href="../tutor-register">Tutor Section</a>
-        </div>
-        <div class="navbar-nav align-items-lg-center">
-                            <a class="nav-link" href="../login"><i class="bi bi-box-arrow-in-right me-1"></i>Sign In</a>
-                <a class="btn btn-light btn-sm" href="../tutor-register">Sign Up</a>
-                    </div>
-        </div>
-    </div>
-</nav>
-<main class="container py-4">
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Online Payment</title>
+    <meta name="description" content="Find home tutors and online teachers by subject, class and area, or register as a tutor.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        html { scroll-padding-top: 84px; }
+        body { background: linear-gradient(135deg, #e4f3ef, #f8fcfb 60%, #dff1ec) fixed; color: #0b2e27; font-family: "Times New Roman", Times, serif; }
+        .topbar { background: linear-gradient(180deg, #06302a, #0c5a4d); z-index: 1030; }
+        .topbar .navbar-brand, .topbar .nav-link { color: #e6f5f1; font-weight: 600; }
+        .topbar .nav-link:hover, .topbar .nav-link.show { color: #fff; }
+        .topbar .dropdown-menu { background: #0a4a3f; border: 0; border-radius: 12px; margin-top: 0; }
+        .topbar .dropdown-item { color: #e6f5f1; padding: 8px 18px; }
+        .topbar .dropdown-item:hover, .topbar .dropdown-item:focus { background: #0f6b5a; color: #fff; }
+        @media (min-width: 992px) { .topbar .dropdown:hover .dropdown-menu { display: block; } }
+        .btn-hth { background: #0f7a67; color: #fff; border: 0; }
+        .btn-hth:hover, .btn-hth:focus-visible { background: #0b5f50; color: #fff; }
+        .card-hth { border: 0; border-radius: 16px; box-shadow: 0 6px 20px rgba(7, 59, 51, .08); }
+        .lp-kicker { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: #12705f; font-weight: 700; }
+        .lp-title { font-weight: 700; color: #0b2e27; }
+        .lp-title span { color: #12705f; }
+        .lp-section { padding: 48px 0; }
+        .icon-disc { width: 44px; height: 44px; border-radius: 50%; background: #c9e8df; color: #0f6b5a; display: inline-flex; align-items: center; justify-content: center; font-size: 1.2rem; flex: none; }
+        .tag { display: inline-block; border: 1px solid #b8dcd2; background: #e3f4ef; color: #0b5346; border-radius: 999px; padding: 2px 12px; font-size: .82rem; margin: 2px; }
+        .info-row { background: #f0f8f5; border-radius: 10px; padding: 8px 12px; font-size: .92rem; }
+        .page-hero { background: linear-gradient(rgba(5, 47, 41, .88), rgba(11, 83, 70, .88)), repeating-linear-gradient(45deg, #0f6b5a 0 14px, #1a8a74 14px 28px); color: #fff; padding: 84px 16px; text-align: center; }
+        .site-footer { background: #052f29; color: #cfe9e3; padding: 48px 0 24px; }
+        .site-footer a { color: #cfe9e3; text-decoration: none; }
+        .site-footer a:hover { color: #fff; text-decoration: underline; }
+        .site-footer .col a { display: block; margin-top: 8px; }
+    </style>
+</head>
+<body><div style="background:#052f29;color:#cfe9e3;text-align:center;padding:6px 10px;font-size:13px">Static demo of HomeTeacherHub with sample data. Forms and sign-in are not connected to a server.</div>
+<nav class="navbar navbar-expand-lg navbar-dark topbar py-3 sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="../"><i class="bi bi-journal-bookmark-fill me-2"></i>Home Teachers Hub</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <div class="navbar-nav me-auto">
+                <div class="nav-item dropdown">
+                    <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">One-to-One Class</button>
+                    <div class="dropdown-menu"><a class="dropdown-item" href="../teachers">Search Teachers</a><a class="dropdown-item" href="../students">Search Students</a><a class="dropdown-item" href="../forms">Post Requirement</a><a class="dropdown-item" href="../tutor-register">Hire As Tutor</a><a class="dropdown-item" href="../tutor-register">Apply as Tutor</a></div>
+                </div>
+                <a class="nav-link" href="../tutor-register">Tutor Section</a>
+                <a class="nav-link" href="../testimonials">Testimonials</a>
+                <a class="nav-link" href="../payonline">Pay Online</a>
+                <div class="nav-item dropdown">
+                    <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">More</button>
+                    <div class="dropdown-menu"><a class="dropdown-item" href="../about">About</a><a class="dropdown-item" href="../privacy">Privacy Policy</a><a class="dropdown-item" href="../refund">Refund And Cancellation</a><a class="dropdown-item" href="../terms">Terms And Conditions</a><a class="dropdown-item" href="../contact">Contact Us</a></div>
+                </div>
+            </div>
+            <div class="d-flex gap-2 align-items-center mt-2 mt-lg-0">
+                                    <a class="btn btn-outline-light btn-sm rounded-pill px-3" href="../login">Sign In</a>
+                    <a class="btn btn-light btn-sm rounded-pill px-3" href="../tutor-register">Sign Up</a>
+                            </div>
+        </div>
+    </div>
+</nav>
+<main class="container py-4">
         <div class="text-center mb-4">
     <div class="small fw-bold text-success text-uppercase" style="letter-spacing:.12em">Online Payment</div>
     <h2 class="fw-bold" style="color:#0b2e27">Submit a Payment Request</h2>
@@ -45,8 +71,8 @@
 <div class="row justify-content-center g-4">
     <div class="col-lg-5">
         <div class="card card-hth p-4">
-                        <form method="post" action="../payonline">
-                <input type="hidden" name="_token" value="LVabVmwvFwwYVsGK7yAlcggM5WonHmqQXZDdlSwY" autocomplete="off">                <div class="mb-3"><label class="form-label">Full Name</label>
+            <form method="post" action="../payonline">
+                <input type="hidden" name="_token" value="" autocomplete="off">                <div class="mb-3"><label class="form-label">Full Name</label>
                     <input name="full_name" value="" class="form-control" placeholder="John Doe" required></div>
                 <div class="mb-3"><label class="form-label">Email Address</label>
                     <input type="email" name="email" value="" class="form-control" placeholder="john@example.com" required></div>
@@ -54,7 +80,7 @@
                     <input name="phone" value="" class="form-control" placeholder="9876543210" required></div>
                 <div class="mb-3"><label class="form-label">Amount (₹)</label>
                     <input type="number" step="0.01" min="1" name="amount" value="" class="form-control" placeholder="4000" required></div>
-                                <button class="btn btn-hth w-100">Submit Request</button>
+                <button class="btn btn-hth w-100">Submit Request</button>
                 <p class="text-center small text-muted mt-3 mb-0">Your details are used only to confirm this payment.</p>
             </form>
         </div>
@@ -70,7 +96,55 @@
         </div>
     </div>
 </div>
-</main>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script>document.querySelectorAll("form").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault();alert("Demo only: this form is not connected to a server.");});});</script></body>
-</html>
+</main>
+<section class="bg-white py-5 mt-4">
+    <div class="container">
+        <div class="lp-kicker">Online classes and home tutoring</div>
+        <h2 class="lp-title h4">HomeTeacherHub Online Learning Platform</h2>
+        <p class="text-muted mb-3">We connect students and parents with home tutors and online teachers for school subjects, college courses and entrance exams. Search tutors yourself, or post your requirement and let suitable tutors contact you.</p>
+        <div class="d-flex flex-wrap gap-3 small">
+                            <a class="text-success" href="../privacy">Privacy Policy</a>
+                            <a class="text-success" href="../terms">Terms &amp; Condition</a>
+                            <a class="text-success" href="../policies/paid-subscriber">Paid Subscriber Policy</a>
+                            <a class="text-success" href="../policies/cookie">Cookie Policy</a>
+                            <a class="text-success" href="../policies/disclaimer">Disclaimer Policy</a>
+                            <a class="text-success" href="../policies/copyright">Copyright Policy</a>
+                            <a class="text-success" href="../sitemap">Sitemap</a>
+                    </div>
+    </div>
+</section>
+<footer class="site-footer">
+    <div class="container">
+        <div class="row row-cols-2 row-cols-lg-4 g-4">
+            <div class="col">
+                <strong class="text-white fs-5">HomeTeacherHub</strong>
+                <p class="small mt-2 mb-2">The right teacher for every subject and class.</p>
+                <div class="d-flex gap-3 fs-5">
+                                                                                                                                                                        </div>
+            </div>
+            <div class="col">
+                <strong class="text-white">Programs</strong>
+                <a href="../teachers">Search Teachers</a><a href="../students">Search Students</a><a href="../forms">Post Requirement</a><a href="../tutor-register">Hire As Tutor</a><a href="../tutor-register">Apply as Tutor</a>            </div>
+            <div class="col">
+                <strong class="text-white">Explore</strong>
+                <a href="../teachers">One-to-One Class</a>
+                <a href="../tutor-register">Tutor Section</a>
+                <a href="../testimonials">Testimonials</a>
+                <a href="../payonline">Pay Online</a>
+                <a href="../about">About</a>
+            </div>
+            <div class="col">
+                <strong class="text-white">Company</strong>
+                <a href="../contact">Contact Us</a>
+                <a href="../privacy">Privacy &amp; Policy</a>
+                <a href="../terms">Term &amp; Condition</a>
+                <a href="../testimonials#faq">FAQ</a>
+            </div>
+        </div>
+        <hr class="border-secondary my-4">
+        <small>© 2026 HomeTeacherHub. All rights reserved.</small>
+    </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>addEventListener("submit",function(e){e.preventDefault();e.stopImmediatePropagation();alert("Demo only: this form is not connected to a server.");},true);</script></body>
+</html>

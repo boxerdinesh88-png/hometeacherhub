@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -16,6 +17,13 @@ class Subscription extends Model
 
     public function teacher(): BelongsTo { return $this->belongsTo(Teacher::class); }
     public function plan(): BelongsTo { return $this->belongsTo(Plan::class); }
+
+    /** Paid and not expired. */
+    public function scopeActive(Builder $q): void
+    {
+        $q->where('status', 'active')
+            ->where(fn ($w) => $w->whereNull('end_date')->orWhereDate('end_date', '>=', today()));
+    }
 
     public function leadsRemaining(): int
     {

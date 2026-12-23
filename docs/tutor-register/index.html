@@ -1,323 +1,1047 @@
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Become a Tutor</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <style>
-        body { background: #eef7f4; color: #0b2e27; }
-        .topbar { background: linear-gradient(90deg, #052f29, #0f5f52); }
-        .topbar .navbar-brand, .topbar .nav-link { color: #e6f5f1; font-weight: 600; }
-        .topbar .nav-link:hover { color: #fff; }
-        .hero { background: linear-gradient(160deg, #063b33, #0f6b5a); color: #fff; border-radius: 16px; padding: 64px 24px; }
-        .btn-hth { background: #1a8a74; color: #fff; border: 0; }
-        .btn-hth:hover { background: #15705f; color: #fff; }
-        .card-hth { border: 0; border-radius: 14px; box-shadow: 0 6px 20px rgba(7, 59, 51, .08); }
-    </style>
-</head>
-<body><div style="background:#052f29;color:#cfe9e3;text-align:center;padding:6px 10px;font-size:13px">Static demo of HomeTeacherHub. Forms and sign-in are not connected to a server.</div>
-<nav class="navbar navbar-expand-lg navbar-dark topbar py-3">
-    <div class="container">
-        <a class="navbar-brand" href="../">Home Teachers Hub</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle menu">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="mainNav">
-        <div class="navbar-nav me-auto">
-            <a class="nav-link" href="../teachers">Find Teachers</a>
-            <a class="nav-link" href="../tutor-register">Tutor Section</a>
-        </div>
-        <div class="navbar-nav align-items-lg-center">
-                            <a class="nav-link" href="../login"><i class="bi bi-box-arrow-in-right me-1"></i>Sign In</a>
-                <a class="btn btn-light btn-sm" href="../tutor-register">Sign Up</a>
-                    </div>
-        </div>
-    </div>
-</nav>
-<main class="container py-4">
-        <style>
-    .tstep-ind { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 24px; }
-    .tstep-ind .item { flex: 1; text-align: center; font-size: .85rem; color: #6b7c78; }
-    .tstep-ind .num { display: inline-flex; width: 30px; height: 30px; border-radius: 50%; align-items: center; justify-content: center; background: #d1ebe4; color: #0b2e27; font-weight: 700; margin-bottom: 4px; }
-    .tstep-ind .item.active .num { background: #1a8a74; color: #fff; }
-    .tstep-ind .item.active { color: #0b2e27; font-weight: 600; }
-    .tstep-ind .item.done .num { background: #0f5f52; color: #fff; }
-    .check-grid .form-check { border: 1px solid #d7e7e2; border-radius: 8px; padding: 8px 10px 8px 34px; }
-</style>
-<div class="row g-4">
-    <div class="col-lg-4">
-        <div class="card card-hth p-4">
-            <h5 class="mb-3"><i class="bi bi-mortarboard me-1"></i>Become a Teacher – HomeTeacherHub</h5>
-            <ul class="list-unstyled">
-                <li class="mb-3"><i class="bi bi-lightbulb me-2"></i><strong>Share your Knowledge</strong><br><small class="text-muted">Teach students across Delhi-NCR.</small></li>
-                <li class="mb-3"><i class="bi bi-clock me-2"></i><strong>Work Part Time</strong><br><small class="text-muted">Choose the hours that suit you.</small></li>
-                <li class="mb-3"><i class="bi bi-cash-coin me-2"></i><strong>Earn Extra Income</strong><br><small class="text-muted">Get paid for every class you teach.</small></li>
-            </ul>
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Become a Tutor · Home Teachers Hub</title>
+    <meta name="description" content="Register as a home tutor or online teacher. Pick your classes and subjects and receive matching student enquiries.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        html { scroll-padding-top: 84px; }
+        body { background: linear-gradient(135deg, #e4f3ef, #f8fcfb 60%, #dff1ec) fixed; color: #0b2e27; font-family: "Times New Roman", Times, serif; }
+        .topbar { background: linear-gradient(180deg, #06302a, #0c5a4d); z-index: 1030; }
+        .topbar .navbar-brand, .topbar .nav-link { color: #e6f5f1; font-weight: 600; }
+        .topbar .nav-link:hover, .topbar .nav-link.show { color: #fff; }
+        .topbar .dropdown-menu { background: #0a4a3f; border: 0; border-radius: 12px; margin-top: 0; }
+        .topbar .dropdown-item { color: #e6f5f1; padding: 8px 18px; }
+        .topbar .dropdown-item:hover, .topbar .dropdown-item:focus { background: #0f6b5a; color: #fff; }
+        @media (min-width: 992px) { .topbar .dropdown:hover .dropdown-menu { display: block; } }
+        .btn-hth { background: #0f7a67; color: #fff; border: 0; }
+        .btn-hth:hover, .btn-hth:focus-visible { background: #0b5f50; color: #fff; }
+        .card-hth { border: 0; border-radius: 16px; box-shadow: 0 6px 20px rgba(7, 59, 51, .08); }
+        .lp-kicker { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: #12705f; font-weight: 700; }
+        .lp-title { font-weight: 700; color: #0b2e27; }
+        .lp-title span { color: #12705f; }
+        .lp-section { padding: 48px 0; }
+        .icon-disc { width: 44px; height: 44px; border-radius: 50%; background: #c9e8df; color: #0f6b5a; display: inline-flex; align-items: center; justify-content: center; font-size: 1.2rem; flex: none; }
+        .tag { display: inline-block; border: 1px solid #b8dcd2; background: #e3f4ef; color: #0b5346; border-radius: 999px; padding: 2px 12px; font-size: .82rem; margin: 2px; }
+        .info-row { background: #f0f8f5; border-radius: 10px; padding: 8px 12px; font-size: .92rem; }
+        .page-hero { background: linear-gradient(rgba(5, 47, 41, .88), rgba(11, 83, 70, .88)), repeating-linear-gradient(45deg, #0f6b5a 0 14px, #1a8a74 14px 28px); color: #fff; padding: 84px 16px; text-align: center; }
+        .site-footer { background: #052f29; color: #cfe9e3; padding: 48px 0 24px; }
+        .site-footer a { color: #cfe9e3; text-decoration: none; }
+        .site-footer a:hover { color: #fff; text-decoration: underline; }
+        .site-footer .col a { display: block; margin-top: 8px; }
+    </style>
+</head>
+<body><div style="background:#052f29;color:#cfe9e3;text-align:center;padding:6px 10px;font-size:13px">Static demo of HomeTeacherHub with sample data. Forms and sign-in are not connected to a server.</div>
+<nav class="navbar navbar-expand-lg navbar-dark topbar py-3 sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="../"><i class="bi bi-journal-bookmark-fill me-2"></i>Home Teachers Hub</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <div class="navbar-nav me-auto">
+                <div class="nav-item dropdown">
+                    <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">One-to-One Class</button>
+                    <div class="dropdown-menu"><a class="dropdown-item" href="../teachers">Search Teachers</a><a class="dropdown-item" href="../students">Search Students</a><a class="dropdown-item" href="../forms">Post Requirement</a><a class="dropdown-item" href="../tutor-register">Hire As Tutor</a><a class="dropdown-item" href="../tutor-register">Apply as Tutor</a></div>
+                </div>
+                <a class="nav-link" href="../tutor-register">Tutor Section</a>
+                <a class="nav-link" href="../testimonials">Testimonials</a>
+                <a class="nav-link" href="../payonline">Pay Online</a>
+                <div class="nav-item dropdown">
+                    <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">More</button>
+                    <div class="dropdown-menu"><a class="dropdown-item" href="../about">About</a><a class="dropdown-item" href="../privacy">Privacy Policy</a><a class="dropdown-item" href="../refund">Refund And Cancellation</a><a class="dropdown-item" href="../terms">Terms And Conditions</a><a class="dropdown-item" href="../contact">Contact Us</a></div>
+                </div>
+            </div>
+            <div class="d-flex gap-2 align-items-center mt-2 mt-lg-0">
+                                    <a class="btn btn-outline-light btn-sm rounded-pill px-3" href="../login">Sign In</a>
+                    <a class="btn btn-light btn-sm rounded-pill px-3" href="../tutor-register">Sign Up</a>
+                            </div>
         </div>
     </div>
-    <div class="col-lg-8">
-        <div class="card card-hth"><div class="card-body p-4">
-            <div class="btn-group w-100 mb-4">
-                <a href="../login" class="btn btn-outline-secondary"><i class="bi bi-box-arrow-in-right me-1"></i>Login to Your Profile</a>
-                <span class="btn btn-hth"><i class="bi bi-person-plus me-1"></i>Register as a Tutor</span>
+</nav>
+<main class="container py-4">
+        <style>
+    body { background: #fff; }
+    .perk { display: flex; gap: 16px; padding-bottom: 30px; position: relative; font-weight: 600; color: #37474f; }
+    .perk .icon-disc { width: 52px; height: 52px; background: #e3f3ef; font-size: 1.4rem; }
+    .perk + .perk::before { content: ""; position: absolute; left: 25px; top: -24px; height: 18px; border-left: 2px solid #cfe5df; }
+    .perk span:last-child { padding-top: 8px; }
+    .signup { border: 0; border-radius: 14px; box-shadow: 0 10px 34px rgba(7, 59, 51, .14); }
+    .signup .form-control, .signup .form-select { padding: 11px 12px; border-radius: 8px; }
+    .signup .form-control:focus, .signup .form-select:focus { border-color: #0f7a67; box-shadow: 0 0 0 .2rem rgba(15, 122, 103, .18); }
+    .signup .form-check-input:checked { background-color: #0f7a67; border-color: #0f7a67; }
+    .bad .form-control, .bad .form-select, .bad .form-check-input { border-color: #dc3545; }
+    .steps { display: flex; justify-content: space-between; list-style: none; padding: 0; position: relative; }
+    .steps::before { content: ""; position: absolute; left: 36px; right: 36px; top: 19px; border-top: 2px solid #dfe5e8; }
+    .steps li { position: relative; background: #fff; padding: 0 8px; text-align: center; font-size: .82rem; color: #6b7c78; }
+    .steps i { display: flex; width: 40px; height: 40px; margin: 0 auto 4px; border-radius: 50%; align-items: center; justify-content: center; background: #e5e7ea; color: #4b5b63; font-size: 1.1rem; }
+    .steps .on { color: #0f7a67; } .steps .on i { background: #0f7a67; color: #fff; }
+    .earn { background: #f5f9f8; border-radius: 14px; box-shadow: 0 2px 6px rgba(7, 59, 51, .1); }
+    .join-icon { width: 52px; height: 52px; border: 1px solid #0f7a67; border-radius: 10px; color: #0f7a67; font-size: 1.5rem; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+</style>
+
+<div class="row g-4 g-lg-5 py-3">
+    <div class="col-lg-4">
+                    <div class="perk"><span class="icon-disc"><i class="bi bi-mortarboard"></i></span><span>Become a Teacher – HomeTeacherHub</span></div>
+                    <div class="perk"><span class="icon-disc"><i class="bi bi-bookmark"></i></span><span>Share your Knowledge</span></div>
+                    <div class="perk"><span class="icon-disc"><i class="bi bi-clock"></i></span><span>Work Part Time</span></div>
+                    <div class="perk"><span class="icon-disc"><i class="bi bi-currency-rupee"></i></span><span>Earn Extra Income</span></div>
             </div>
-            <h4 class="text-center mb-3">Create Your Tutor Account</h4>
+    <div class="col-lg-8" id="register">
+        <div class="card signup p-4 p-lg-5">
+            <div class="row g-2 mb-4">
+                <div class="col-6"><a href="../login" class="btn btn-light border w-100 py-3 h-100">Login to Your Profile</a></div>
+                <div class="col-6"><span class="btn btn-hth w-100 py-3 h-100" style="cursor:default" aria-current="page">Register as a Tutor</span></div>
+            </div>
+            <ol class="steps mb-4" id="steps">
+                                    <li class="on"><i class="bi bi-person"></i>Account</li>
+                                    <li class=""><i class="bi bi-book"></i>Details</li>
+                                    <li class=""><i class="bi bi-mortarboard"></i>Subjects</li>
+                                    <li class=""><i class="bi bi-check-circle"></i>Complete</li>
+                            </ol>
 
-            <div class="tstep-ind" id="tutor-indicator">
-                                    <div class="item" data-ind="0"><span class="num">1</span><div>Account</div></div>
-                                    <div class="item" data-ind="1"><span class="num">2</span><div>Details</div></div>
-                                    <div class="item" data-ind="2"><span class="num">3</span><div>Subjects</div></div>
-                                    <div class="item" data-ind="3"><span class="num">4</span><div>Complete</div></div>
-                            </div>
-
-            <form method="post" action="../tutor-register" enctype="multipart/form-data" id="tutor-form">
-                <input type="hidden" name="_token" value="99vici5WNKt7M5XXcj6HcRrXS3V2SrtVhvUb6vLt" autocomplete="off">
-                
-                <div class="tutor-step" data-step="0">
-                    <h6 class="fw-bold mb-3">Account</h6>
+                        <form method="post" action="../tutor-register" enctype="multipart/form-data" id="tutor-form" novalidate>
+                <input type="hidden" name="_token" value="" autocomplete="off">                <section data-step>
+                    <h1 class="h3 fw-bold text-center mb-4">Create Your Tutor Account</h1>
                     <div class="row g-3">
-                        <div class="col-md-6"><label class="form-label">First Name</label>
-                            <input name="first_name" value="" class="form-control " required>
-                            </div>
-                        <div class="col-md-6"><label class="form-label">Last Name</label>
-                            <input name="last_name" value="" class="form-control ">
-                            </div>
-                        <div class="col-md-6"><label class="form-label">Phone Number</label>
-                            <input name="phone" value="" class="form-control " required>
-                            </div>
-                        <div class="col-md-6"><label class="form-label">Email Address</label>
-                            <input type="email" name="email" value="" class="form-control " required>
-                            </div>
-                        <div class="col-md-6"><label class="form-label">Password (min 8)</label>
-                            <input type="password" name="password" class="form-control " required>
-                            </div>
-                        <div class="col-md-6"><label class="form-label">Confirm Password</label>
-                            <input type="password" name="password_confirmation" class="form-control" required>
-                            <div class="form-text">Type the same password again.</div></div>
+                        <div class="col-12" data-field="phone" data-msg="Phone number must be 10 digits" >
+            <label class="form-label" for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" class="form-control" aria-describedby="phone-error" pattern="[0-9]{10}" maxlength="10" inputmode="numeric" autocomplete="tel-national"
+                 value=""  required>
+                        <div class="text-danger small mt-1" id="phone-error" data-error></div>
+</div>
+                        <div class="col-12" data-field="email" data-msg="Please enter a valid email address" >
+            <label class="form-label" for="email">Email Address</label>
+                    <input type="email" id="email" name="email" class="form-control" aria-describedby="email-error" maxlength="255" autocomplete="email"
+                 value=""  required>
+                        <div class="text-danger small mt-1" id="email-error" data-error></div>
+</div>
+                        <div class="col-12" data-field="password" data-msg="Password must be at least 8 characters" >
+            <label class="form-label" for="password">Password</label>
+                    <input type="password" id="password" name="password" class="form-control" aria-describedby="password-error" minlength="8" autocomplete="new-password"
+                 required>
+                        <div class="text-danger small mt-1" id="password-error" data-error></div>
+</div>
+                        <div class="col-12" data-field="password_confirmation" data-msg="Passwords do not match"  data-rule="confirm" >
+            <label class="form-label" for="password_confirmation">Confirm Password</label>
+                    <input type="password" id="password_confirmation" name="password_confirmation" class="form-control" aria-describedby="password_confirmation-error" autocomplete="new-password"
+                 required>
+                        <div class="text-danger small mt-1" id="password_confirmation-error" data-error></div>
+</div>
                     </div>
-                </div>
+                </section>
 
-                
-                <div class="tutor-step d-none" data-step="1">
-                    <h6 class="fw-bold mb-3">Details</h6>
+                <section data-step>
+                    <h2 class="h4 fw-bold mb-3 mt-4">Basic Information</h2>
                     <div class="row g-3">
-                        <div class="col-md-6"><label class="form-label">Teaching Mode</label>
-                            <select name="teaching_mode" class="form-select ">
-                                                                    <option selected>Online</option>
-                                                                    <option >Offline</option>
-                                                                    <option >Teacher Place</option>
-                                                                    <option >Institute</option>
-                                                            </select>
-                            </div>
-                        <div class="col-md-6"><label class="form-label">Experience (years)</label>
-                            <input type="number" name="experience" min="0" max="60" value="0" class="form-control ">
-                            </div>
+                        <div class="col-12" data-field="full_name" data-msg="Full name is required" >
+            <label class="form-label" for="full_name">Full Name</label>
+                    <input type="text" id="full_name" name="full_name" class="form-control" aria-describedby="full_name-error" maxlength="100" autocomplete="name"
+                 value=""  required>
+                        <div class="text-danger small mt-1" id="full_name-error" data-error></div>
+</div>
+                        <div class="col-md-6" data-field="date_of_birth" data-msg="Please enter a valid date of birth" >
+            <label class="form-label" for="date_of_birth">Date of Birth</label>
+                    <input type="date" id="date_of_birth" name="date_of_birth" class="form-control" aria-describedby="date_of_birth-error" min="1900-01-02" max="2026-12-22" autocomplete="bday"
+                 value=""  required>
+                        <div class="text-danger small mt-1" id="date_of_birth-error" data-error></div>
+</div>
+                        <div class="col-md-6" data-field="gender" data-msg="Please select a gender" >
+            <fieldset><legend class="form-label fs-6">Gender</legend>
+                            <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="gender" id="gender-M" value="M" aria-describedby="gender-error"  required><label class="form-check-label" for="gender-M">Male</label></div>
+                            <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="gender" id="gender-F" value="F" aria-describedby="gender-error"  required><label class="form-check-label" for="gender-F">Female</label></div>
+                            <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="gender" id="gender-O" value="O" aria-describedby="gender-error"  required><label class="form-check-label" for="gender-O">Other</label></div>
+                    </fieldset>
+        <div class="text-danger small mt-1" id="gender-error" data-error></div>
+</div>
+                        <div class="col-12" data-field="alternate_contact" data-msg="Alternate number must be 10 digits" >
+            <label class="form-label" for="alternate_contact">Alternate Contact Number (Optional)</label>
+                    <input type="tel" id="alternate_contact" name="alternate_contact" class="form-control" aria-describedby="alternate_contact-error" pattern="[0-9]{10}" maxlength="10" inputmode="numeric"
+                 value=""  >
+                        <div class="text-danger small mt-1" id="alternate_contact-error" data-error></div>
+</div>
+                        <div class="col-12" data-field="permanent_address" data-msg="Permanent address is required" >
+            <label class="form-label" for="permanent_address">Permanent Address</label>
+                    <textarea id="permanent_address" name="permanent_address" rows="2" maxlength="255" class="form-control" aria-describedby="permanent_address-error" required></textarea>
+                        <div class="text-danger small mt-1" id="permanent_address-error" data-error></div>
+</div>
+                        <div class="col-12" data-field="current_address" data-msg="Current address is required" >
+            <label class="form-label" for="current_address">Current Address</label>
+                    <textarea id="current_address" name="current_address" rows="2" maxlength="255" class="form-control" aria-describedby="current_address-error" required></textarea>
+                        <div class="text-danger small mt-1" id="current_address-error" data-error></div>
+</div>
+                        <div class="col-12" data-field="location" data-msg="Please enter your area and city" >
+            <label class="form-label" for="location">Area and City</label>
+                    <input type="text" id="location" name="location" class="form-control" aria-describedby="location-error" maxlength="255" placeholder="e.g. Saket, Delhi"
+                 value=""  required>
+                <div class="form-text">Shown publicly so students near you can find you. Do not write your full address.</div>        <div class="text-danger small mt-1" id="location-error" data-error></div>
+</div>
                     </div>
-
-                    <h6 class="fw-bold mt-4 mb-1"><i class="bi bi-file-earmark-person me-1 text-success"></i>Verification Documents</h6>
-                    <p class="small text-muted mb-3">Upload clear copies. ID, qualification and address proof: PDF, JPG or PNG, max 5 MB. Photo: JPG or PNG, max 2 MB. If the form shows an error, choose your files again.</p>
+                    <h2 class="h4 fw-bold mb-3 mt-4">Qualification &amp; Experience</h2>
                     <div class="row g-3">
-                        <div class="col-md-6"><label class="form-label">ID Type</label>
-                            <select name="id_type" class="form-select " required>
-                                                                    <option >Aadhaar Card</option>
-                                                                    <option >PAN Card</option>
-                                                                    <option >Passport</option>
-                                                                    <option >Voter ID</option>
-                                                                    <option >Driving Licence</option>
-                                                            </select>
-                            </div>
-                        <div class="col-md-6"><label class="form-label">ID Proof <span class="text-danger">*</span></label>
-                            <input type="file" name="id_proof" accept=".pdf,.jpg,.jpeg,.png" class="form-control " required>
-                            </div>
-                        <div class="col-md-6"><label class="form-label">Passport-size Photo <span class="text-danger">*</span></label>
-                            <input type="file" name="photo" accept=".jpg,.jpeg,.png" class="form-control " required>
-                            </div>
-                        <div class="col-md-6"><label class="form-label">Highest Qualification Certificate <span class="text-danger">*</span></label>
-                            <input type="file" name="qualification" accept=".pdf,.jpg,.jpeg,.png" class="form-control " required>
-                            </div>
-                        <div class="col-md-6"><label class="form-label">Address Proof <span class="text-danger">*</span></label>
-                            <input type="file" name="address_proof" accept=".pdf,.jpg,.jpeg,.png" class="form-control " required>
-                            </div>
-                        <div class="col-md-6"><label class="form-label">Experience Certificate <small class="text-muted">(optional)</small></label>
-                            <input type="file" name="experience_certificate" accept=".pdf,.jpg,.jpeg,.png" class="form-control ">
-                            </div>
+                        <div class="col-md-6" data-field="experience" data-msg="Enter your experience in years, from 0 to 60" >
+            <label class="form-label" for="experience">Teaching Experience (in years)</label>
+                    <input type="number" id="experience" name="experience" class="form-control" aria-describedby="experience-error" min="0" max="60" step="1"
+                 value=""  required>
+                        <div class="text-danger small mt-1" id="experience-error" data-error></div>
+</div>
+                        <div class="col-md-6" data-field="expected_fees" data-msg="Expected fees must be at least ₹100" >
+            <label class="form-label" for="expected_fees">Expected Fees per hour (₹, minimum 100)</label>
+                    <input type="number" id="expected_fees" name="expected_fees" class="form-control" aria-describedby="expected_fees-error" min="100" max="1000000" step="0.01"
+                 value=""  required>
+                        <div class="text-danger small mt-1" id="expected_fees-error" data-error></div>
+</div>
+                        <div class="col-12" data-field="qualifications" data-msg="Qualifications are required" >
+            <label class="form-label" for="qualifications">Qualifications</label>
+                    <input type="text" id="qualifications" name="qualifications" class="form-control" aria-describedby="qualifications-error" maxlength="255" placeholder="e.g. B.Tech, M.Tech, PhD"
+                 value=""  required>
+                        <div class="text-danger small mt-1" id="qualifications-error" data-error></div>
+</div>
                     </div>
-                </div>
-
-                
-                <div class="tutor-step d-none" data-step="2">
-                    <h6 class="fw-bold mb-3">Subjects</h6>
-                    <label class="form-label">Subjects you teach <span class="text-danger">*</span></label>
-                    <div class="row row-cols-2 row-cols-md-3 g-2 check-grid mb-3 ">
-                                                    <div class="col"><div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="subjects[]" value="Mathematics" id="sub-0" >
-                                <label class="form-check-label" for="sub-0">Mathematics</label>
-                            </div></div>
-                                                    <div class="col"><div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="subjects[]" value="Science" id="sub-1" >
-                                <label class="form-check-label" for="sub-1">Science</label>
-                            </div></div>
-                                                    <div class="col"><div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="subjects[]" value="Biology" id="sub-2" >
-                                <label class="form-check-label" for="sub-2">Biology</label>
-                            </div></div>
-                                                    <div class="col"><div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="subjects[]" value="Physics" id="sub-3" >
-                                <label class="form-check-label" for="sub-3">Physics</label>
-                            </div></div>
-                                                    <div class="col"><div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="subjects[]" value="Chemistry" id="sub-4" >
-                                <label class="form-check-label" for="sub-4">Chemistry</label>
-                            </div></div>
-                                                    <div class="col"><div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="subjects[]" value="English" id="sub-5" >
-                                <label class="form-check-label" for="sub-5">English</label>
-                            </div></div>
-                                                    <div class="col"><div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="subjects[]" value="Hindi" id="sub-6" >
-                                <label class="form-check-label" for="sub-6">Hindi</label>
-                            </div></div>
-                                                    <div class="col"><div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="subjects[]" value="Accounts" id="sub-7" >
-                                <label class="form-check-label" for="sub-7">Accounts</label>
-                            </div></div>
-                                                    <div class="col"><div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="subjects[]" value="Economics" id="sub-8" >
-                                <label class="form-check-label" for="sub-8">Economics</label>
-                            </div></div>
-                                                    <div class="col"><div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="subjects[]" value="Commerce" id="sub-9" >
-                                <label class="form-check-label" for="sub-9">Commerce</label>
-                            </div></div>
-                                                    <div class="col"><div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="subjects[]" value="History" id="sub-10" >
-                                <label class="form-check-label" for="sub-10">History</label>
-                            </div></div>
-                                                    <div class="col"><div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="subjects[]" value="Geography" id="sub-11" >
-                                <label class="form-check-label" for="sub-11">Geography</label>
-                            </div></div>
-                                                    <div class="col"><div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="subjects[]" value="Social Studies" id="sub-12" >
-                                <label class="form-check-label" for="sub-12">Social Studies</label>
-                            </div></div>
-                                                    <div class="col"><div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="subjects[]" value="Computer Science" id="sub-13" >
-                                <label class="form-check-label" for="sub-13">Computer Science</label>
-                            </div></div>
-                                                    <div class="col"><div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="subjects[]" value="Music" id="sub-14" >
-                                <label class="form-check-label" for="sub-14">Music</label>
-                            </div></div>
+                    <h2 class="h4 fw-bold mb-3 mt-4">Additional Details</h2>
+                    <div class="row g-3">
+                        <div class="col-md-6" data-field="vehicle_owned" data-msg="Please tell us if you own a vehicle" >
+            <fieldset><legend class="form-label fs-6">Vehicle Owned?</legend>
+                            <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="vehicle_owned" id="vehicle_owned-1" value="1" aria-describedby="vehicle_owned-error"  required><label class="form-check-label" for="vehicle_owned-1">Yes</label></div>
+                            <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="vehicle_owned" id="vehicle_owned-0" value="0" aria-describedby="vehicle_owned-error"  required><label class="form-check-label" for="vehicle_owned-0">No</label></div>
+                    </fieldset>
+        <div class="text-danger small mt-1" id="vehicle_owned-error" data-error></div>
+</div>
+                        <div class="col-md-6" data-field="teaching_mode" data-msg="Please select a teaching mode" >
+            <fieldset><legend class="form-label fs-6">Preferred Teaching Mode</legend>
+                            <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="teaching_mode" id="teaching_mode-Onsite" value="Onsite" aria-describedby="teaching_mode-error"  required><label class="form-check-label" for="teaching_mode-Onsite">Onsite</label></div>
+                            <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="teaching_mode" id="teaching_mode-Online" value="Online" aria-describedby="teaching_mode-error"  required><label class="form-check-label" for="teaching_mode-Online">Online</label></div>
+                            <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="teaching_mode" id="teaching_mode-Hybrid" value="Hybrid" aria-describedby="teaching_mode-error"  required><label class="form-check-label" for="teaching_mode-Hybrid">Hybrid</label></div>
+                    </fieldset>
+        <div class="text-danger small mt-1" id="teaching_mode-error" data-error></div>
+</div>
+                    </div>
+                    <h2 class="h4 fw-bold mb-1 mt-4">Verification Documents</h2>
+                    <p class="small text-muted">PDF, JPG or PNG, up to 5 MB each. Photo: JPG or PNG, up to 2 MB. Only our team can open these files.</p>
+                    <div class="row g-3">
+                        <div class="col-md-6" data-field="id_type" data-msg="Please select an ID type" >
+            <label class="form-label" for="id_type">ID Type</label>
+                    <select id="id_type" name="id_type" class="form-select" aria-describedby="id_type-error" required><option >Aadhaar Card</option><option >PAN Card</option><option >Passport</option><option >Voter ID</option><option >Driving Licence</option></select>
+                        <div class="text-danger small mt-1" id="id_type-error" data-error></div>
+</div>
+                                                    <div class="col-md-6" data-field="id_proof" data-msg="Please choose a file: ID Proof"  data-rule="file" >
+            <label class="form-label" for="id_proof">ID Proof</label>
+                    <input type="file" id="id_proof" name="id_proof" class="form-control" aria-describedby="id_proof-error" data-mb="5" accept=".pdf,.jpg,.jpeg,.png"
+                 required>
+                        <div class="text-danger small mt-1" id="id_proof-error" data-error></div>
+</div>
+                                                    <div class="col-md-6" data-field="photo" data-msg="Please choose a file: Passport-size Photo"  data-rule="file" >
+            <label class="form-label" for="photo">Passport-size Photo</label>
+                    <input type="file" id="photo" name="photo" class="form-control" aria-describedby="photo-error" data-mb="2" accept=".jpg,.jpeg,.png"
+                 required>
+                        <div class="text-danger small mt-1" id="photo-error" data-error></div>
+</div>
+                                                    <div class="col-md-6" data-field="qualification" data-msg="Please choose a file: Highest Qualification Certificate"  data-rule="file" >
+            <label class="form-label" for="qualification">Highest Qualification Certificate</label>
+                    <input type="file" id="qualification" name="qualification" class="form-control" aria-describedby="qualification-error" data-mb="5" accept=".pdf,.jpg,.jpeg,.png"
+                 required>
+                        <div class="text-danger small mt-1" id="qualification-error" data-error></div>
+</div>
+                                                    <div class="col-md-6" data-field="address_proof" data-msg="Please choose a file: Address Proof"  data-rule="file" >
+            <label class="form-label" for="address_proof">Address Proof</label>
+                    <input type="file" id="address_proof" name="address_proof" class="form-control" aria-describedby="address_proof-error" data-mb="5" accept=".pdf,.jpg,.jpeg,.png"
+                 required>
+                        <div class="text-danger small mt-1" id="address_proof-error" data-error></div>
+</div>
+                                                    <div class="col-md-6" data-field="experience_certificate" data-msg="Please choose a file: Experience Certificate"  data-rule="file" >
+            <label class="form-label" for="experience_certificate">Experience Certificate (Optional)</label>
+                    <input type="file" id="experience_certificate" name="experience_certificate" class="form-control" aria-describedby="experience_certificate-error" data-mb="5" accept=".pdf,.jpg,.jpeg,.png"
+                 >
+                        <div class="text-danger small mt-1" id="experience_certificate-error" data-error></div>
+</div>
                                             </div>
-                    
-                    <label class="form-label">Classes you teach <small class="text-muted">(optional)</small></label>
-                    <div class="row row-cols-2 row-cols-md-3 g-2 check-grid">
-                                                    <div class="col"><div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="classes[]" value="Nursery" id="cls-0" >
-                                <label class="form-check-label" for="cls-0">Nursery</label>
-                            </div></div>
-                                                    <div class="col"><div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="classes[]" value="Class I–V" id="cls-1" >
-                                <label class="form-check-label" for="cls-1">Class I–V</label>
-                            </div></div>
-                                                    <div class="col"><div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="classes[]" value="Class VI–VIII" id="cls-2" >
-                                <label class="form-check-label" for="cls-2">Class VI–VIII</label>
-                            </div></div>
-                                                    <div class="col"><div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="classes[]" value="Class IX–X" id="cls-3" >
-                                <label class="form-check-label" for="cls-3">Class IX–X</label>
-                            </div></div>
-                                                    <div class="col"><div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="classes[]" value="Class XI–XII" id="cls-4" >
-                                <label class="form-check-label" for="cls-4">Class XI–XII</label>
-                            </div></div>
-                                                    <div class="col"><div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="classes[]" value="Undergraduate" id="cls-5" >
-                                <label class="form-check-label" for="cls-5">Undergraduate</label>
-                            </div></div>
-                                            </div>
-                                    </div>
+                </section>
 
-                
-                <div class="tutor-step d-none" data-step="3">
-                    <h6 class="fw-bold mb-3">Complete</h6>
-                    <p class="text-muted">Check your details. After you submit, our team reviews your documents before your profile goes live.</p>
-                    <div class="form-check mb-2">
-                        <input class="form-check-input " type="checkbox" name="confirm" value="1" id="confirm" >
-                        <label class="form-check-label" for="confirm">I confirm that the details and documents I have given are correct.</label>
-                                            </div>
-                </div>
-
-                
-                <div class="d-flex justify-content-between mt-4">
-                    <button type="button" class="btn btn-outline-secondary" id="tutor-back">Back</button>
-                    <button type="button" class="btn btn-hth" id="tutor-next">Next</button>
-                    <button class="btn btn-hth d-none" id="tutor-submit">Submit</button>
-                </div>
-                <p class="text-center small mt-3 mb-0">Already have an account? <a href="../login">Sign In here</a></p>
-            </form>
-        </div></div>
-    </div>
+                <section data-step>
+                    <h2 class="h4 fw-bold mb-1 mt-4">Subjects You Can Teach</h2>
+                    <p class="text-muted">Choose a class, then select all the subjects that you are qualified to teach.</p>
+                    <div data-field="class_subjects" data-rule="any" data-msg="Please select at least one subject">
+                        <style>
+    .class-list, .subject-list { max-height: 400px; overflow-y: auto; }
+    .class-list .nav-link { color: #334155; border-radius: 0; border-bottom: 1px solid #e5e7eb; text-align: left; }
+    .class-list .nav-link.active { background: #eef2f6; color: #0f172a; font-weight: 600; }
+    @media (max-width: 767.98px) { .class-list { max-height: 180px; } }
+</style>
+<div id="subject-picker">
+<div class="row g-3">
+    <div class="col-md-4"><div class="class-list nav flex-column flex-nowrap border rounded small" role="tablist" aria-orientation="vertical">
+                                    <button type="button" class="nav-link d-flex justify-content-between active" data-bs-toggle="pill" data-bs-target="#class-0-0" role="tab" aria-controls="class-0-0" aria-selected="true">Nursery<span class="badge text-bg-dark"></span></button>
+                            <button type="button" class="nav-link d-flex justify-content-between " data-bs-toggle="pill" data-bs-target="#class-0-1" role="tab" aria-controls="class-0-1" aria-selected="false">LKG<span class="badge text-bg-dark"></span></button>
+                            <button type="button" class="nav-link d-flex justify-content-between " data-bs-toggle="pill" data-bs-target="#class-0-2" role="tab" aria-controls="class-0-2" aria-selected="false">UKG<span class="badge text-bg-dark"></span></button>
+                                                <button type="button" class="nav-link d-flex justify-content-between " data-bs-toggle="pill" data-bs-target="#class-1-0" role="tab" aria-controls="class-1-0" aria-selected="false">I<span class="badge text-bg-dark"></span></button>
+                            <button type="button" class="nav-link d-flex justify-content-between " data-bs-toggle="pill" data-bs-target="#class-1-1" role="tab" aria-controls="class-1-1" aria-selected="false">II<span class="badge text-bg-dark"></span></button>
+                            <button type="button" class="nav-link d-flex justify-content-between " data-bs-toggle="pill" data-bs-target="#class-1-2" role="tab" aria-controls="class-1-2" aria-selected="false">III<span class="badge text-bg-dark"></span></button>
+                            <button type="button" class="nav-link d-flex justify-content-between " data-bs-toggle="pill" data-bs-target="#class-1-3" role="tab" aria-controls="class-1-3" aria-selected="false">IV<span class="badge text-bg-dark"></span></button>
+                            <button type="button" class="nav-link d-flex justify-content-between " data-bs-toggle="pill" data-bs-target="#class-1-4" role="tab" aria-controls="class-1-4" aria-selected="false">V<span class="badge text-bg-dark"></span></button>
+                                                <button type="button" class="nav-link d-flex justify-content-between " data-bs-toggle="pill" data-bs-target="#class-2-0" role="tab" aria-controls="class-2-0" aria-selected="false">VI<span class="badge text-bg-dark"></span></button>
+                            <button type="button" class="nav-link d-flex justify-content-between " data-bs-toggle="pill" data-bs-target="#class-2-1" role="tab" aria-controls="class-2-1" aria-selected="false">VII<span class="badge text-bg-dark"></span></button>
+                            <button type="button" class="nav-link d-flex justify-content-between " data-bs-toggle="pill" data-bs-target="#class-2-2" role="tab" aria-controls="class-2-2" aria-selected="false">VIII<span class="badge text-bg-dark"></span></button>
+                                                <button type="button" class="nav-link d-flex justify-content-between " data-bs-toggle="pill" data-bs-target="#class-3-0" role="tab" aria-controls="class-3-0" aria-selected="false">IX<span class="badge text-bg-dark"></span></button>
+                            <button type="button" class="nav-link d-flex justify-content-between " data-bs-toggle="pill" data-bs-target="#class-3-1" role="tab" aria-controls="class-3-1" aria-selected="false">X<span class="badge text-bg-dark"></span></button>
+                                                <button type="button" class="nav-link d-flex justify-content-between " data-bs-toggle="pill" data-bs-target="#class-4-0" role="tab" aria-controls="class-4-0" aria-selected="false">XI<span class="badge text-bg-dark"></span></button>
+                            <button type="button" class="nav-link d-flex justify-content-between " data-bs-toggle="pill" data-bs-target="#class-4-1" role="tab" aria-controls="class-4-1" aria-selected="false">XII<span class="badge text-bg-dark"></span></button>
+                                                <button type="button" class="nav-link d-flex justify-content-between " data-bs-toggle="pill" data-bs-target="#class-5-0" role="tab" aria-controls="class-5-0" aria-selected="false">B.COM/M.COM<span class="badge text-bg-dark"></span></button>
+                                                <button type="button" class="nav-link d-flex justify-content-between " data-bs-toggle="pill" data-bs-target="#class-6-0" role="tab" aria-controls="class-6-0" aria-selected="false">B.Ed<span class="badge text-bg-dark"></span></button>
+                                                <button type="button" class="nav-link d-flex justify-content-between " data-bs-toggle="pill" data-bs-target="#class-7-0" role="tab" aria-controls="class-7-0" aria-selected="false">B.Tech<span class="badge text-bg-dark"></span></button>
+                                                <button type="button" class="nav-link d-flex justify-content-between " data-bs-toggle="pill" data-bs-target="#class-8-0" role="tab" aria-controls="class-8-0" aria-selected="false">BCA-MCA<span class="badge text-bg-dark"></span></button>
+                                                <button type="button" class="nav-link d-flex justify-content-between " data-bs-toggle="pill" data-bs-target="#class-9-0" role="tab" aria-controls="class-9-0" aria-selected="false">B.M.S<span class="badge text-bg-dark"></span></button>
+                                                <button type="button" class="nav-link d-flex justify-content-between " data-bs-toggle="pill" data-bs-target="#class-10-0" role="tab" aria-controls="class-10-0" aria-selected="false">BBS<span class="badge text-bg-dark"></span></button>
+                                                <button type="button" class="nav-link d-flex justify-content-between " data-bs-toggle="pill" data-bs-target="#class-11-0" role="tab" aria-controls="class-11-0" aria-selected="false">Business Training<span class="badge text-bg-dark"></span></button>
+                                                <button type="button" class="nav-link d-flex justify-content-between " data-bs-toggle="pill" data-bs-target="#class-12-0" role="tab" aria-controls="class-12-0" aria-selected="false">CAT (Common Admission Test)<span class="badge text-bg-dark"></span></button>
+                                                <button type="button" class="nav-link d-flex justify-content-between " data-bs-toggle="pill" data-bs-target="#class-13-0" role="tab" aria-controls="class-13-0" aria-selected="false">CPT<span class="badge text-bg-dark"></span></button>
+                        </div></div>
+    <div class="col-md-8"><div class="subject-list tab-content border rounded p-3 small h-100">
+                                    <div class="tab-pane show active" id="class-0-0" role="tabpanel"><div class="row g-2">
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[Nursery][]" value="All Subjects" > All Subjects</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[Nursery][]" value="Art &amp; Creativity" > Art &amp; Creativity</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[Nursery][]" value="Drawing" > Drawing</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[Nursery][]" value="English" > English</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[Nursery][]" value="General Knowledge" > General Knowledge</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[Nursery][]" value="Handwriting" > Handwriting</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[Nursery][]" value="Hindi" > Hindi</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[Nursery][]" value="Mathematics" > Mathematics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[Nursery][]" value="Numbers" > Numbers</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[Nursery][]" value="Arts &amp; Craft" > Arts &amp; Craft</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[Nursery][]" value="Music" > Music</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[Nursery][]" value="Sports" > Sports</label></div>
+                                    </div></div>
+                            <div class="tab-pane " id="class-0-1" role="tabpanel"><div class="row g-2">
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[LKG][]" value="All Subjects" > All Subjects</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[LKG][]" value="Art &amp; Creativity" > Art &amp; Creativity</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[LKG][]" value="Drawing" > Drawing</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[LKG][]" value="English" > English</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[LKG][]" value="General Knowledge" > General Knowledge</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[LKG][]" value="Handwriting" > Handwriting</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[LKG][]" value="Hindi" > Hindi</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[LKG][]" value="Mathematics" > Mathematics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[LKG][]" value="Numbers" > Numbers</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[LKG][]" value="Arts &amp; Craft" > Arts &amp; Craft</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[LKG][]" value="Music" > Music</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[LKG][]" value="Sports" > Sports</label></div>
+                                    </div></div>
+                            <div class="tab-pane " id="class-0-2" role="tabpanel"><div class="row g-2">
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[UKG][]" value="All Subjects" > All Subjects</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[UKG][]" value="Art &amp; Creativity" > Art &amp; Creativity</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[UKG][]" value="Drawing" > Drawing</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[UKG][]" value="English" > English</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[UKG][]" value="General Knowledge" > General Knowledge</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[UKG][]" value="Handwriting" > Handwriting</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[UKG][]" value="Hindi" > Hindi</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[UKG][]" value="Mathematics" > Mathematics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[UKG][]" value="Numbers" > Numbers</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[UKG][]" value="Arts &amp; Craft" > Arts &amp; Craft</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[UKG][]" value="Music" > Music</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[UKG][]" value="Sports" > Sports</label></div>
+                                    </div></div>
+                                                <div class="tab-pane " id="class-1-0" role="tabpanel"><div class="row g-2">
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[I][]" value="All Subjects" > All Subjects</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[I][]" value="Art &amp; Creativity" > Art &amp; Creativity</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[I][]" value="Belly Dance" > Belly Dance</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[I][]" value="Danish" > Danish</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[I][]" value="Drawing" > Drawing</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[I][]" value="English" > English</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[I][]" value="French" > French</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[I][]" value="German" > German</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[I][]" value="Handwriting" > Handwriting</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[I][]" value="Hindi" > Hindi</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[I][]" value="Mathematics" > Mathematics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[I][]" value="Music" > Music</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[I][]" value="Physics" > Physics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[I][]" value="Sanskrit" > Sanskrit</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[I][]" value="Science" > Science</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[I][]" value="Social Studies" > Social Studies</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[I][]" value="Spanish" > Spanish</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[I][]" value="Spoken English" > Spoken English</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[I][]" value="Sports" > Sports</label></div>
+                                    </div></div>
+                            <div class="tab-pane " id="class-1-1" role="tabpanel"><div class="row g-2">
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[II][]" value="All Subjects" > All Subjects</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[II][]" value="Art &amp; Creativity" > Art &amp; Creativity</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[II][]" value="Belly Dance" > Belly Dance</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[II][]" value="Danish" > Danish</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[II][]" value="Drawing" > Drawing</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[II][]" value="English" > English</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[II][]" value="French" > French</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[II][]" value="German" > German</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[II][]" value="Handwriting" > Handwriting</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[II][]" value="Hindi" > Hindi</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[II][]" value="Mathematics" > Mathematics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[II][]" value="Music" > Music</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[II][]" value="Physics" > Physics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[II][]" value="Sanskrit" > Sanskrit</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[II][]" value="Science" > Science</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[II][]" value="Social Studies" > Social Studies</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[II][]" value="Spanish" > Spanish</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[II][]" value="Spoken English" > Spoken English</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[II][]" value="Sports" > Sports</label></div>
+                                    </div></div>
+                            <div class="tab-pane " id="class-1-2" role="tabpanel"><div class="row g-2">
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[III][]" value="All Subjects" > All Subjects</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[III][]" value="Art &amp; Creativity" > Art &amp; Creativity</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[III][]" value="Belly Dance" > Belly Dance</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[III][]" value="Danish" > Danish</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[III][]" value="Drawing" > Drawing</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[III][]" value="English" > English</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[III][]" value="French" > French</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[III][]" value="German" > German</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[III][]" value="Handwriting" > Handwriting</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[III][]" value="Hindi" > Hindi</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[III][]" value="Mathematics" > Mathematics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[III][]" value="Music" > Music</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[III][]" value="Physics" > Physics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[III][]" value="Sanskrit" > Sanskrit</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[III][]" value="Science" > Science</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[III][]" value="Social Studies" > Social Studies</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[III][]" value="Spanish" > Spanish</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[III][]" value="Spoken English" > Spoken English</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[III][]" value="Sports" > Sports</label></div>
+                                    </div></div>
+                            <div class="tab-pane " id="class-1-3" role="tabpanel"><div class="row g-2">
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IV][]" value="All Subjects" > All Subjects</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IV][]" value="Art &amp; Creativity" > Art &amp; Creativity</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IV][]" value="Belly Dance" > Belly Dance</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IV][]" value="Danish" > Danish</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IV][]" value="Drawing" > Drawing</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IV][]" value="English" > English</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IV][]" value="French" > French</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IV][]" value="German" > German</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IV][]" value="Handwriting" > Handwriting</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IV][]" value="Hindi" > Hindi</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IV][]" value="Mathematics" > Mathematics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IV][]" value="Music" > Music</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IV][]" value="Physics" > Physics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IV][]" value="Sanskrit" > Sanskrit</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IV][]" value="Science" > Science</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IV][]" value="Social Studies" > Social Studies</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IV][]" value="Spanish" > Spanish</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IV][]" value="Spoken English" > Spoken English</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IV][]" value="Sports" > Sports</label></div>
+                                    </div></div>
+                            <div class="tab-pane " id="class-1-4" role="tabpanel"><div class="row g-2">
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[V][]" value="All Subjects" > All Subjects</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[V][]" value="Art &amp; Creativity" > Art &amp; Creativity</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[V][]" value="Belly Dance" > Belly Dance</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[V][]" value="Danish" > Danish</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[V][]" value="Drawing" > Drawing</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[V][]" value="English" > English</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[V][]" value="French" > French</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[V][]" value="German" > German</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[V][]" value="Handwriting" > Handwriting</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[V][]" value="Hindi" > Hindi</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[V][]" value="Mathematics" > Mathematics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[V][]" value="Music" > Music</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[V][]" value="Physics" > Physics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[V][]" value="Sanskrit" > Sanskrit</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[V][]" value="Science" > Science</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[V][]" value="Social Studies" > Social Studies</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[V][]" value="Spanish" > Spanish</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[V][]" value="Spoken English" > Spoken English</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[V][]" value="Sports" > Sports</label></div>
+                                    </div></div>
+                                                <div class="tab-pane " id="class-2-0" role="tabpanel"><div class="row g-2">
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VI][]" value="All Subjects" > All Subjects</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VI][]" value="Art &amp; Creativity" > Art &amp; Creativity</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VI][]" value="Belly Dance" > Belly Dance</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VI][]" value="Biology" > Biology</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VI][]" value="Danish" > Danish</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VI][]" value="Drawing" > Drawing</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VI][]" value="English" > English</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VI][]" value="French" > French</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VI][]" value="German" > German</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VI][]" value="Hindi" > Hindi</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VI][]" value="Mathematics" > Mathematics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VI][]" value="Music" > Music</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VI][]" value="Sanskrit" > Sanskrit</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VI][]" value="Science" > Science</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VI][]" value="Social Studies" > Social Studies</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VI][]" value="Spanish" > Spanish</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VI][]" value="Spoken English" > Spoken English</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VI][]" value="Sports" > Sports</label></div>
+                                    </div></div>
+                            <div class="tab-pane " id="class-2-1" role="tabpanel"><div class="row g-2">
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VII][]" value="All Subjects" > All Subjects</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VII][]" value="Art &amp; Creativity" > Art &amp; Creativity</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VII][]" value="Belly Dance" > Belly Dance</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VII][]" value="Biology" > Biology</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VII][]" value="Danish" > Danish</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VII][]" value="Drawing" > Drawing</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VII][]" value="English" > English</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VII][]" value="French" > French</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VII][]" value="German" > German</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VII][]" value="Hindi" > Hindi</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VII][]" value="Mathematics" > Mathematics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VII][]" value="Music" > Music</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VII][]" value="Sanskrit" > Sanskrit</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VII][]" value="Science" > Science</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VII][]" value="Social Studies" > Social Studies</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VII][]" value="Spanish" > Spanish</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VII][]" value="Spoken English" > Spoken English</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VII][]" value="Sports" > Sports</label></div>
+                                    </div></div>
+                            <div class="tab-pane " id="class-2-2" role="tabpanel"><div class="row g-2">
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VIII][]" value="All Subjects" > All Subjects</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VIII][]" value="Art &amp; Creativity" > Art &amp; Creativity</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VIII][]" value="Belly Dance" > Belly Dance</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VIII][]" value="Biology" > Biology</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VIII][]" value="Danish" > Danish</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VIII][]" value="Drawing" > Drawing</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VIII][]" value="English" > English</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VIII][]" value="French" > French</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VIII][]" value="German" > German</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VIII][]" value="Hindi" > Hindi</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VIII][]" value="Mathematics" > Mathematics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VIII][]" value="Music" > Music</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VIII][]" value="Sanskrit" > Sanskrit</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VIII][]" value="Science" > Science</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VIII][]" value="Social Studies" > Social Studies</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VIII][]" value="Spanish" > Spanish</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VIII][]" value="Spoken English" > Spoken English</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[VIII][]" value="Sports" > Sports</label></div>
+                                    </div></div>
+                                                <div class="tab-pane " id="class-3-0" role="tabpanel"><div class="row g-2">
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IX][]" value="All Subjects" > All Subjects</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IX][]" value="Belly Dance" > Belly Dance</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IX][]" value="Biology" > Biology</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IX][]" value="Business Studies" > Business Studies</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IX][]" value="Chemistry" > Chemistry</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IX][]" value="Chinese" > Chinese</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IX][]" value="Civics" > Civics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IX][]" value="Drawing" > Drawing</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IX][]" value="Economics" > Economics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IX][]" value="English" > English</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IX][]" value="Environmental Studies" > Environmental Studies</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IX][]" value="French" > French</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IX][]" value="General Knowledge" > General Knowledge</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IX][]" value="General Science" > General Science</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IX][]" value="German" > German</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IX][]" value="Hindi" > Hindi</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IX][]" value="Japanese" > Japanese</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IX][]" value="Mathematics" > Mathematics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IX][]" value="Physics" > Physics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IX][]" value="Psychology" > Psychology</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IX][]" value="Sanskrit" > Sanskrit</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IX][]" value="Science" > Science</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[IX][]" value="Social Science" > Social Science</label></div>
+                                    </div></div>
+                            <div class="tab-pane " id="class-3-1" role="tabpanel"><div class="row g-2">
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[X][]" value="All Subjects" > All Subjects</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[X][]" value="Belly Dance" > Belly Dance</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[X][]" value="Biology" > Biology</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[X][]" value="Business Studies" > Business Studies</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[X][]" value="Chemistry" > Chemistry</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[X][]" value="Chinese" > Chinese</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[X][]" value="Civics" > Civics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[X][]" value="Drawing" > Drawing</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[X][]" value="Economics" > Economics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[X][]" value="English" > English</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[X][]" value="Environmental Studies" > Environmental Studies</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[X][]" value="French" > French</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[X][]" value="General Knowledge" > General Knowledge</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[X][]" value="General Science" > General Science</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[X][]" value="German" > German</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[X][]" value="Hindi" > Hindi</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[X][]" value="Japanese" > Japanese</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[X][]" value="Mathematics" > Mathematics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[X][]" value="Physics" > Physics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[X][]" value="Psychology" > Psychology</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[X][]" value="Sanskrit" > Sanskrit</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[X][]" value="Science" > Science</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[X][]" value="Social Science" > Social Science</label></div>
+                                    </div></div>
+                                                <div class="tab-pane " id="class-4-0" role="tabpanel"><div class="row g-2">
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="Accounts" > Accounts</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="Asp.Net" > Asp.Net</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="Biology" > Biology</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="Biotechnology" > Biotechnology</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="Botany" > Botany</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="Business Mathematics" > Business Mathematics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="Business Studies" > Business Studies</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="C++ Language" > C++ Language</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="Chemistry" > Chemistry</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="Chinese" > Chinese</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="Civics" > Civics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="Commerce" > Commerce</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="Computer Science" > Computer Science</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="Cost Accounting" > Cost Accounting</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="Drawing" > Drawing</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="Economics" > Economics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="English" > English</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="Food &amp; Nutrition" > Food &amp; Nutrition</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="French" > French</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="Geography" > Geography</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="Geology" > Geology</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="German" > German</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="Grammar/Literature/Conversation" > Grammar/Literature/Conversation</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="Hindi" > Hindi</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="History" > History</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="Home Science" > Home Science</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="Information Practice" > Information Practice</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="Java Language" > Java Language</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="Language" > Language</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="Mathematics" > Mathematics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="Multimedia &amp; Web Designing" > Multimedia &amp; Web Designing</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="Music" > Music</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="Philosophy" > Philosophy</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="Physics" > Physics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="Political Science" > Political Science</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="Programming" > Programming</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="Psychology" > Psychology</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="Sanskrit" > Sanskrit</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="Sociology" > Sociology</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="Spanish" > Spanish</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="Spoken English" > Spoken English</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="Statistics" > Statistics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XI][]" value="Swimming" > Swimming</label></div>
+                                    </div></div>
+                            <div class="tab-pane " id="class-4-1" role="tabpanel"><div class="row g-2">
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="Accounts" > Accounts</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="Asp.Net" > Asp.Net</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="Biology" > Biology</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="Biotechnology" > Biotechnology</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="Botany" > Botany</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="Business Mathematics" > Business Mathematics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="Business Studies" > Business Studies</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="C++ Language" > C++ Language</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="Chemistry" > Chemistry</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="Chinese" > Chinese</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="Civics" > Civics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="Commerce" > Commerce</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="Computer Science" > Computer Science</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="Cost Accounting" > Cost Accounting</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="Drawing" > Drawing</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="Economics" > Economics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="English" > English</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="Food &amp; Nutrition" > Food &amp; Nutrition</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="French" > French</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="Geography" > Geography</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="Geology" > Geology</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="German" > German</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="Grammar/Literature/Conversation" > Grammar/Literature/Conversation</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="Hindi" > Hindi</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="History" > History</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="Home Science" > Home Science</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="Information Practice" > Information Practice</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="Java Language" > Java Language</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="Language" > Language</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="Mathematics" > Mathematics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="Multimedia &amp; Web Designing" > Multimedia &amp; Web Designing</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="Music" > Music</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="Philosophy" > Philosophy</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="Physics" > Physics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="Political Science" > Political Science</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="Programming" > Programming</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="Psychology" > Psychology</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="Sanskrit" > Sanskrit</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="Sociology" > Sociology</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="Spanish" > Spanish</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="Spoken English" > Spoken English</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="Statistics" > Statistics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[XII][]" value="Swimming" > Swimming</label></div>
+                                    </div></div>
+                                                <div class="tab-pane " id="class-5-0" role="tabpanel"><div class="row g-2">
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.COM/M.COM][]" value="Accounting For Managerial Decisions" > Accounting For Managerial Decisions</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.COM/M.COM][]" value="Banking &amp; Insurance Services" > Banking &amp; Insurance Services</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.COM/M.COM][]" value="Business Economics" > Business Economics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.COM/M.COM][]" value="Business Environment" > Business Environment</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.COM/M.COM][]" value="Business Laws" > Business Laws</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.COM/M.COM][]" value="Business Mathematics" > Business Mathematics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.COM/M.COM][]" value="Computer Applications In Business" > Computer Applications In Business</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.COM/M.COM][]" value="Corporate Accounting" > Corporate Accounting</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.COM/M.COM][]" value="Corporate Accounting &amp; Auditing" > Corporate Accounting &amp; Auditing</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.COM/M.COM][]" value="Cost Accounting" > Cost Accounting</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.COM/M.COM][]" value="E-commerce" > E-commerce</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.COM/M.COM][]" value="Economics" > Economics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.COM/M.COM][]" value="Final Research Project" > Final Research Project</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.COM/M.COM][]" value="Financial Management" > Financial Management</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.COM/M.COM][]" value="Human Resource Management" > Human Resource Management</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.COM/M.COM][]" value="Income Tax" > Income Tax</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.COM/M.COM][]" value="Industrial Relations And Labour Laws" > Industrial Relations And Labour Laws</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.COM/M.COM][]" value="International Accounting" > International Accounting</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.COM/M.COM][]" value="Macro Economics" > Macro Economics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.COM/M.COM][]" value="Management Accounting" > Management Accounting</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.COM/M.COM][]" value="Management Decision Techniques" > Management Decision Techniques</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.COM/M.COM][]" value="Management Economics" > Management Economics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.COM/M.COM][]" value="Marketing Management" > Marketing Management</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.COM/M.COM][]" value="Mathematics" > Mathematics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.COM/M.COM][]" value="Micro Economics" > Micro Economics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.COM/M.COM][]" value="Office Management &amp; Secretarial Practice" > Office Management &amp; Secretarial Practice</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.COM/M.COM][]" value="Principles Of Management" > Principles Of Management</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.COM/M.COM][]" value="Statistical Analysis For Business" > Statistical Analysis For Business</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.COM/M.COM][]" value="Statistics" > Statistics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.COM/M.COM][]" value="Tally" > Tally</label></div>
+                                    </div></div>
+                                                <div class="tab-pane " id="class-6-0" role="tabpanel"><div class="row g-2">
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.Ed][]" value="Philosophy" > Philosophy</label></div>
+                                    </div></div>
+                                                <div class="tab-pane " id="class-7-0" role="tabpanel"><div class="row g-2">
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.Tech][]" value="Antennas &amp; Propagation" > Antennas &amp; Propagation</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.Tech][]" value="Applied Mechanics" > Applied Mechanics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.Tech][]" value="Chemical Engineering" > Chemical Engineering</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.Tech][]" value="Chemistry" > Chemistry</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.Tech][]" value="Circuit &amp; System" > Circuit &amp; System</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.Tech][]" value="Civil Engineering" > Civil Engineering</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.Tech][]" value="Communication System" > Communication System</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.Tech][]" value="Computer Science" > Computer Science</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.Tech][]" value="Computers/IT" > Computers/IT</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.Tech][]" value="Consumer Electronics" > Consumer Electronics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.Tech][]" value="Control Engineering" > Control Engineering</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.Tech][]" value="Electrical Engineering" > Electrical Engineering</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.Tech][]" value="Electrical Machines" > Electrical Machines</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.Tech][]" value="Electronics" > Electronics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.Tech][]" value="Electronics/Telecom" > Electronics/Telecom</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.Tech][]" value="Engineering Drawing" > Engineering Drawing</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.Tech][]" value="Filter Design" > Filter Design</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.Tech][]" value="Humanity" > Humanity</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.Tech][]" value="Industrial Engineering" > Industrial Engineering</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.Tech][]" value="Java Language" > Java Language</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.Tech][]" value="Machine Drawing" > Machine Drawing</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.Tech][]" value="Manufacturing Process" > Manufacturing Process</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.Tech][]" value="Mathematics" > Mathematics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.Tech][]" value="Mechanical Engineering" > Mechanical Engineering</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.Tech][]" value="Microprocessor" > Microprocessor</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.Tech][]" value="Physics" > Physics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.Tech][]" value="Workshop" > Workshop</label></div>
+                                    </div></div>
+                                                <div class="tab-pane " id="class-8-0" role="tabpanel"><div class="row g-2">
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BCA-MCA][]" value="Accounting &amp; Financial Management" > Accounting &amp; Financial Management</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BCA-MCA][]" value="Artificial Intelligence" > Artificial Intelligence</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BCA-MCA][]" value="Basic Accounting" > Basic Accounting</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BCA-MCA][]" value="Communication &amp; Soft Skills" > Communication &amp; Soft Skills</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BCA-MCA][]" value="Computer Based Optimization Methods" > Computer Based Optimization Methods</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BCA-MCA][]" value="Computer Graphics" > Computer Graphics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BCA-MCA][]" value="Computer Mathematical Foundation" > Computer Mathematical Foundation</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BCA-MCA][]" value="Computer Networks" > Computer Networks</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BCA-MCA][]" value="Computer System Architecture" > Computer System Architecture</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BCA-MCA][]" value="Data Base Management System" > Data Base Management System</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BCA-MCA][]" value="Data Communication &amp; Networks" > Data Communication &amp; Networks</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BCA-MCA][]" value="Data Structure" > Data Structure</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BCA-MCA][]" value="Digital Circuits &amp; Logic Design" > Digital Circuits &amp; Logic Design</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BCA-MCA][]" value="Handling Operating Systems" > Handling Operating Systems</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BCA-MCA][]" value="Information Technology" > Information Technology</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BCA-MCA][]" value="Internet Applications And Java" > Internet Applications And Java</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BCA-MCA][]" value="Management Information System" > Management Information System</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BCA-MCA][]" value="Math - Computer Oriented Methods" > Math - Computer Oriented Methods</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BCA-MCA][]" value="Math - Discrete" > Math - Discrete</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BCA-MCA][]" value="Microprocessor" > Microprocessor</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BCA-MCA][]" value="Object Oriented Programming In C++" > Object Oriented Programming In C++</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BCA-MCA][]" value="Operating System" > Operating System</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BCA-MCA][]" value="Operation Research" > Operation Research</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BCA-MCA][]" value="Principles Of Management" > Principles Of Management</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BCA-MCA][]" value="Programming In C" > Programming In C</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BCA-MCA][]" value="RDBMS" > RDBMS</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BCA-MCA][]" value="Software Engineering" > Software Engineering</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BCA-MCA][]" value="Software Lab" > Software Lab</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BCA-MCA][]" value="System Analysis And Design" > System Analysis And Design</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BCA-MCA][]" value="System Software" > System Software</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BCA-MCA][]" value="Visual Basic Programming" > Visual Basic Programming</label></div>
+                                    </div></div>
+                                                <div class="tab-pane " id="class-9-0" role="tabpanel"><div class="row g-2">
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[B.M.S][]" value="Accounting For Manager" > Accounting For Manager</label></div>
+                                    </div></div>
+                                                <div class="tab-pane " id="class-10-0" role="tabpanel"><div class="row g-2">
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BBS][]" value="Advanced Human Resource Management" > Advanced Human Resource Management</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BBS][]" value="Advertising &amp; Sales Promotion Management" > Advertising &amp; Sales Promotion Management</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BBS][]" value="Applied Macro Economics" > Applied Macro Economics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BBS][]" value="Basic Statistics" > Basic Statistics</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BBS][]" value="Business Communication" > Business Communication</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BBS][]" value="Business Environment" > Business Environment</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BBS][]" value="Business Policy &amp; Strategy" > Business Policy &amp; Strategy</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BBS][]" value="Capital Market &amp; Security Analysis" > Capital Market &amp; Security Analysis</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BBS][]" value="Compensation Management" > Compensation Management</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BBS][]" value="Computing Tools For Business Management" > Computing Tools For Business Management</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BBS][]" value="Consumer Behaviour" > Consumer Behaviour</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BBS][]" value="Corporate Taxation &amp; Financial Planning" > Corporate Taxation &amp; Financial Planning</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BBS][]" value="Cost Accounting" > Cost Accounting</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BBS][]" value="Creative Selling" > Creative Selling</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BBS][]" value="Design &amp; Management Of Information System" > Design &amp; Management Of Information System</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BBS][]" value="Financial Accounting" > Financial Accounting</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BBS][]" value="Financial Management" > Financial Management</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BBS][]" value="Industrial Relation" > Industrial Relation</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BBS][]" value="Information Technology In Management" > Information Technology In Management</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BBS][]" value="International Finance" > International Finance</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BBS][]" value="International Marketing" > International Marketing</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BBS][]" value="Introduction To Database Management System" > Introduction To Database Management System</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BBS][]" value="Introduction To Modern Business" > Introduction To Modern Business</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BBS][]" value="Market Research" > Market Research</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BBS][]" value="Merchant Banking &amp; Financial Service" > Merchant Banking &amp; Financial Service</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BBS][]" value="Micro Economics &amp; Its Application" > Micro Economics &amp; Its Application</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BBS][]" value="Principle Of Marketing" > Principle Of Marketing</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BBS][]" value="Production And Operation Management" > Production And Operation Management</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BBS][]" value="Public Relation &amp; Corporate Image" > Public Relation &amp; Corporate Image</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BBS][]" value="Quantitative Technique Management" > Quantitative Technique Management</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BBS][]" value="Sales &amp; Distribution Management" > Sales &amp; Distribution Management</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BBS][]" value="Security Analysis &amp; Portfolio Management" > Security Analysis &amp; Portfolio Management</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BBS][]" value="Summer Training" > Summer Training</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[BBS][]" value="Training &amp; Development" > Training &amp; Development</label></div>
+                                    </div></div>
+                                                <div class="tab-pane " id="class-11-0" role="tabpanel"><div class="row g-2">
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[Business Training][]" value="Financial Accountant" > Financial Accountant</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[Business Training][]" value="Financial Management" > Financial Management</label></div>
+                                    </div></div>
+                                                <div class="tab-pane " id="class-12-0" role="tabpanel"><div class="row g-2">
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[CAT (Common Admission Test)][]" value="Data Interpretation" > Data Interpretation</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[CAT (Common Admission Test)][]" value="Logical Reasoning" > Logical Reasoning</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[CAT (Common Admission Test)][]" value="Reading Comprehension" > Reading Comprehension</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[CAT (Common Admission Test)][]" value="Quantitative Aptitude" > Quantitative Aptitude</label></div>
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[CAT (Common Admission Test)][]" value="Vocabulary" > Vocabulary</label></div>
+                                    </div></div>
+                                                <div class="tab-pane " id="class-13-0" role="tabpanel"><div class="row g-2">
+                                            <div class="col-sm-6"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="class_subjects[CPT][]" value="CPT" > CPT</label></div>
+                                    </div></div>
+                        </div></div>
+</div>
 </div>
 <script>
-    (function () {
-        var form = document.getElementById('tutor-form');
-        var steps = Array.prototype.slice.call(form.querySelectorAll('.tutor-step'));
-        var dots = Array.prototype.slice.call(document.querySelectorAll('#tutor-indicator .item'));
-        var back = document.getElementById('tutor-back');
-        var next = document.getElementById('tutor-next');
-        var submit = document.getElementById('tutor-submit');
-        var current = 0;
-
-        function show(i) {
-            current = i;
-            steps.forEach(function (s, idx) { s.classList.toggle('d-none', idx !== i); });
-            dots.forEach(function (d, idx) {
-                d.classList.toggle('active', idx === i);
-                d.classList.toggle('done', idx < i);
-            });
-            back.classList.toggle('invisible', i === 0);
-            next.classList.toggle('d-none', i === steps.length - 1);
-            submit.classList.toggle('d-none', i !== steps.length - 1);
-        }
-
-        // Check only the visible step before moving on.
-        function stepIsValid(i) {
-            var fields = steps[i].querySelectorAll('input, select, textarea');
-            for (var k = 0; k < fields.length; k++) {
-                if (!fields[k].checkValidity()) {
-                    fields[k].reportValidity();
-                    return false;
-                }
-            }
-            if (i === 2 && !steps[2].querySelector('input[name="subjects[]"]:checked')) {
-                alert('Please select at least one subject.');
-                return false;
-            }
-            return true;
-        }
-
-        next.addEventListener('click', function () {
-            if (stepIsValid(current)) show(current + 1);
-        });
-        back.addEventListener('click', function () { show(Math.max(0, current - 1)); });
-
-        // After a failed submit, open the step with the first error.
-        var firstError = form.querySelector('.is-invalid') || document.getElementById('form-errors');
-        var startAt = 0;
-        if (firstError) {
-            var owner = firstError.closest('.tutor-step');
-            if (owner) startAt = steps.indexOf(owner);
-        }
-        show(startAt);
-        if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    })();
+    // Badge beside each class = how many subjects are ticked in it.
+    document.getElementById('subject-picker').addEventListener('change', e => {
+        const pane = e.target.closest('.tab-pane');
+        document.querySelector(`[data-bs-target="#${pane.id}"] .badge`).textContent = pane.querySelectorAll(':checked').length || '';
+    });
 </script>
-</main>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script>document.querySelectorAll("form").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault();alert("Demo only: this form is not connected to a server.");});});</script></body>
-</html>
+                        <div class="text-danger small mt-2" data-error></div>
+                    </div>
+                    <div class="mt-4" data-field="confirm" data-msg="Please confirm that your details are correct">
+                        <div class="form-check"><input class="form-check-input" type="checkbox" name="confirm" value="1" id="confirm" required><label class="form-check-label" for="confirm">I confirm that the details and documents I have given are correct.</label></div>
+                        <div class="text-danger small mt-1" data-error></div>
+                    </div>
+                </section>
+
+                <div class="d-flex gap-2 mt-4">
+                    <button type="button" class="btn btn-light border rounded-pill px-4" id="prev" hidden><i class="bi bi-chevron-left me-1"></i>Previous</button>
+                    <button type="button" class="btn btn-hth rounded-pill flex-fill py-2" id="next" hidden>Next<i class="bi bi-chevron-right ms-2"></i></button>
+                    <button class="btn btn-hth rounded-pill flex-fill py-2" id="submit">Submit Application</button>
+                </div>
+                <p class="text-center small mt-3 mb-0">Already have an account? <a class="text-success" href="../login">Sign In here</a></p>
+                <div class="alert alert-danger small mt-3 mb-0" id="summary" role="alert" hidden></div>
+            </form>
+                    </div>
+    </div>
+</div>
+
+<section class="text-center py-5">
+    <h2 class="h3 fw-bold mb-4">Earning Potential</h2>
+    <div class="row g-4 justify-content-center">
+                    <div class="col-md-5 col-lg-4"><div class="earn p-4">Minimum<div class="h2 fw-bold mb-0" style="color:#0f7a67">₹ 10,000+</div><small>per month @2hr/day</small></div></div>
+                    <div class="col-md-5 col-lg-4"><div class="earn p-4">Maximum<div class="h2 fw-bold mb-0" style="color:#0f7a67">₹ 25,000+</div><small>per month @3-5hr/day</small></div></div>
+            </div>
+    <a href="#register" class="btn btn-hth rounded-pill px-4 py-2 mt-4 fw-bold">Register Now</a>
+</section>
+
+<section class="text-center pb-5">
+    <h2 class="display-6 fw-bold">Join HomeTeacherHub as a Tutor</h2>
+    <p class="text-muted mb-4">Start teaching online and earn from home</p>
+    <div class="row g-4">
+                    <div class="col-md-4"><span class="join-icon"><i class="bi bi-clipboard-check"></i></span><h3 class="h6 fw-bold mb-1">1. Post Free Requirement</h3><small class="text-muted">Share your teaching profile</small></div>
+                    <div class="col-md-4"><span class="join-icon"><i class="bi bi-lightning-charge"></i></span><h3 class="h6 fw-bold mb-1">2. Instant Responses</h3><small class="text-muted">Get matched with students</small></div>
+                    <div class="col-md-4"><span class="join-icon"><i class="bi bi-people"></i></span><h3 class="h6 fw-bold mb-1">3. Compare, Hire and Learn</h3><small class="text-muted">Connect and start teaching</small></div>
+            </div>
+</section>
+
+<style>
+    .subject-tile { background: #fff; border-radius: 14px; padding: 20px 8px; text-align: center; box-shadow: 0 4px 14px rgba(7,59,51,.07); height: 100%; color: #0b2e27; text-decoration: none; display: block; transition: transform .15s; }
+    .subject-tile:hover, .subject-tile:focus-visible { color: #0f6b5a; transform: translateY(-3px); }
+    .subject-tile i { font-size: 1.8rem; color: #12705f; display: block; margin-bottom: 6px; }
+    .need-tabs .nav-link { color: #0b2e27; border-radius: 999px; padding: 8px 28px; }
+    .need-tabs .nav-link.active { background: #0f7a67; }
+</style>
+
+<section class="lp-section text-center">
+    <h2 class="lp-title mb-4">Tutors According to <span>your needs</span></h2>
+    <ul class="nav nav-pills need-tabs justify-content-center mb-4" role="tablist">
+        <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#by-subject" type="button" role="tab" aria-controls="by-subject" aria-selected="true">Subjects</button></li>
+        <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#by-class" type="button" role="tab" aria-controls="by-class" aria-selected="false">Classes</button></li>
+    </ul>
+    <div class="tab-content mb-4">
+        <div class="tab-pane show active" id="by-subject" role="tabpanel">
+            <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3">
+                                    <div class="col"><a href="../teachers?subject=Mathematics" class="subject-tile"><i class="bi bi-calculator"></i>Mathematics</a></div>
+                                    <div class="col"><a href="../teachers?subject=Biology" class="subject-tile"><i class="bi bi-flower1"></i>Biology</a></div>
+                                    <div class="col"><a href="../teachers?subject=Economics" class="subject-tile"><i class="bi bi-graph-up"></i>Economics</a></div>
+                                    <div class="col"><a href="../teachers?subject=History" class="subject-tile"><i class="bi bi-clock-history"></i>History</a></div>
+                                    <div class="col"><a href="../teachers?subject=Science" class="subject-tile"><i class="bi bi-rocket-takeoff"></i>Science</a></div>
+                                    <div class="col"><a href="../teachers?subject=Physics" class="subject-tile"><i class="bi bi-lightning"></i>Physics</a></div>
+                                    <div class="col"><a href="../teachers?subject=Business%20Studies" class="subject-tile"><i class="bi bi-briefcase"></i>Business Studies</a></div>
+                                    <div class="col"><a href="../teachers?subject=Political%20Science" class="subject-tile"><i class="bi bi-bank"></i>Political Science</a></div>
+                                    <div class="col"><a href="../teachers?subject=Hindi" class="subject-tile"><i class="bi bi-book"></i>Hindi</a></div>
+                                    <div class="col"><a href="../teachers?subject=English" class="subject-tile"><i class="bi bi-translate"></i>English</a></div>
+                                    <div class="col"><a href="../teachers?subject=Chemistry" class="subject-tile"><i class="bi bi-droplet-half"></i>Chemistry</a></div>
+                                    <div class="col"><a href="../teachers?subject=French" class="subject-tile"><i class="bi bi-chat-quote"></i>French</a></div>
+                                    <div class="col"><a href="../teachers?subject=Computer%20Science" class="subject-tile"><i class="bi bi-pc-display"></i>Computer Science</a></div>
+                                    <div class="col"><a href="../teachers?subject=Accounts" class="subject-tile"><i class="bi bi-journal-check"></i>Accounts</a></div>
+                                    <div class="col"><a href="../teachers?subject=Geography" class="subject-tile"><i class="bi bi-globe"></i>Geography</a></div>
+                            </div>
+        </div>
+        <div class="tab-pane" id="by-class" role="tabpanel">
+            <div class="row row-cols-2 row-cols-md-3 g-3">
+                                    <div class="col"><a href="../teachers?class=Nursery" class="subject-tile"><i class="bi bi-balloon"></i>Nursery</a></div>
+                                    <div class="col"><a href="../teachers?class=Class%20I%E2%80%93V" class="subject-tile"><i class="bi bi-pencil"></i>Class I–V</a></div>
+                                    <div class="col"><a href="../teachers?class=Class%20VI%E2%80%93VIII" class="subject-tile"><i class="bi bi-backpack"></i>Class VI–VIII</a></div>
+                                    <div class="col"><a href="../teachers?class=Class%20IX%E2%80%93X" class="subject-tile"><i class="bi bi-book"></i>Class IX–X</a></div>
+                                    <div class="col"><a href="../teachers?class=Class%20XI%E2%80%93XII" class="subject-tile"><i class="bi bi-award"></i>Class XI–XII</a></div>
+                                    <div class="col"><a href="../teachers?class=Undergraduate" class="subject-tile"><i class="bi bi-mortarboard"></i>Undergraduate</a></div>
+                            </div>
+        </div>
+    </div>
+    <a href="../teachers" class="btn btn-hth m-1">Search Teachers</a>
+    <a href="../students" class="btn btn-outline-success m-1">Search Students</a>
+    <a href="../forms" class="btn btn-outline-success m-1">Post Requirement</a>
+    <a href="../tutor-register" class="btn btn-outline-success m-1">Register as Tutor</a>
+</section>
+
+<section class="mx-auto py-4" style="max-width:860px">
+            <h2 class="h5 fw-bold mt-4">Online Classes</h2><p class="text-muted">Teach one student at a time from your own desk. You decide the hours, the family sees your profile, and lessons fit around school and work.</p>
+            <h2 class="h5 fw-bold mt-4">Online Classes for All Subjects</h2><p class="text-muted">From nursery activities to Class XII Physics, list every class and subject you are comfortable with. Enquiries are matched to exactly what you select.</p>
+            <h2 class="h5 fw-bold mt-4">Online College Courses</h2><p class="text-muted">Graduates and professionals can offer help with B.Com, B.Tech, BCA, MCA and other college subjects, where students often look for a specialist.</p>
+            <h2 class="h5 fw-bold mt-4">Online Courses</h2><p class="text-muted">Short, focused courses work well for languages, programming or exam revision. Agree the number of classes and the fee with the student before you begin.</p>
+            <h2 class="h5 fw-bold mt-4">Online Education</h2><p class="text-muted">Students in smaller towns can learn from a teacher in another city. A quiet room, a steady connection and a shared notebook are enough to start.</p>
+            <h2 class="h5 fw-bold mt-4">Online Learning</h2><p class="text-muted">Short explanations, plenty of practice and quick feedback keep students interested on screen. Share notes after each class so parents can follow progress.</p>
+            <h2 class="h5 fw-bold mt-4">Online Learning Platforms</h2><p class="text-muted">HomeTeacherHub keeps things simple for tutors: one profile, enquiries that match it, and no commission on what a family pays you.</p>
+            <h2 class="h5 fw-bold mt-4">Online School</h2><p class="text-muted">Students who attend school online often want a tutor to clear doubts and keep a routine. Regular evening sessions suit them well.</p>
+            <h2 class="h5 fw-bold mt-4">Online Study</h2><p class="text-muted">Help a student plan the week, revise little and often, and practise with past papers. Small steady goals beat last-minute study.</p>
+            <h2 class="h5 fw-bold mt-4">Online Training Courses</h2><p class="text-muted">Spoken English, accounting tools and computer skills are useful at any age. Add these subjects if you can teach them.</p>
+            <h2 class="h5 fw-bold mt-4">Online Tuition</h2><p class="text-muted">Choose Online, Onsite or Hybrid as your teaching mode. You can change it any time in Settings.</p>
+            <h2 class="h5 fw-bold mt-4">CBSE Online Classes</h2><p class="text-muted">If you know the CBSE syllabus and exam pattern, mention it in your qualifications. Many parents look for this experience in Classes IX to XII.</p>
+    </section>
+
+<script>
+(function () {
+    const form = document.getElementById('tutor-form'), panes = [...form.querySelectorAll('[data-step]')], dots = document.getElementById('steps').children;
+    const [prev, next, submit, summary] = ['prev', 'next', 'submit', 'summary'].map(id => document.getElementById(id));
+    let now = 0;
+
+    // Returns the error text for one field, or '' when it is fine.
+    function problem(field) {
+        const inputs = [...field.querySelectorAll('input, select, textarea')], el = inputs[0], msg = field.dataset.msg;
+        if (field.dataset.rule === 'any') return inputs.some(i => i.checked) ? '' : msg;
+        if (field.dataset.rule === 'confirm') return el.value && el.value === form.elements.password.value ? '' : msg;
+        if (field.dataset.rule === 'file' && el.files[0]) {
+            const file = el.files[0];
+            if (!el.accept.split(',').includes('.' + file.name.split('.').pop().toLowerCase())) return 'Allowed file types: ' + el.accept.replace(/\./g, '').replace(/,/g, ', ').toUpperCase();
+            if (file.size > el.dataset.mb * 1024 * 1024) return 'File must be smaller than ' + el.dataset.mb + ' MB';
+        }
+        const blank = el.required && !['radio', 'checkbox', 'file'].includes(el.type) && !el.value.trim();
+        const short = el.minLength > 0 && el.value.length < el.minLength;
+        return blank || short || inputs.some(i => !i.validity.valid) ? msg : '';
+    }
+    function mark(field, text) {
+        field.classList.toggle('bad', !!text);
+        field.querySelector('[data-error]').textContent = text;
+        field.querySelectorAll('input, select, textarea').forEach(i => text ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'));
+    }
+    function showSummary(list) {
+        summary.hidden = !list.length;
+        summary.replaceChildren(...list.map(t => { const d = document.createElement('div'); d.textContent = t; return d; }));
+    }
+    function check(i) {
+        const bad = [...panes[i].querySelectorAll('[data-field]')].filter(f => { const t = problem(f); mark(f, t); return t; });
+        showSummary(bad.map(f => f.querySelector('[data-error]').textContent));
+        bad[0]?.querySelector('input, select, textarea')?.focus();
+        return !bad.length;
+    }
+    function show(i) {
+        now = i;
+        panes.forEach((p, k) => p.hidden = k !== i);
+        [...dots].forEach((d, k) => { d.classList.toggle('on', k <= i); k === i ? d.setAttribute('aria-current', 'step') : d.removeAttribute('aria-current'); });
+        prev.hidden = i === 0; next.hidden = i === 2; submit.hidden = i !== 2;
+    }
+    function go(i) { showSummary([]); show(i); document.getElementById('register').scrollIntoView(); }
+
+    next.addEventListener('click', () => check(now) && go(now + 1));
+    prev.addEventListener('click', () => go(now - 1));
+    // Check a field when the person leaves it, and clear its error as soon as it is fixed.
+    form.addEventListener('change', e => {
+        const f = e.target.closest('[data-field]');
+        if (f) mark(f, problem(f));
+        if (e.target.name === 'password' && form.elements.password_confirmation.value) mark(form.querySelector('[data-field=password_confirmation]'), problem(form.querySelector('[data-field=password_confirmation]')));
+    });
+    form.addEventListener('input', e => { const f = e.target.closest('.bad'); if (f && !problem(f)) mark(f, ''); });
+    form.addEventListener('keydown', e => { if (e.key === 'Enter' && now < 2 && e.target.tagName === 'INPUT') { e.preventDefault(); next.click(); } });
+
+    // Send in the background: if the server finds a problem, the chosen files stay in the form.
+    form.addEventListener('submit', async e => {
+        e.preventDefault();
+        const wrong = panes.findIndex((p, i) => !check(i));
+        if (wrong > -1) { show(wrong); check(wrong); return; }
+        submit.disabled = true;
+        try {
+            const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+            if (res.ok) { location.assign((await res.json()).redirect + '?done=1'); return; }
+            if (res.status !== 422) throw res.status;
+            const errors = Object.entries((await res.json()).errors);
+            let first = 2;
+            errors.forEach(([key, [text]]) => {
+                const f = form.querySelector('[data-field="' + key.split('.')[0] + '"]');
+                if (f) { mark(f, text); first = Math.min(first, panes.findIndex(p => p.contains(f))); }
+            });
+            go(first);
+            showSummary(errors.map(([, [text]]) => text));
+        } catch (status) {
+            showSummary([{ 413: 'Your files are too large together. Please choose smaller files.', 419: 'This page has expired. Please reload it and try again.', 429: 'Too many attempts. Please wait a minute and try again.' }[status] || 'Could not send the form. Please check your connection and try again.']);
+        }
+        submit.disabled = false;
+    });
+
+    // Without JavaScript the server's own errors are already printed; open the first step that has one.
+    show(Math.max(0, panes.findIndex(p => [...p.querySelectorAll('[data-error]')].some(d => d.textContent.trim()))));
+})();
+</script>
+</main>
+<section class="bg-white py-5 mt-4">
+    <div class="container">
+        <div class="lp-kicker">Online classes and home tutoring</div>
+        <h2 class="lp-title h4">HomeTeacherHub Online Learning Platform</h2>
+        <p class="text-muted mb-3">We connect students and parents with home tutors and online teachers for school subjects, college courses and entrance exams. Search tutors yourself, or post your requirement and let suitable tutors contact you.</p>
+        <div class="d-flex flex-wrap gap-3 small">
+                            <a class="text-success" href="../privacy">Privacy Policy</a>
+                            <a class="text-success" href="../terms">Terms &amp; Condition</a>
+                            <a class="text-success" href="../policies/paid-subscriber">Paid Subscriber Policy</a>
+                            <a class="text-success" href="../policies/cookie">Cookie Policy</a>
+                            <a class="text-success" href="../policies/disclaimer">Disclaimer Policy</a>
+                            <a class="text-success" href="../policies/copyright">Copyright Policy</a>
+                            <a class="text-success" href="../sitemap">Sitemap</a>
+                    </div>
+    </div>
+</section>
+<footer class="site-footer">
+    <div class="container">
+        <div class="row row-cols-2 row-cols-lg-4 g-4">
+            <div class="col">
+                <strong class="text-white fs-5">HomeTeacherHub</strong>
+                <p class="small mt-2 mb-2">The right teacher for every subject and class.</p>
+                <div class="d-flex gap-3 fs-5">
+                                                                                                                                                                        </div>
+            </div>
+            <div class="col">
+                <strong class="text-white">Programs</strong>
+                <a href="../teachers">Search Teachers</a><a href="../students">Search Students</a><a href="../forms">Post Requirement</a><a href="../tutor-register">Hire As Tutor</a><a href="../tutor-register">Apply as Tutor</a>            </div>
+            <div class="col">
+                <strong class="text-white">Explore</strong>
+                <a href="../teachers">One-to-One Class</a>
+                <a href="../tutor-register">Tutor Section</a>
+                <a href="../testimonials">Testimonials</a>
+                <a href="../payonline">Pay Online</a>
+                <a href="../about">About</a>
+            </div>
+            <div class="col">
+                <strong class="text-white">Company</strong>
+                <a href="../contact">Contact Us</a>
+                <a href="../privacy">Privacy &amp; Policy</a>
+                <a href="../terms">Term &amp; Condition</a>
+                <a href="../testimonials#faq">FAQ</a>
+            </div>
+        </div>
+        <hr class="border-secondary my-4">
+        <small>© 2026 HomeTeacherHub. All rights reserved.</small>
+    </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>addEventListener("submit",function(e){e.preventDefault();e.stopImmediatePropagation();alert("Demo only: this form is not connected to a server.");},true);</script></body>
+</html>

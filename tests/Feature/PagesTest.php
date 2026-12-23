@@ -26,7 +26,9 @@ class PagesTest extends TestCase
 
     public function test_public_pages_load(): void
     {
-        foreach (['/', '/forms', '/tutor-register', '/login'] as $url) {
+        foreach (['/', '/forms', '/tutor-register', '/login', '/teachers', '/students', '/payonline', '/about', '/testimonials',
+            '/contact', '/sitemap', '/privacy', '/terms', '/refund', '/policies/paid-subscriber', '/policies/cookie',
+            '/policies/disclaimer', '/policies/copyright', '/forgot-password'] as $url) {
             $this->get($url)->assertOk();
         }
     }
@@ -42,7 +44,7 @@ class PagesTest extends TestCase
         $user = $this->teacherUser();
         $this->actingAs($user);
 
-        foreach (['/app', '/app/leads', '/app/applied', '/app/plans', '/app/invoices', '/app/settings'] as $url) {
+        foreach (['/app', '/app/leads', '/app/applied', '/app/plans', '/app/invoices', '/app/settings', '/app/fees'] as $url) {
             $this->get($url)->assertOk();
         }
         $this->get('/admin')->assertForbidden();
@@ -52,7 +54,9 @@ class PagesTest extends TestCase
     {
         $this->actingAs($this->admin());
 
-        foreach (['/admin', '/admin/teachers', '/admin/enquiries', '/admin/enquiries/create', '/admin/transactions', '/admin/plans'] as $url) {
+        foreach (['/admin', '/admin/teachers', '/admin/enquiries', '/admin/enquiries/create', '/admin/transactions', '/admin/plans', '/admin/messages', '/admin/recent-logins',
+            '/admin/my-clients', '/admin/previous-clients', '/admin/active-clients', '/admin/teachers/create', '/admin/enquiries/previous', '/admin/staff', '/admin/staff/create',
+            '/admin/roles', '/admin/roles/create', '/admin/payment-verification'] as $url) {
             $this->get($url)->assertOk();
         }
         $this->get('/app')->assertForbidden(); // admin has no teacher profile
@@ -62,10 +66,10 @@ class PagesTest extends TestCase
     {
         $this->post('/forms', [
             'student_name' => 'Test Student', 'phone' => '9999999999', 'gender_required' => 'Any',
-            'teaching_mode' => 'Online', 'grade' => 'VII', 'subjects' => 'All Subjects',
+            'teaching_mode' => 'Online', 'grade' => 'VII', 'subjects' => ['English', 'Hindi'],
         ])->assertRedirect('/forms');
 
-        $this->assertDatabaseHas('enquiries', ['student_name' => 'Test Student', 'status' => 'Open']);
+        $this->assertDatabaseHas('enquiries', ['student_name' => 'Test Student', 'status' => 'Open', 'subjects' => 'English, Hindi']);
     }
 
     public function test_teacher_can_unlock_a_lead_from_the_page(): void

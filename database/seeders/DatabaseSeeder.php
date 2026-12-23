@@ -20,7 +20,7 @@ class DatabaseSeeder extends Seeder
     {
         $plans = [
             ['Bronze plan', 20, 5310, ['SMS/Email Alerts', 'No commission', 'High response on leads', 'Dedicated support']],
-            ['Gold plan', 30, 7670, ['SMS/Email Alerts', 'No commission', 'High response on leads', 'Dedicated support', 'Parents can contact', 'Suggested tutor tag', 'Unlimited parent views', '15 min advance alerts']],
+            ['Gold plan', 30, 7670, ['SMS/Email Alerts', 'No commission', 'High response on leads', 'Dedicated support', 'Parents can contact', 'Suggested tutor tag', 'Unlimited parent views', Plan::ADVANCE_ALERTS]],
             ['Platinum plan', 40, 11210, ['SMS/Email Alerts', 'No commission', 'High response on leads', 'Dedicated support', 'Parents can contact']],
             ['Diamond plan', 50, 19470, ['SMS/Email Alerts', 'No commission', 'High response on leads', 'Dedicated support', 'Parents can contact']],
         ];
@@ -80,5 +80,7 @@ class DatabaseSeeder extends Seeder
                 'budget' => $budget, 'location' => 'Delhi NCR',
             ]);
         }
+
+        $this->call(CrmSampleSeeder::class);
     }
 }

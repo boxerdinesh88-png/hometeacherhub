@@ -9,7 +9,6 @@
 <div class="row justify-content-center g-4">
     <div class="col-lg-5">
         <div class="card card-hth p-4">
-            @if(session('ok'))<div class="alert alert-success small">{{ session('ok') }}</div>@endif
             <form method="post" action="{{ route('payonline.store') }}">
                 @csrf
                 <div class="mb-3"><label class="form-label">Full Name</label>
@@ -20,7 +19,6 @@
                     <input name="phone" value="{{ old('phone') }}" class="form-control" placeholder="9876543210" required></div>
                 <div class="mb-3"><label class="form-label">Amount (₹)</label>
                     <input type="number" step="0.01" min="1" name="amount" value="{{ old('amount') }}" class="form-control" placeholder="4000" required></div>
-                @error('amount')<div class="text-danger small mb-2">{{ $message }}</div>@enderror
                 <button class="btn btn-hth w-100">Submit Request</button>
                 <p class="text-center small text-muted mt-3 mb-0">Your details are used only to confirm this payment.</p>
             </form>

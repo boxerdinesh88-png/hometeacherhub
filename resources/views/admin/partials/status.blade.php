@@ -1,0 +1,1 @@
+<span class="pill {{ ['Received Amount' => 'green', 'In Process' => 'yellow', 'Case' => 'purple', 'Not Interested' => 'red', 'Interested' => 'blue', 'Active' => 'green', 'Suspended' => 'red'][$status] ?? '' }}">{{ $status }}</span>

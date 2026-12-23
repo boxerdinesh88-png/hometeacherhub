@@ -15,7 +15,7 @@
         .auth-art { background: #fff; }
     </style>
 </head>
-<body><div style="background:#052f29;color:#cfe9e3;text-align:center;padding:6px 10px;font-size:13px">Static demo of HomeTeacherHub. Forms and sign-in are not connected to a server.</div>
+<body><div style="background:#052f29;color:#cfe9e3;text-align:center;padding:6px 10px;font-size:13px">Static demo of HomeTeacherHub with sample data. Forms and sign-in are not connected to a server.</div>
 <header class="px-4 py-3">
     <a class="auth-brand" href="../"><i class="bi bi-journal-bookmark-fill me-2"></i>Home Teachers Hub</a>
 </header>
@@ -27,11 +27,11 @@
     <h3 class="text-center fw-bold mb-1">Login to your account</h3>
     <p class="text-center text-muted small mb-4">Enter your email below to login to your account</p>
 
-    
+        
     <form method="post" action="../login">
-        <input type="hidden" name="_token" value="ftihLqVq3KTLpRrpqiFS8as1Es88WPOxo6xPf9Ck" autocomplete="off">        <div class="mb-3">
+        <input type="hidden" name="_token" value="" autocomplete="off">        <div class="mb-3">
             <label class="form-label small mb-1">Email</label>
-            <input type="email" name="email" value="" class="form-control" placeholder="m@example.com" required>
+            <input type="text" inputmode="email" autocomplete="username" autocapitalize="none" name="email" value="" class="form-control" placeholder="m@example.com" required>
         </div>
         <div class="mb-3">
             <label class="form-label small mb-1">Password</label>
@@ -40,7 +40,7 @@
         <button class="btn btn-dark w-100">Login</button>
     </form>
 
-    <p class="text-center small mt-3 mb-2"><a href="#" class="text-dark">Forgot Password?</a></p>
+    <p class="text-center small mt-3 mb-2"><a href="../forgot-password" class="text-dark">Forgot Password?</a></p>
     <p class="text-center small mb-0">Don't have an account? <a href="../tutor-register" class="text-dark">Sign up</a></p>
 </div>
             </div>
@@ -81,5 +81,5 @@
         </div>
     </div>
 </main>
-<script>document.querySelectorAll("form").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault();alert("Demo only: this form is not connected to a server.");});});</script></body>
+<script>addEventListener("submit",function(e){e.preventDefault();e.stopImmediatePropagation();alert("Demo only: this form is not connected to a server.");},true);</script></body>
 </html>

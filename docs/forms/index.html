@@ -1,54 +1,75 @@
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Course Registration</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <style>
-        body { background: #eef7f4; color: #0b2e27; }
-        .topbar { background: linear-gradient(90deg, #052f29, #0f5f52); }
-        .topbar .navbar-brand, .topbar .nav-link { color: #e6f5f1; font-weight: 600; }
-        .topbar .nav-link:hover { color: #fff; }
-        .hero { background: linear-gradient(160deg, #063b33, #0f6b5a); color: #fff; border-radius: 16px; padding: 64px 24px; }
-        .btn-hth { background: #1a8a74; color: #fff; border: 0; }
-        .btn-hth:hover { background: #15705f; color: #fff; }
-        .card-hth { border: 0; border-radius: 14px; box-shadow: 0 6px 20px rgba(7, 59, 51, .08); }
-    </style>
-</head>
-<body><div style="background:#052f29;color:#cfe9e3;text-align:center;padding:6px 10px;font-size:13px">Static demo of HomeTeacherHub. Forms and sign-in are not connected to a server.</div>
-<nav class="navbar navbar-expand-lg navbar-dark topbar py-3">
-    <div class="container">
-        <a class="navbar-brand" href="../">Home Teachers Hub</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle menu">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="mainNav">
-        <div class="navbar-nav me-auto">
-            <a class="nav-link" href="../teachers">Find Teachers</a>
-            <a class="nav-link" href="../tutor-register">Tutor Section</a>
-        </div>
-        <div class="navbar-nav align-items-lg-center">
-                            <a class="nav-link" href="../login"><i class="bi bi-box-arrow-in-right me-1"></i>Sign In</a>
-                <a class="btn btn-light btn-sm" href="../tutor-register">Sign Up</a>
-                    </div>
-        </div>
-    </div>
-</nav>
-<main class="container py-4">
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Course Registration</title>
+    <meta name="description" content="Find home tutors and online teachers by subject, class and area, or register as a tutor.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        html { scroll-padding-top: 84px; }
+        body { background: linear-gradient(135deg, #e4f3ef, #f8fcfb 60%, #dff1ec) fixed; color: #0b2e27; font-family: "Times New Roman", Times, serif; }
+        .topbar { background: linear-gradient(180deg, #06302a, #0c5a4d); z-index: 1030; }
+        .topbar .navbar-brand, .topbar .nav-link { color: #e6f5f1; font-weight: 600; }
+        .topbar .nav-link:hover, .topbar .nav-link.show { color: #fff; }
+        .topbar .dropdown-menu { background: #0a4a3f; border: 0; border-radius: 12px; margin-top: 0; }
+        .topbar .dropdown-item { color: #e6f5f1; padding: 8px 18px; }
+        .topbar .dropdown-item:hover, .topbar .dropdown-item:focus { background: #0f6b5a; color: #fff; }
+        @media (min-width: 992px) { .topbar .dropdown:hover .dropdown-menu { display: block; } }
+        .btn-hth { background: #0f7a67; color: #fff; border: 0; }
+        .btn-hth:hover, .btn-hth:focus-visible { background: #0b5f50; color: #fff; }
+        .card-hth { border: 0; border-radius: 16px; box-shadow: 0 6px 20px rgba(7, 59, 51, .08); }
+        .lp-kicker { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: #12705f; font-weight: 700; }
+        .lp-title { font-weight: 700; color: #0b2e27; }
+        .lp-title span { color: #12705f; }
+        .lp-section { padding: 48px 0; }
+        .icon-disc { width: 44px; height: 44px; border-radius: 50%; background: #c9e8df; color: #0f6b5a; display: inline-flex; align-items: center; justify-content: center; font-size: 1.2rem; flex: none; }
+        .tag { display: inline-block; border: 1px solid #b8dcd2; background: #e3f4ef; color: #0b5346; border-radius: 999px; padding: 2px 12px; font-size: .82rem; margin: 2px; }
+        .info-row { background: #f0f8f5; border-radius: 10px; padding: 8px 12px; font-size: .92rem; }
+        .page-hero { background: linear-gradient(rgba(5, 47, 41, .88), rgba(11, 83, 70, .88)), repeating-linear-gradient(45deg, #0f6b5a 0 14px, #1a8a74 14px 28px); color: #fff; padding: 84px 16px; text-align: center; }
+        .site-footer { background: #052f29; color: #cfe9e3; padding: 48px 0 24px; }
+        .site-footer a { color: #cfe9e3; text-decoration: none; }
+        .site-footer a:hover { color: #fff; text-decoration: underline; }
+        .site-footer .col a { display: block; margin-top: 8px; }
+    </style>
+</head>
+<body><div style="background:#052f29;color:#cfe9e3;text-align:center;padding:6px 10px;font-size:13px">Static demo of HomeTeacherHub with sample data. Forms and sign-in are not connected to a server.</div>
+<nav class="navbar navbar-expand-lg navbar-dark topbar py-3 sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="../"><i class="bi bi-journal-bookmark-fill me-2"></i>Home Teachers Hub</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <div class="navbar-nav me-auto">
+                <div class="nav-item dropdown">
+                    <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">One-to-One Class</button>
+                    <div class="dropdown-menu"><a class="dropdown-item" href="../teachers">Search Teachers</a><a class="dropdown-item" href="../students">Search Students</a><a class="dropdown-item" href="../forms">Post Requirement</a><a class="dropdown-item" href="../tutor-register">Hire As Tutor</a><a class="dropdown-item" href="../tutor-register">Apply as Tutor</a></div>
+                </div>
+                <a class="nav-link" href="../tutor-register">Tutor Section</a>
+                <a class="nav-link" href="../testimonials">Testimonials</a>
+                <a class="nav-link" href="../payonline">Pay Online</a>
+                <div class="nav-item dropdown">
+                    <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">More</button>
+                    <div class="dropdown-menu"><a class="dropdown-item" href="../about">About</a><a class="dropdown-item" href="../privacy">Privacy Policy</a><a class="dropdown-item" href="../refund">Refund And Cancellation</a><a class="dropdown-item" href="../terms">Terms And Conditions</a><a class="dropdown-item" href="../contact">Contact Us</a></div>
+                </div>
+            </div>
+            <div class="d-flex gap-2 align-items-center mt-2 mt-lg-0">
+                                    <a class="btn btn-outline-light btn-sm rounded-pill px-3" href="../login">Sign In</a>
+                    <a class="btn btn-light btn-sm rounded-pill px-3" href="../tutor-register">Sign Up</a>
+                            </div>
+        </div>
+    </div>
+</nav>
+<main class="container py-4">
         <style>
-    .lp-kicker { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: #1a8a74; font-weight: 700; }
-    .lp-title { font-weight: 700; color: #0b2e27; }
-    .lp-title span { color: #1a8a74; }
-    .lp-section { padding: 48px 0; }
     .pill { background: #fff; border-radius: 12px; padding: 14px; display: flex; gap: 10px; align-items: center; box-shadow: 0 4px 14px rgba(7,59,51,.06); }
-    .pill i { color: #1a8a74; font-size: 1.2rem; }
-    .lp-footer { background: #052f29; color: #cfe9e3; border-radius: 16px; padding: 48px 32px; }
-    .lp-footer a { color: #cfe9e3; text-decoration: none; display: block; margin-bottom: 6px; }
-    .lp-footer a:hover { color: #fff; }
-    .step-dot { width: 28px; height: 28px; border-radius: 50%; background: #d1ebe4; color: #0b2e27; display: inline-flex; align-items: center; justify-content: center; font-size: .8rem; font-weight: 700; }
-    .step-dot.active { background: #1a8a74; color: #fff; }
+    .pill i { color: #12705f; font-size: 1.2rem; }
+    .step-dot { width: 32px; height: 32px; border-radius: 50%; background: #dfe7e5; color: #0b2e27; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+    .active .step-dot, .done .step-dot { background: #0f7a67; color: #fff; }
+    .subject-pick { border: 1px solid #cfe3dd; border-radius: 10px; padding: 10px 12px; display: flex; gap: 10px; height: 100%; }
+    .subject-pick:has(:checked) { border-color: #0f7a67; background: #e9f6f2; }
 </style>
 
 
@@ -89,44 +110,109 @@
                 <small class="text-muted">Complete all fields to enrol in your desired course</small>
             </div>
         </div>
-        <div class="d-flex justify-content-between my-4 text-center small">
-                            <div class="flex-fill"><span class="step-dot active">1</span><div class="mt-1 text-muted">Course Category</div></div>
-                            <div class="flex-fill"><span class="step-dot ">2</span><div class="mt-1 text-muted">Class Selection</div></div>
-                            <div class="flex-fill"><span class="step-dot ">3</span><div class="mt-1 text-muted">Subjects</div></div>
-                            <div class="flex-fill"><span class="step-dot ">4</span><div class="mt-1 text-muted">Personal Details</div></div>
+        <div class="d-flex justify-content-between my-4 text-center small" id="steps">
+                            <div class="flex-fill"><span class="step-dot">1</span><div class="mt-1 text-muted">Course Category</div></div>
+                            <div class="flex-fill"><span class="step-dot">2</span><div class="mt-1 text-muted">Class Selection</div></div>
+                            <div class="flex-fill"><span class="step-dot">3</span><div class="mt-1 text-muted">Subjects</div></div>
+                            <div class="flex-fill"><span class="step-dot">4</span><div class="mt-1 text-muted">Personal Details</div></div>
                     </div>
 
-                
-        <form method="post" action="../forms">
-            <input type="hidden" name="_token" value="c7DTXFRaXankmmdhbvQVvx28jC3yGvdbIfvXLVwL" autocomplete="off">            <div class="row g-3">
-                <div class="col-md-6"><label class="form-label">Student / Parent Name</label>
-                    <input name="student_name" value="" class="form-control" required></div>
-                <div class="col-md-6"><label class="form-label">Phone Number</label>
-                    <input name="phone" value="" class="form-control" required></div>
-                <div class="col-md-4"><label class="form-label">Teacher Gender</label>
-                    <select name="gender_required" class="form-select"><option>Any</option><option>Male</option><option>Female</option></select></div>
-                <div class="col-md-4"><label class="form-label">Teaching Mode</label>
-                    <select name="teaching_mode" class="form-select"><option>Online</option><option>Offline</option><option>Teacher Place</option><option>Institute</option></select></div>
-                <div class="col-md-4"><label class="form-label">Class</label>
-                    <input name="grade" value="" class="form-control" placeholder="e.g. VII" required></div>
-                <div class="col-md-6"><label class="form-label">Subjects</label>
-                    <input name="subjects" value="All Subjects" class="form-control" required></div>
-                <div class="col-md-3"><label class="form-label">Sessions per Month</label>
-                    <input type="number" name="sessions_per_month" value="" class="form-control"></div>
-                <div class="col-md-3"><label class="form-label">Budget</label>
-                    <input name="budget" value="" class="form-control" placeholder="e.g. 4000-5000"></div>
-                <div class="col-md-6"><label class="form-label">Location</label>
-                    <input name="location" value="" class="form-control"></div>
-                <div class="col-12"><label class="form-label">Requirements</label>
-                    <textarea name="requirements" rows="3" class="form-control"></textarea></div>
-            </div>
-            <div class="d-flex justify-content-between align-items-center mt-4">
-                <a href="../" class="small text-muted text-decoration-none"><i class="bi bi-x-lg me-1"></i>Cancel &amp; Go Home</a>
-                <button class="btn btn-hth">Submit <i class="bi bi-arrow-right ms-1"></i></button>
+        <form method="post" action="../forms" id="enquiry">
+            <input type="hidden" name="_token" value="" autocomplete="off">            <noscript><p class="alert alert-warning">Please turn on JavaScript to use this form, or write to us through the Contact page.</p></noscript>
+            <fieldset hidden>
+                <label class="form-label" for="category">Select Course Category</label>
+                <select id="category" class="form-select" required><option value="">Select a category</option>
+                    <option>Nursery</option><option>Class I–V</option><option>Class VI–VIII</option><option>Class IX–X</option><option>Class XI–XII</option><option>Undergraduate</option></select>
+            </fieldset>
+            <fieldset hidden>
+                <label class="form-label" for="grade">Select Class</label>
+                <select id="grade" name="grade" class="form-select" required></select>
+            </fieldset>
+            <fieldset hidden>
+                <legend class="form-label fs-6">Select Subjects <small class="text-muted">(up to 10)</small></legend>
+                <div class="row g-2" id="subjects"></div>
+                <div class="text-danger small mt-2" role="alert" id="subject-error"></div>
+            </fieldset>
+            <fieldset hidden>
+                <div class="row g-3">
+                    <div class="col-md-6"><label class="form-label" for="student_name">Full Name</label>
+                        <input id="student_name" name="student_name" value="" class="form-control" maxlength="120" autocomplete="name" required></div>
+                    <div class="col-md-6"><label class="form-label" for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" value="" class="form-control" maxlength="20" autocomplete="tel" required></div>
+                    <div class="col-md-6"><label class="form-label" for="email">Email Address (optional)</label>
+                        <input type="email" id="email" name="email" value="" class="form-control" autocomplete="email"></div>
+                    <div class="col-md-6"><label class="form-label" for="location">Area and City</label>
+                        <input id="location" name="location" value="" class="form-control" maxlength="255" placeholder="e.g. Saket, Delhi">
+                        <div class="form-text">Shown publicly. Do not write your full address.</div></div>
+                    <div class="col-md-6"><label class="form-label" for="teaching_mode">Teaching Mode</label>
+                        <select id="teaching_mode" name="teaching_mode" class="form-select"><option >Online</option><option >Offline</option><option >Teacher Place</option><option >Institute</option></select></div>
+                    <div class="col-md-6"><label class="form-label" for="gender_required">Preferred Tutor</label>
+                        <select id="gender_required" name="gender_required" class="form-select"><option >Any</option><option >Male</option><option >Female</option></select></div>
+                    <div class="col-md-6"><label class="form-label" for="budget">Monthly Budget (₹)</label>
+                        <input id="budget" name="budget" value="" class="form-control" maxlength="60" placeholder="e.g. 4000-5000"></div>
+                    <div class="col-md-6"><label class="form-label" for="sessions">Classes per Month</label>
+                        <input type="number" id="sessions" name="sessions_per_month" value="" min="0" max="60" class="form-control"></div>
+                    <div class="col-12"><label class="form-label" for="requirements">Requirements</label>
+                        <textarea id="requirements" name="requirements" rows="3" maxlength="2000" class="form-control"></textarea></div>
+                </div>
+            </fieldset>
+            <div class="d-flex justify-content-between mt-4">
+                <button type="button" class="btn btn-outline-secondary" id="prev"><i class="bi bi-chevron-left me-1"></i>Previous</button>
+                <button type="button" class="btn btn-hth" id="next">Next<i class="bi bi-chevron-right ms-1"></i></button>
+                <button class="btn btn-hth" id="done">Complete Registration<i class="bi bi-check-circle ms-1"></i></button>
             </div>
         </form>
+        <a href="../" class="small text-muted text-center mt-4"><i class="bi bi-x-lg me-1"></i>Cancel &amp; Go Home</a>
     </div>
 </section>
+<script>
+(function () {
+    var groups = {"Nursery":{"Nursery":["All Subjects","Art \u0026 Creativity","Drawing","English","General Knowledge","Handwriting","Hindi","Mathematics","Numbers","Arts \u0026 Craft","Music","Sports"],"LKG":["All Subjects","Art \u0026 Creativity","Drawing","English","General Knowledge","Handwriting","Hindi","Mathematics","Numbers","Arts \u0026 Craft","Music","Sports"],"UKG":["All Subjects","Art \u0026 Creativity","Drawing","English","General Knowledge","Handwriting","Hindi","Mathematics","Numbers","Arts \u0026 Craft","Music","Sports"]},"Class I\u2013V":{"I":["All Subjects","Art \u0026 Creativity","Belly Dance","Danish","Drawing","English","French","German","Handwriting","Hindi","Mathematics","Music","Physics","Sanskrit","Science","Social Studies","Spanish","Spoken English","Sports"],"II":["All Subjects","Art \u0026 Creativity","Belly Dance","Danish","Drawing","English","French","German","Handwriting","Hindi","Mathematics","Music","Physics","Sanskrit","Science","Social Studies","Spanish","Spoken English","Sports"],"III":["All Subjects","Art \u0026 Creativity","Belly Dance","Danish","Drawing","English","French","German","Handwriting","Hindi","Mathematics","Music","Physics","Sanskrit","Science","Social Studies","Spanish","Spoken English","Sports"],"IV":["All Subjects","Art \u0026 Creativity","Belly Dance","Danish","Drawing","English","French","German","Handwriting","Hindi","Mathematics","Music","Physics","Sanskrit","Science","Social Studies","Spanish","Spoken English","Sports"],"V":["All Subjects","Art \u0026 Creativity","Belly Dance","Danish","Drawing","English","French","German","Handwriting","Hindi","Mathematics","Music","Physics","Sanskrit","Science","Social Studies","Spanish","Spoken English","Sports"]},"Class VI\u2013VIII":{"VI":["All Subjects","Art \u0026 Creativity","Belly Dance","Biology","Danish","Drawing","English","French","German","Hindi","Mathematics","Music","Sanskrit","Science","Social Studies","Spanish","Spoken English","Sports"],"VII":["All Subjects","Art \u0026 Creativity","Belly Dance","Biology","Danish","Drawing","English","French","German","Hindi","Mathematics","Music","Sanskrit","Science","Social Studies","Spanish","Spoken English","Sports"],"VIII":["All Subjects","Art \u0026 Creativity","Belly Dance","Biology","Danish","Drawing","English","French","German","Hindi","Mathematics","Music","Sanskrit","Science","Social Studies","Spanish","Spoken English","Sports"]},"Class IX\u2013X":{"IX":["All Subjects","Belly Dance","Biology","Business Studies","Chemistry","Chinese","Civics","Drawing","Economics","English","Environmental Studies","French","General Knowledge","General Science","German","Hindi","Japanese","Mathematics","Physics","Psychology","Sanskrit","Science","Social Science"],"X":["All Subjects","Belly Dance","Biology","Business Studies","Chemistry","Chinese","Civics","Drawing","Economics","English","Environmental Studies","French","General Knowledge","General Science","German","Hindi","Japanese","Mathematics","Physics","Psychology","Sanskrit","Science","Social Science"]},"Class XI\u2013XII":{"XI":["Accounts","Asp.Net","Biology","Biotechnology","Botany","Business Mathematics","Business Studies","C++ Language","Chemistry","Chinese","Civics","Commerce","Computer Science","Cost Accounting","Drawing","Economics","English","Food \u0026 Nutrition","French","Geography","Geology","German","Grammar\/Literature\/Conversation","Hindi","History","Home Science","Information Practice","Java Language","Language","Mathematics","Multimedia \u0026 Web Designing","Music","Philosophy","Physics","Political Science","Programming","Psychology","Sanskrit","Sociology","Spanish","Spoken English","Statistics","Swimming"],"XII":["Accounts","Asp.Net","Biology","Biotechnology","Botany","Business Mathematics","Business Studies","C++ Language","Chemistry","Chinese","Civics","Commerce","Computer Science","Cost Accounting","Drawing","Economics","English","Food \u0026 Nutrition","French","Geography","Geology","German","Grammar\/Literature\/Conversation","Hindi","History","Home Science","Information Practice","Java Language","Language","Mathematics","Multimedia \u0026 Web Designing","Music","Philosophy","Physics","Political Science","Programming","Psychology","Sanskrit","Sociology","Spanish","Spoken English","Statistics","Swimming"]},"Undergraduate":{"B.COM\/M.COM":["Accounting For Managerial Decisions","Banking \u0026 Insurance Services","Business Economics","Business Environment","Business Laws","Business Mathematics","Computer Applications In Business","Corporate Accounting","Corporate Accounting \u0026 Auditing","Cost Accounting","E-commerce","Economics","Final Research Project","Financial Management","Human Resource Management","Income Tax","Industrial Relations And Labour Laws","International Accounting","Macro Economics","Management Accounting","Management Decision Techniques","Management Economics","Marketing Management","Mathematics","Micro Economics","Office Management \u0026 Secretarial Practice","Principles Of Management","Statistical Analysis For Business","Statistics","Tally"],"B.Ed":["Philosophy"],"B.Tech":["Antennas \u0026 Propagation","Applied Mechanics","Chemical Engineering","Chemistry","Circuit \u0026 System","Civil Engineering","Communication System","Computer Science","Computers\/IT","Consumer Electronics","Control Engineering","Electrical Engineering","Electrical Machines","Electronics","Electronics\/Telecom","Engineering Drawing","Filter Design","Humanity","Industrial Engineering","Java Language","Machine Drawing","Manufacturing Process","Mathematics","Mechanical Engineering","Microprocessor","Physics","Workshop"],"BCA-MCA":["Accounting \u0026 Financial Management","Artificial Intelligence","Basic Accounting","Communication \u0026 Soft Skills","Computer Based Optimization Methods","Computer Graphics","Computer Mathematical Foundation","Computer Networks","Computer System Architecture","Data Base Management System","Data Communication \u0026 Networks","Data Structure","Digital Circuits \u0026 Logic Design","Handling Operating Systems","Information Technology","Internet Applications And Java","Management Information System","Math - Computer Oriented Methods","Math - Discrete","Microprocessor","Object Oriented Programming In C++","Operating System","Operation Research","Principles Of Management","Programming In C","RDBMS","Software Engineering","Software Lab","System Analysis And Design","System Software","Visual Basic Programming"],"B.M.S":["Accounting For Manager"],"BBS":["Advanced Human Resource Management","Advertising \u0026 Sales Promotion Management","Applied Macro Economics","Basic Statistics","Business Communication","Business Environment","Business Policy \u0026 Strategy","Capital Market \u0026 Security Analysis","Compensation Management","Computing Tools For Business Management","Consumer Behaviour","Corporate Taxation \u0026 Financial Planning","Cost Accounting","Creative Selling","Design \u0026 Management Of Information System","Financial Accounting","Financial Management","Industrial Relation","Information Technology In Management","International Finance","International Marketing","Introduction To Database Management System","Introduction To Modern Business","Market Research","Merchant Banking \u0026 Financial Service","Micro Economics \u0026 Its Application","Principle Of Marketing","Production And Operation Management","Public Relation \u0026 Corporate Image","Quantitative Technique Management","Sales \u0026 Distribution Management","Security Analysis \u0026 Portfolio Management","Summer Training","Training \u0026 Development"],"Business Training":["Financial Accountant","Financial Management"],"CAT (Common Admission Test)":["Data Interpretation","Logical Reasoning","Reading Comprehension","Quantitative Aptitude","Vocabulary"],"CPT":["CPT"]}}, oldGrade = null, oldSubjects = [].concat([]);
+    var $ = function (id) { return document.getElementById(id); };
+    var form = $('enquiry'), panes = form.querySelectorAll('fieldset'), dots = $('steps').children, now = 0;
+
+    function fillClasses() {
+        $('grade').replaceChildren(new Option('Select a class', ''));
+        Object.keys(groups[$('category').value] || {}).forEach(function (c) { $('grade').add(new Option(/^[IVX]+$/.test(c) ? 'Class ' + c : c, c)); });
+        fillSubjects();
+    }
+    function fillSubjects() {
+        $('subjects').replaceChildren();
+        ((groups[$('category').value] || {})[$('grade').value] || []).forEach(function (name) {
+            var col = document.createElement('div'), label = document.createElement('label'), box = document.createElement('input');
+            col.className = 'col-sm-6'; label.className = 'subject-pick';
+            box.type = 'checkbox'; box.name = 'subjects[]'; box.value = name; box.checked = oldSubjects.indexOf(name) > -1;
+            label.append(box, name); col.append(label); $('subjects').append(col);
+        });
+    }
+    function show(i) {
+        now = i;
+        panes.forEach(function (p, k) { p.hidden = k !== i; });
+        Array.prototype.forEach.call(dots, function (d, k) { d.classList.toggle('active', k === i); d.classList.toggle('done', k < i); });
+        $('prev').classList.toggle('invisible', i === 0); $('next').hidden = i === 3; $('done').hidden = i !== 3;
+    }
+    function next() {
+        var bad = panes[now].querySelector('select:invalid, input:invalid');
+        if (bad) return bad.reportValidity();
+        if (now === 2) {
+            var n = $('subjects').querySelectorAll(':checked').length;
+            $('subject-error').textContent = n < 1 ? 'Please select at least one subject.' : n > 10 ? 'Please select up to 10 subjects.' : '';
+            if (n < 1 || n > 10) return;
+        }
+        show(now + 1);
+    }
+    $('category').addEventListener('change', fillClasses);
+    $('grade').addEventListener('change', fillSubjects);
+    $('next').addEventListener('click', next);
+    $('prev').addEventListener('click', function () { show(now - 1); });
+    form.addEventListener('keydown', function (e) { if (e.key === 'Enter' && now < 3 && e.target.tagName !== 'BUTTON') { e.preventDefault(); next(); } });
+
+    // After a failed submit, bring back the choices and open the last step.
+    Object.keys(groups).forEach(function (g) { if (oldGrade && groups[g][oldGrade]) $('category').value = g; });
+    fillClasses();
+    if ($('category').value) { $('grade').value = oldGrade; fillSubjects(); show(oldSubjects.length ? 3 : 2); } else show(0);
+})();
+</script>
 
 
 <section class="lp-section">
@@ -267,79 +353,75 @@
         <div class="lp-kicker">FAQ</div>
         <h4 class="lp-title mb-3">Frequently asked questions</h4>
         <div class="accordion" id="faq">
-                            <div class="accordion-item">
-                    <h2 class="accordion-header">
-                        <button class="accordion-button " type="button" data-bs-toggle="collapse" data-bs-target="#faq0">How do I register for classes?</button>
-                    </h2>
-                    <div id="faq0" class="accordion-collapse collapse show" data-bs-parent="#faq">
-                        <div class="accordion-body small text-muted">Fill out the registration form with your class, subject and contact details. Once submitted, our team matches you with suitable tutors.</div>
-                    </div>
-                </div>
-                            <div class="accordion-item">
-                    <h2 class="accordion-header">
-                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">Are tutors verified?</button>
-                    </h2>
-                    <div id="faq1" class="accordion-collapse collapse " data-bs-parent="#faq">
-                        <div class="accordion-body small text-muted">Tutors complete a profile review before they can accept students. Ask us for details about any specific tutor.</div>
-                    </div>
-                </div>
-                            <div class="accordion-item">
-                    <h2 class="accordion-header">
-                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">Can I choose online or home tuition?</button>
-                    </h2>
-                    <div id="faq2" class="accordion-collapse collapse " data-bs-parent="#faq">
-                        <div class="accordion-body small text-muted">Yes. Pick Online, Offline, Teacher Place or Institute in the form, and we will look for tutors who offer that mode.</div>
-                    </div>
-                </div>
-                            <div class="accordion-item">
-                    <h2 class="accordion-header">
-                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">How quickly will I get a tutor?</button>
-                    </h2>
-                    <div id="faq3" class="accordion-collapse collapse " data-bs-parent="#faq">
-                        <div class="accordion-body small text-muted">Most enquiries receive tutor options within a few working days, depending on subject and location.</div>
-                    </div>
-                </div>
-                    </div>
+            <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button " type="button" data-bs-toggle="collapse" data-bs-target="#faq0">How do I register for classes?</button></h3>
+            <div id="faq0" class="accordion-collapse collapse show" data-bs-parent="#faq"><div class="accordion-body text-muted">Fill out the registration form with your class, subject and contact details. Once submitted, our team matches you with suitable tutors.</div></div>
+        </div>
+            <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">Are tutors verified?</button></h3>
+            <div id="faq1" class="accordion-collapse collapse " data-bs-parent="#faq"><div class="accordion-body text-muted">Tutors upload identity, address and qualification documents when they register. Please also meet the tutor and check their details yourself.</div></div>
+        </div>
+            <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">Can I choose online or home tuition?</button></h3>
+            <div id="faq2" class="accordion-collapse collapse " data-bs-parent="#faq"><div class="accordion-body text-muted">Yes. Pick Online, Offline, Teacher Place or Institute in the form, and we will look for tutors who offer that mode.</div></div>
+        </div>
+            <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">How quickly will I get a tutor?</button></h3>
+            <div id="faq3" class="accordion-collapse collapse " data-bs-parent="#faq"><div class="accordion-body text-muted">Most enquiries receive tutor options within a few working days, depending on subject and location.</div></div>
+        </div>
+    </div>
     </div>
 </section>
 
-<footer class="lp-footer mb-4">
-    <div class="row g-4">
-        <div class="col-lg-4">
-            <h5 class="text-white">HomeTeacherHub Online Learning Platform</h5>
-            <p class="small">Connecting students with trusted home tutors and online teachers across India. Find the right teacher for every subject and class.</p>
-            <div class="d-flex gap-3 fs-5">
-                <i class="bi bi-facebook"></i><i class="bi bi-instagram"></i><i class="bi bi-twitter-x"></i><i class="bi bi-linkedin"></i>
+</main>
+<section class="bg-white py-5 mt-4">
+    <div class="container">
+        <div class="lp-kicker">Online classes and home tutoring</div>
+        <h2 class="lp-title h4">HomeTeacherHub Online Learning Platform</h2>
+        <p class="text-muted mb-3">We connect students and parents with home tutors and online teachers for school subjects, college courses and entrance exams. Search tutors yourself, or post your requirement and let suitable tutors contact you.</p>
+        <div class="d-flex flex-wrap gap-3 small">
+                            <a class="text-success" href="../privacy">Privacy Policy</a>
+                            <a class="text-success" href="../terms">Terms &amp; Condition</a>
+                            <a class="text-success" href="../policies/paid-subscriber">Paid Subscriber Policy</a>
+                            <a class="text-success" href="../policies/cookie">Cookie Policy</a>
+                            <a class="text-success" href="../policies/disclaimer">Disclaimer Policy</a>
+                            <a class="text-success" href="../policies/copyright">Copyright Policy</a>
+                            <a class="text-success" href="../sitemap">Sitemap</a>
+                    </div>
+    </div>
+</section>
+<footer class="site-footer">
+    <div class="container">
+        <div class="row row-cols-2 row-cols-lg-4 g-4">
+            <div class="col">
+                <strong class="text-white fs-5">HomeTeacherHub</strong>
+                <p class="small mt-2 mb-2">The right teacher for every subject and class.</p>
+                <div class="d-flex gap-3 fs-5">
+                                                                                                                                                                        </div>
+            </div>
+            <div class="col">
+                <strong class="text-white">Programs</strong>
+                <a href="../teachers">Search Teachers</a><a href="../students">Search Students</a><a href="../forms">Post Requirement</a><a href="../tutor-register">Hire As Tutor</a><a href="../tutor-register">Apply as Tutor</a>            </div>
+            <div class="col">
+                <strong class="text-white">Explore</strong>
+                <a href="../teachers">One-to-One Class</a>
+                <a href="../tutor-register">Tutor Section</a>
+                <a href="../testimonials">Testimonials</a>
+                <a href="../payonline">Pay Online</a>
+                <a href="../about">About</a>
+            </div>
+            <div class="col">
+                <strong class="text-white">Company</strong>
+                <a href="../contact">Contact Us</a>
+                <a href="../privacy">Privacy &amp; Policy</a>
+                <a href="../terms">Term &amp; Condition</a>
+                <a href="../testimonials#faq">FAQ</a>
             </div>
         </div>
-        <div class="col-6 col-lg-2">
-            <strong class="text-white">Quick Links</strong>
-            <a href="../forms">Find Teachers</a>
-            <a href="../tutor-register">Tutor Section</a>
-            <a href="../login">Sign In</a>
-        </div>
-        <div class="col-6 col-lg-2">
-            <strong class="text-white">Support</strong>
-            <a href="#">FAQ</a>
-            <a href="#">Contact Us</a>
-            <a href="#">Privacy Policy</a>
-        </div>
-        <div class="col-6 col-lg-2">
-            <strong class="text-white">Cities</strong>
-            <a href="../forms">Delhi</a>
-            <a href="../forms">Mumbai</a>
-            <a href="../forms">Bangalore</a>
-        </div>
-        <div class="col-6 col-lg-2">
-            <strong class="text-white">For Tutors</strong>
-            <a href="../tutor-register">Register</a>
-            <a href="../login">Dashboard</a>
-        </div>
+        <hr class="border-secondary my-4">
+        <small>© 2026 HomeTeacherHub. All rights reserved.</small>
     </div>
-    <hr class="border-secondary my-4">
-    <small>© 2026 HomeTeacherHub. All rights reserved.</small>
 </footer>
-</main>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script>document.querySelectorAll("form").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault();alert("Demo only: this form is not connected to a server.");});});</script></body>
-</html>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>addEventListener("submit",function(e){e.preventDefault();e.stopImmediatePropagation();alert("Demo only: this form is not connected to a server.");},true);</script></body>
+</html>

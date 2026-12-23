@@ -2,17 +2,12 @@
 @section('title', 'Course Registration')
 @section('content')
 <style>
-    .lp-kicker { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: #1a8a74; font-weight: 700; }
-    .lp-title { font-weight: 700; color: #0b2e27; }
-    .lp-title span { color: #1a8a74; }
-    .lp-section { padding: 48px 0; }
     .pill { background: #fff; border-radius: 12px; padding: 14px; display: flex; gap: 10px; align-items: center; box-shadow: 0 4px 14px rgba(7,59,51,.06); }
-    .pill i { color: #1a8a74; font-size: 1.2rem; }
-    .lp-footer { background: #052f29; color: #cfe9e3; border-radius: 16px; padding: 48px 32px; }
-    .lp-footer a { color: #cfe9e3; text-decoration: none; display: block; margin-bottom: 6px; }
-    .lp-footer a:hover { color: #fff; }
-    .step-dot { width: 28px; height: 28px; border-radius: 50%; background: #d1ebe4; color: #0b2e27; display: inline-flex; align-items: center; justify-content: center; font-size: .8rem; font-weight: 700; }
-    .step-dot.active { background: #1a8a74; color: #fff; }
+    .pill i { color: #12705f; font-size: 1.2rem; }
+    .step-dot { width: 32px; height: 32px; border-radius: 50%; background: #dfe7e5; color: #0b2e27; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+    .active .step-dot, .done .step-dot { background: #0f7a67; color: #fff; }
+    .subject-pick { border: 1px solid #cfe3dd; border-radius: 10px; padding: 10px 12px; display: flex; gap: 10px; height: 100%; }
+    .subject-pick:has(:checked) { border-color: #0f7a67; background: #e9f6f2; }
 </style>
 
 {{-- Header --}}
@@ -53,46 +48,109 @@
                 <small class="text-muted">Complete all fields to enrol in your desired course</small>
             </div>
         </div>
-        <div class="d-flex justify-content-between my-4 text-center small">
+        <div class="d-flex justify-content-between my-4 text-center small" id="steps">
             @foreach(['Course Category', 'Class Selection', 'Subjects', 'Personal Details'] as $i => $step)
-                <div class="flex-fill"><span class="step-dot {{ $i === 0 ? 'active' : '' }}">{{ $i + 1 }}</span><div class="mt-1 text-muted">{{ $step }}</div></div>
+                <div class="flex-fill"><span class="step-dot">{{ $i + 1 }}</span><div class="mt-1 text-muted">{{ $step }}</div></div>
             @endforeach
         </div>
 
-        @if(session('ok'))<div class="alert alert-success small">{{ session('ok') }}</div>@endif
-        @if($errors->any())<div class="alert alert-danger small">Please check the highlighted fields and try again.</div>@endif
-
-        <form method="post" action="{{ route('forms.store') }}">
+        <form method="post" action="{{ route('forms.store') }}" id="enquiry">
             @csrf
-            <div class="row g-3">
-                <div class="col-md-6"><label class="form-label">Student / Parent Name</label>
-                    <input name="student_name" value="{{ old('student_name') }}" class="form-control" required></div>
-                <div class="col-md-6"><label class="form-label">Phone Number</label>
-                    <input name="phone" value="{{ old('phone') }}" class="form-control" required></div>
-                <div class="col-md-4"><label class="form-label">Teacher Gender</label>
-                    <select name="gender_required" class="form-select"><option>Any</option><option>Male</option><option>Female</option></select></div>
-                <div class="col-md-4"><label class="form-label">Teaching Mode</label>
-                    <select name="teaching_mode" class="form-select"><option>Online</option><option>Offline</option><option>Teacher Place</option><option>Institute</option></select></div>
-                <div class="col-md-4"><label class="form-label">Class</label>
-                    <input name="grade" value="{{ old('grade') }}" class="form-control" placeholder="e.g. VII" required></div>
-                <div class="col-md-6"><label class="form-label">Subjects</label>
-                    <input name="subjects" value="{{ old('subjects', 'All Subjects') }}" class="form-control" required></div>
-                <div class="col-md-3"><label class="form-label">Sessions per Month</label>
-                    <input type="number" name="sessions_per_month" value="{{ old('sessions_per_month') }}" class="form-control"></div>
-                <div class="col-md-3"><label class="form-label">Budget</label>
-                    <input name="budget" value="{{ old('budget') }}" class="form-control" placeholder="e.g. 4000-5000"></div>
-                <div class="col-md-6"><label class="form-label">Location</label>
-                    <input name="location" value="{{ old('location') }}" class="form-control"></div>
-                <div class="col-12"><label class="form-label">Requirements</label>
-                    <textarea name="requirements" rows="3" class="form-control">{{ old('requirements') }}</textarea></div>
-            </div>
-            <div class="d-flex justify-content-between align-items-center mt-4">
-                <a href="{{ route('home') }}" class="small text-muted text-decoration-none"><i class="bi bi-x-lg me-1"></i>Cancel &amp; Go Home</a>
-                <button class="btn btn-hth">Submit <i class="bi bi-arrow-right ms-1"></i></button>
+            <noscript><p class="alert alert-warning">Please turn on JavaScript to use this form, or write to us through the Contact page.</p></noscript>
+            <fieldset hidden>
+                <label class="form-label" for="category">Select Course Category</label>
+                <select id="category" class="form-select" required><option value="">Select a category</option>
+                    @foreach(array_keys($groups) as $g)<option>{{ $g }}</option>@endforeach</select>
+            </fieldset>
+            <fieldset hidden>
+                <label class="form-label" for="grade">Select Class</label>
+                <select id="grade" name="grade" class="form-select" required></select>
+            </fieldset>
+            <fieldset hidden>
+                <legend class="form-label fs-6">Select Subjects <small class="text-muted">(up to 10)</small></legend>
+                <div class="row g-2" id="subjects"></div>
+                <div class="text-danger small mt-2" role="alert" id="subject-error"></div>
+            </fieldset>
+            <fieldset hidden>
+                <div class="row g-3">
+                    <div class="col-md-6"><label class="form-label" for="student_name">Full Name</label>
+                        <input id="student_name" name="student_name" value="{{ old('student_name') }}" class="form-control" maxlength="120" autocomplete="name" required></div>
+                    <div class="col-md-6"><label class="form-label" for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" value="{{ old('phone') }}" class="form-control" maxlength="20" autocomplete="tel" required></div>
+                    <div class="col-md-6"><label class="form-label" for="email">Email Address (optional)</label>
+                        <input type="email" id="email" name="email" value="{{ old('email') }}" class="form-control" autocomplete="email"></div>
+                    <div class="col-md-6"><label class="form-label" for="location">Area and City</label>
+                        <input id="location" name="location" value="{{ old('location') }}" class="form-control" maxlength="255" placeholder="e.g. Saket, Delhi">
+                        <div class="form-text">Shown publicly. Do not write your full address.</div></div>
+                    <div class="col-md-6"><label class="form-label" for="teaching_mode">Teaching Mode</label>
+                        <select id="teaching_mode" name="teaching_mode" class="form-select">@foreach(['Online', 'Offline', 'Teacher Place', 'Institute'] as $m)<option @selected(old('teaching_mode') === $m)>{{ $m }}</option>@endforeach</select></div>
+                    <div class="col-md-6"><label class="form-label" for="gender_required">Preferred Tutor</label>
+                        <select id="gender_required" name="gender_required" class="form-select">@foreach(['Any', 'Male', 'Female'] as $g)<option @selected(old('gender_required') === $g)>{{ $g }}</option>@endforeach</select></div>
+                    <div class="col-md-6"><label class="form-label" for="budget">Monthly Budget (₹)</label>
+                        <input id="budget" name="budget" value="{{ old('budget') }}" class="form-control" maxlength="60" placeholder="e.g. 4000-5000"></div>
+                    <div class="col-md-6"><label class="form-label" for="sessions">Classes per Month</label>
+                        <input type="number" id="sessions" name="sessions_per_month" value="{{ old('sessions_per_month') }}" min="0" max="60" class="form-control"></div>
+                    <div class="col-12"><label class="form-label" for="requirements">Requirements</label>
+                        <textarea id="requirements" name="requirements" rows="3" maxlength="2000" class="form-control">{{ old('requirements') }}</textarea></div>
+                </div>
+            </fieldset>
+            <div class="d-flex justify-content-between mt-4">
+                <button type="button" class="btn btn-outline-secondary" id="prev"><i class="bi bi-chevron-left me-1"></i>Previous</button>
+                <button type="button" class="btn btn-hth" id="next">Next<i class="bi bi-chevron-right ms-1"></i></button>
+                <button class="btn btn-hth" id="done">Complete Registration<i class="bi bi-check-circle ms-1"></i></button>
             </div>
         </form>
+        <a href="{{ route('home') }}" class="small text-muted text-center mt-4"><i class="bi bi-x-lg me-1"></i>Cancel &amp; Go Home</a>
     </div>
 </section>
+<script>
+(function () {
+    var groups = @json($groups), oldGrade = @json(old('grade')), oldSubjects = [].concat(@json(old('subjects', [])));
+    var $ = function (id) { return document.getElementById(id); };
+    var form = $('enquiry'), panes = form.querySelectorAll('fieldset'), dots = $('steps').children, now = 0;
+
+    function fillClasses() {
+        $('grade').replaceChildren(new Option('Select a class', ''));
+        Object.keys(groups[$('category').value] || {}).forEach(function (c) { $('grade').add(new Option(/^[IVX]+$/.test(c) ? 'Class ' + c : c, c)); });
+        fillSubjects();
+    }
+    function fillSubjects() {
+        $('subjects').replaceChildren();
+        ((groups[$('category').value] || {})[$('grade').value] || []).forEach(function (name) {
+            var col = document.createElement('div'), label = document.createElement('label'), box = document.createElement('input');
+            col.className = 'col-sm-6'; label.className = 'subject-pick';
+            box.type = 'checkbox'; box.name = 'subjects[]'; box.value = name; box.checked = oldSubjects.indexOf(name) > -1;
+            label.append(box, name); col.append(label); $('subjects').append(col);
+        });
+    }
+    function show(i) {
+        now = i;
+        panes.forEach(function (p, k) { p.hidden = k !== i; });
+        Array.prototype.forEach.call(dots, function (d, k) { d.classList.toggle('active', k === i); d.classList.toggle('done', k < i); });
+        $('prev').classList.toggle('invisible', i === 0); $('next').hidden = i === 3; $('done').hidden = i !== 3;
+    }
+    function next() {
+        var bad = panes[now].querySelector('select:invalid, input:invalid');
+        if (bad) return bad.reportValidity();
+        if (now === 2) {
+            var n = $('subjects').querySelectorAll(':checked').length;
+            $('subject-error').textContent = n < 1 ? 'Please select at least one subject.' : n > 10 ? 'Please select up to 10 subjects.' : '';
+            if (n < 1 || n > 10) return;
+        }
+        show(now + 1);
+    }
+    $('category').addEventListener('change', fillClasses);
+    $('grade').addEventListener('change', fillSubjects);
+    $('next').addEventListener('click', next);
+    $('prev').addEventListener('click', function () { show(now - 1); });
+    form.addEventListener('keydown', function (e) { if (e.key === 'Enter' && now < 3 && e.target.tagName !== 'BUTTON') { e.preventDefault(); next(); } });
+
+    // After a failed submit, bring back the choices and open the last step.
+    Object.keys(groups).forEach(function (g) { if (oldGrade && groups[g][oldGrade]) $('category').value = g; });
+    fillClasses();
+    if ($('category').value) { $('grade').value = oldGrade; fillSubjects(); show(oldSubjects.length ? 3 : 2); } else show(0);
+})();
+</script>
 
 {{-- How it works --}}
 <section class="lp-section">
@@ -190,25 +248,13 @@
     <div class="card card-hth p-4 mx-auto" style="max-width:720px">
         <div class="lp-kicker">FAQ</div>
         <h4 class="lp-title mb-3">Frequently asked questions</h4>
-        <div class="accordion" id="faq">
-            @foreach([
+        @include('partials.faq', ['items' => [
                 ['How do I register for classes?', 'Fill out the registration form with your class, subject and contact details. Once submitted, our team matches you with suitable tutors.'],
-                ['Are tutors verified?', 'Tutors complete a profile review before they can accept students. Ask us for details about any specific tutor.'],
+                ['Are tutors verified?', 'Tutors upload identity, address and qualification documents when they register. Please also meet the tutor and check their details yourself.'],
                 ['Can I choose online or home tuition?', 'Yes. Pick Online, Offline, Teacher Place or Institute in the form, and we will look for tutors who offer that mode.'],
                 ['How quickly will I get a tutor?', 'Most enquiries receive tutor options within a few working days, depending on subject and location.'],
-            ] as $i => [$q, $a])
-                <div class="accordion-item">
-                    <h2 class="accordion-header">
-                        <button class="accordion-button {{ $i ? 'collapsed' : '' }}" type="button" data-bs-toggle="collapse" data-bs-target="#faq{{ $i }}">{{ $q }}</button>
-                    </h2>
-                    <div id="faq{{ $i }}" class="accordion-collapse collapse {{ $i ? '' : 'show' }}" data-bs-parent="#faq">
-                        <div class="accordion-body small text-muted">{{ $a }}</div>
-                    </div>
-                </div>
-            @endforeach
-        </div>
+        ]])
     </div>
 </section>
 
-@include('partials.public-footer')
 @endsection
